@@ -7,7 +7,7 @@ This directory contains the detailed operating rules for AI Morning. `AGENTS.md`
 | When the task involves | Read before acting |
 |---|---|
 | Researching or drafting a daily edition | `practical-learning.md`, `research-and-evidence.md`, `event-identity-and-content.md`, `vietnamese-editorial-style.md`, `quality-workflow.md`, `../content-schema.md`, `../news-pipeline-plan.md`, `../../config/news-sources.json`, and `../../data/news-index.json` |
-| Rewriting, polishing, or reviewing Vietnamese copy | `vietnamese-editorial-style.md`; also read `event-identity-and-content.md` when facts, section placement, or content fields may change |
+| Writing worked examples and explanatory illustrations, or reviewing Vietnamese copy | `vietnamese-editorial-style.md`; also read `event-identity-and-content.md` when facts, section placement, or content fields may change |
 | Adding, removing, or moving a news item | `event-identity-and-content.md`, `research-and-evidence.md`, and `../content-schema.md` |
 | Changing freshness, cutoff, sources, evidence, or research behavior | `research-and-evidence.md`, `../news-pipeline-plan.md`, and `../content-schema.md` |
 | Changing event IDs, deduplication, material updates, or section ownership | `event-identity-and-content.md`, `../content-schema.md`, and `../news-pipeline-plan.md` |

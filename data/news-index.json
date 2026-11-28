@@ -4430,8 +4430,8 @@
       "current_signature_key": "cloudflare|mcp-server-portals|general-availability|approved-endpoint-access-activity-logging",
       "first_published_at": "2026-09-24",
       "first_edition": "2026-09-25",
-      "title": "Cloudflare gom MCP server được phê duyệt vào một endpoint",
-      "fingerprint": "cloudflare gom mcp server duoc phe duyet vao mot endpoint",
+      "title": "Cổng MCP của Cloudflare gom nhiều công cụ về một địa chỉ",
+      "fingerprint": "cong mcp cua cloudflare gom nhieu cong cu ve mot dia chi",
       "canonical_sources": [
         "https://developers.cloudflare.com/changelog/post/2026-09-24-mcp-portals-ga"
       ],

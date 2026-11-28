@@ -54,7 +54,7 @@
       },
       "published_at": "2026-09-24",
       "freshness": "NEW_TODAY",
-      "title": "Cloudflare gom MCP server được phê duyệt vào một endpoint",
+      "title": "Cổng MCP của Cloudflare gom nhiều công cụ về một địa chỉ",
       "sources": [
         {
           "label": "Cloudflare: MCP server portals GA",
@@ -67,11 +67,21 @@
       "strength": "EMERGING",
       "importance": "LEAD",
       "paragraphs": [
-        "Cloudflare đưa MCP server portals lên GA cho khách hàng. Portal cung cấp một endpoint tới các máy chủ MCP đã được phê duyệt; Cloudflare Access ghi hoạt động gọi công cụ, prompt và tài nguyên.",
-        "So với giai đoạn beta, cổng có thêm định tuyến qua Gateway, quản lý phiên và xác thực bằng service token cho agent tự động. Logpush cho phép chuyển nhật ký ra hệ thống bên ngoài. Nhóm đang quản lý nhiều kết nối MCP có thể dùng các khả năng này để theo dõi quyền và hoạt động tập trung.",
-        "Nên bắt đầu với một server và hai tài khoản có quyền khác nhau. Kiểm tra công cụ nào xuất hiện, lời gọi nào được chấp nhận và log có đủ thông tin để truy lại hay không. Việc gom về một endpoint chỉ hữu ích khi cấu hình quyền ở cổng và dịch vụ đích đều được kiểm tra bằng hành vi cụ thể."
+        "Ngày 24/9, Cloudflare mở cổng MCP cho tất cả khách hàng. MCP là giao thức để trợ lý AI dùng công cụ bên ngoài. Qua cổng này, nhóm phát triển có thể cấp cho trợ lý một địa chỉ chung để kết nối với các máy chủ MCP đã duyệt.",
+        "Ví dụ, một kỹ sư hỏi trợ lý: “Lỗi QA-42 còn mở không? Cho mình xem hướng dẫn tái hiện.” Trạng thái mới nhất nằm trong hệ thống ticket. Các bước tái hiện lại nằm trong kho tài liệu nội bộ.",
+        "Khi kết nối trực tiếp, người dùng khai báo hai địa chỉ trong trợ lý, mỗi địa chỉ cho một hệ thống. Qua cổng Cloudflare, quản trị viên thêm hai hệ thống vào cổng một lần. Người dùng chỉ nhập địa chỉ cổng. Để trả lời đủ câu hỏi, trợ lý vẫn cần đọc cả hai nguồn.",
+        "Quyền đọc cũng đi theo từng dịch vụ. Nếu kho tài liệu yêu cầu đăng nhập qua OAuth, người dùng vẫn phải kết nối tài khoản của mình. Vì vậy, một kỹ sư có quyền xem ticket QA-42 vẫn có thể phải xin quyền đọc hướng dẫn tái hiện.",
+        "Nhóm vận hành có thể mở nhật ký Cloudflare Access để xem trợ lý đã gọi công cụ nào. Access cũng ghi hoạt động liên quan đến prompt và tài nguyên. Bản phát hành bổ sung định tuyến qua Gateway, quản lý phiên, token cho trợ lý tự động và xuất nhật ký qua Logpush."
       ],
-      "action": "Kết nối thử một MCP server, dùng hai vai trò khác nhau và đối chiếu lời gọi với log Access."
+      "action": "Thử cùng câu hỏi QA-42 với hai tài khoản thử nghiệm, một tài khoản chỉ đọc được ticket và một tài khoản đọc được cả hai nguồn. Đối chiếu câu trả lời với quyền đã cấp và các lời gọi ghi trong Access.",
+      "visual": {
+        "kind": "image",
+        "key": "explainer",
+        "src": "editorial/2026-09-25/cloudflare-mcp-server-portals-approved-endpoint-access-activity-logging-hd.png",
+        "alt": "Ở cách trực tiếp, hai mũi tên nối trợ lý tới hệ thống ticket và kho tài liệu. Ở cách qua cổng, một mũi tên nối trợ lý tới cổng MCP của Cloudflare rồi tách thành hai nhánh tới cùng hai hệ thống.",
+        "caption": "Cùng câu hỏi về QA-42, số địa chỉ cần khai báo trong trợ lý giảm từ hai xuống một. Hai nguồn dữ liệu vẫn nằm ở hai hệ thống riêng.",
+        "credit": "Đồ họa của AI Morning, dựa trên tài liệu Cloudflare."
+      }
     }
   ],
   "releases": [],

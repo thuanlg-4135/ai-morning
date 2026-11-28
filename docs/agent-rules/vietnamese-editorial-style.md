@@ -55,6 +55,14 @@ Prefer the precise noun or phrase:
 
 Do not replace every occurrence mechanically. Rewrite the sentence so it states the exact evidence, environment, effect, or availability being discussed.
 
+## Worked examples and explanatory visuals
+
+- For a story whose main point is how a technology works or what it changes, give the reader one plausible task. Name the input, where it goes, and the result the reader needs. Mark an invented scenario with `Ví dụ` and keep it separate from reported deployments and measurements.
+- Show both approaches doing the same task. Name what the reader configures, calls, sees, or pays in each approach. Count the thing that actually changes. A reduction in configured addresses does not establish faster responses or fewer underlying calls.
+- Use the story’s visual to answer the question the prose raises. Draw a flow for handoffs, an annotated screenshot for a UI change, or a labeled chart for comparable measurements. Pair labels and units with the actual evidence. A product logo or mood illustration alone cannot explain the mechanism.
+- Introduce the example before the figure. Write a caption that states the comparison and alt text that conveys the relationship. Check labels and arrows at phone width. For a comparison image, use the existing image field with `visual.key` set to `explainer`. The Cloudflare MCP story dated 2026-09-25 is a worked example.
+- Keep short notices proportionate. When there is no meaningful comparison, illustrate the relevant observation directly. Never invent a benchmark or outcome to fill a graphic.
+
 ## Technical language
 
 - Keep product names and widely understood terms such as API, model, token, prompt, runtime, benchmark, latency, cache, CLI, and IDE.
