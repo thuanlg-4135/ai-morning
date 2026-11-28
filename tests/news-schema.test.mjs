@@ -131,3 +131,18 @@ test('English translations are complete and keyed by stable event_id', () => {
   delete complete.translations.en.brief['default-brief-event'];
   assert(codes(validateEditionSchema(complete, { filename: '2026-08-25.json' })).has('INCOMPLETE_TRANSLATION'));
 });
+
+test('analysis sections point to existing paragraphs and background reading predates the issue', () => {
+  const trend = makeTrend({
+    paragraphs: ['Announcement.', 'Example.', 'What changes.'],
+    subheads: {2: 'The workflow'},
+    background_links: [{label: 'Reference', url: 'https://example.com/guide', published_at: '2026-08-01'}]
+  });
+  const edition = makeEdition({trends: [trend]});
+  const check = () => codes(validateEditionSchema(edition, {filename: '2026-08-25.json'}));
+  assert.equal(check().size, 0);
+  trend.subheads = {3: 'Missing paragraph'};
+  trend.background_links[0].published_at = edition.edition_date;
+  assert(check().has('INVALID_SUBHEAD'));
+  assert(check().has('INVALID_BACKGROUND_READING'));
+});

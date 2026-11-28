@@ -282,6 +282,10 @@ Known keys:
 
 An unknown key renders a neutral editorial fallback and does not fail the build. Every visual uses the caption supplied by JSON.
 
+## Optional reading aids for analysis
+
+On a trend, `subheads` maps zero-based paragraph positions to short section titles. The first two paragraphs can introduce the news and a worked example. Assign titles from position 2 onward. `background_links` contains HTTPS links with a label, URL and earlier publication date (YYYY-MM-DD). This is background reading available before the edition date. It supplements the required, independently validated news evidence in `sources`. For English overlays supply translated `subheads` and `background_labels` in link order if displaying these aids.
+
 ## Adding an edition
 
 1. Read `AGENTS.md` and `data/news-index.json`.

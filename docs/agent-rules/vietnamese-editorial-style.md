@@ -63,6 +63,12 @@ Do not replace every occurrence mechanically. Rewrite the sentence so it states 
 - Introduce the example before the figure. Write a caption that states the comparison and alt text that conveys the relationship. Check labels and arrows at phone width. For a comparison image, use the existing image field with `visual.key` set to `explainer`. The Cloudflare MCP story dated 2026-09-25 is a worked example.
 - Keep short notices proportionate. When there is no meaningful comparison, illustrate the relevant observation directly. Never invent a benchmark or outcome to fill a graphic.
 
+## Depth for the lead analysis
+
+Develop the lead until the reader can make a decision. Explain the mechanism using one task, show a realistic edge case and its expected outcome, then say what to inspect to distinguish two plausible explanations. Identify who benefits, the ongoing work they take on, and when a simpler approach suffices. Keep release notes and minor briefs short when the evidence supports only a short item.
+
+For a longer analysis, give each change of question a short descriptive subheading. Link dated background material separately from the announcement that establishes the news. Use the actual field names, access conditions or plan limits when these change what a reader can do. Do not imply that a hypothetical trial was run.
+
 ## Technical language
 
 - Keep product names and widely understood terms such as API, model, token, prompt, runtime, benchmark, latency, cache, CLI, and IDE.

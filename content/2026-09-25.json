@@ -57,7 +57,7 @@
       "title": "Cổng MCP của Cloudflare gom nhiều công cụ về một địa chỉ",
       "sources": [
         {
-          "label": "Cloudflare: MCP server portals GA",
+          "label": "Thông báo phát hành cổng MCP của Cloudflare, 24/9/2026",
           "url": "https://developers.cloudflare.com/changelog/post/2026-09-24-mcp-portals-ga/",
           "type": "official",
           "published_at": "2026-09-24"
@@ -67,13 +67,17 @@
       "strength": "EMERGING",
       "importance": "LEAD",
       "paragraphs": [
-        "Ngày 24/9, Cloudflare mở cổng MCP cho tất cả khách hàng. MCP là giao thức để trợ lý AI dùng công cụ bên ngoài. Qua cổng này, nhóm phát triển có thể cấp cho trợ lý một địa chỉ chung để kết nối với các máy chủ MCP đã duyệt.",
-        "Ví dụ, một kỹ sư hỏi trợ lý: “Lỗi QA-42 còn mở không? Cho mình xem hướng dẫn tái hiện.” Trạng thái mới nhất nằm trong hệ thống ticket. Các bước tái hiện lại nằm trong kho tài liệu nội bộ.",
-        "Khi kết nối trực tiếp, người dùng khai báo hai địa chỉ trong trợ lý, mỗi địa chỉ cho một hệ thống. Qua cổng Cloudflare, quản trị viên thêm hai hệ thống vào cổng một lần. Người dùng chỉ nhập địa chỉ cổng. Để trả lời đủ câu hỏi, trợ lý vẫn cần đọc cả hai nguồn.",
-        "Quyền đọc cũng đi theo từng dịch vụ. Nếu kho tài liệu yêu cầu đăng nhập qua OAuth, người dùng vẫn phải kết nối tài khoản của mình. Vì vậy, một kỹ sư có quyền xem ticket QA-42 vẫn có thể phải xin quyền đọc hướng dẫn tái hiện.",
-        "Nhóm vận hành có thể mở nhật ký Cloudflare Access để xem trợ lý đã gọi công cụ nào. Access cũng ghi hoạt động liên quan đến prompt và tài nguyên. Bản phát hành bổ sung định tuyến qua Gateway, quản lý phiên, token cho trợ lý tự động và xuất nhật ký qua Logpush."
+        "Ngày 24/9, Cloudflare mở cổng MCP cho tất cả khách hàng. MCP là giao thức giúp trợ lý AI dùng công cụ bên ngoài. Người dùng nhập một địa chỉ vào trợ lý, còn nhóm quản trị chọn những máy chủ nào được kết nối qua địa chỉ đó.",
+        "Ví dụ, một kỹ sư hỏi: “Lỗi QA-42 còn mở không? Cho mình xem hướng dẫn tái hiện.” Trạng thái lỗi nằm trong hệ thống ticket. Các bước tái hiện nằm ở kho tài liệu nội bộ. Muốn trả lời đủ, trợ lý phải tra cả hai nơi.",
+        "Khi kết nối trực tiếp, người dùng thêm địa chỉ máy chủ MCP của hệ thống ticket vào trợ lý, rồi thêm địa chỉ của kho tài liệu. Nếu nhóm đổi cách kết nối, từng người có thể phải sửa cấu hình trên máy mình.",
+        "Với cổng MCP, quản trị viên đăng ký hai máy chủ ở một nơi. Mỗi người nhập địa chỉ cổng vào trợ lý và đăng nhập. Khi nhóm duyệt thêm một máy chủ, người có quyền có thể dùng nó qua địa chỉ đã lưu. Phần việc tiết kiệm được là phân phối và chỉnh cấu hình cho từng người. Hai nguồn vẫn phải được tra cứu, nên sơ đồ không cho biết câu trả lời có nhanh hơn hay không.",
+        "Giả sử Mai thuộc nhóm QA và đọc được cả ticket lẫn tài liệu. Huy ở nhóm hỗ trợ, xem được ticket nhưng chưa được chia sẻ hướng dẫn nội bộ. Cả hai nhập cùng một địa chỉ cổng. Danh tính dùng để vào cổng quyết định họ được thấy máy chủ nào. Với một dịch vụ dùng OAuth, mỗi người còn phải kết nối tài khoản của mình với dịch vụ đó.",
+        "Nếu QA-42 đang mở, câu trả lời mong đợi cho Mai là trạng thái kèm đường dẫn tới hướng dẫn. Với Huy, trợ lý chỉ nên xác nhận phần trạng thái đã đọc được và nói rõ chưa lấy được tài liệu. Đây là kết quả mong đợi trong ví dụ. Một câu trả lời trôi chảy vẫn có thể sai nếu trợ lý tự điền phần còn thiếu.",
+        "Khi trợ lý chỉ trả lời được nửa câu, hãy bắt đầu từ thời điểm Huy đặt câu hỏi. Trong dữ liệu nhật ký cổng, đối chiếu người dùng, máy chủ đích và tên công cụ. Trường Success và Error cho biết kết quả của lời gọi. Nếu chỉ thấy lượt tra ticket, cần kiểm tra trợ lý có thấy công cụ đọc tài liệu hay không. Nếu thấy lượt gọi sang kho tài liệu bị từ chối, hãy kiểm tra tài khoản và quyền ở kho đó.",
+        "Một lời gọi thành công cho biết công cụ đã xử lý yêu cầu. Để kiểm tra câu trả lời cuối cùng, vẫn phải đối chiếu trạng thái ticket và mở đường dẫn tài liệu. Nhóm dùng gói Enterprise có thể xuất nhật ký qua Logpush để tra cùng các hệ thống khác. Với tác vụ chậm, ServerResponseDurationMs đo thời gian phản hồi của máy chủ đích, chỉ là một phần thời gian người dùng chờ.",
+        "Nếu chỉ một kỹ sư dùng một công cụ, khai báo trực tiếp thường dễ theo dõi hơn. Cổng đáng thử khi nhiều người phải cài cùng bộ công cụ, các vai trò có quyền khác nhau hoặc đội vận hành thường xuyên cần truy lại một lời gọi. Đổi lại, đội phải có người quản lý danh sách máy chủ, chính sách ở cổng và việc kết nối lại khi quyền ở dịch vụ đích thay đổi."
       ],
-      "action": "Thử cùng câu hỏi QA-42 với hai tài khoản thử nghiệm, một tài khoản chỉ đọc được ticket và một tài khoản đọc được cả hai nguồn. Đối chiếu câu trả lời với quyền đã cấp và các lời gọi ghi trong Access.",
+      "action": "Chọn hai công cụ chỉ đọc và hai tài khoản thử có quyền khác nhau. Hỏi cùng câu về QA-42, lưu hai câu trả lời rồi đối chiếu với dữ liệu gốc và nhật ký. Chỉ mở rộng thử nghiệm khi nhóm giải thích được vì sao từng tài khoản xem được hoặc thiếu phần nào.",
       "visual": {
         "kind": "image",
         "key": "explainer",
@@ -81,7 +85,30 @@
         "alt": "Ở cách trực tiếp, hai mũi tên nối trợ lý tới hệ thống ticket và kho tài liệu. Ở cách qua cổng, một mũi tên nối trợ lý tới cổng MCP của Cloudflare rồi tách thành hai nhánh tới cùng hai hệ thống.",
         "caption": "Cùng câu hỏi về QA-42, số địa chỉ cần khai báo trong trợ lý giảm từ hai xuống một. Hai nguồn dữ liệu vẫn nằm ở hai hệ thống riêng.",
         "credit": "Đồ họa của AI Morning, dựa trên tài liệu Cloudflare."
-      }
+      },
+      "subheads": {
+        "2": "Ai còn phải cấu hình kết nối?",
+        "4": "Cùng một cổng, hai người thấy gì?",
+        "6": "Theo dấu một câu trả lời thiếu",
+        "8": "Khi nào đáng thêm cổng MCP?"
+      },
+      "background_links": [
+        {
+          "label": "Cách Cloudflare phân phối công cụ và áp dụng chính sách truy cập",
+          "url": "https://blog.cloudflare.com/zero-trust-mcp-server-portals/",
+          "published_at": "2025-08-26"
+        },
+        {
+          "label": "Đăng nhập tài khoản ở dịch vụ đích qua OAuth",
+          "url": "https://developers.cloudflare.com/changelog/post/2026-07-31-mcp-portal-manual-oauth/",
+          "published_at": "2026-07-31"
+        },
+        {
+          "label": "Các trường nhật ký MCP và điều kiện dùng Logpush",
+          "url": "https://developers.cloudflare.com/changelog/post/2026-02-27-mcp-portal-logpush/",
+          "published_at": "2026-02-27"
+        }
+      ]
     }
   ],
   "releases": [],

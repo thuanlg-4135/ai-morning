@@ -314,6 +314,15 @@ export function validateEditionSchema(edition, { filename } = {}) {
       if (!Array.isArray(trend.paragraphs) || trend.paragraphs.length === 0 || trend.paragraphs.some((item) => !hasText(item))) {
         errors.push(schemaIssue(resolvedFilename, field + '.paragraphs', 'INVALID_TREND_PARAGRAPHS', 'Expected a non-empty array of paragraphs.'));
       }
+      if (trend.subheads !== undefined && (!isRecord(trend.subheads) || Object.entries(trend.subheads).some(([position, title]) =>
+        !/^\d+$/.test(position) || String(Number(position)) !== position || Number(position) < 2 || Number(position) >= (trend.paragraphs?.length || 0) || !hasText(title)))) {
+        errors.push(schemaIssue(resolvedFilename, field + '.subheads', 'INVALID_SUBHEAD', 'Section titles must refer to existing paragraphs after the introduction.'));
+      }
+      if (trend.background_links !== undefined && (!Array.isArray(trend.background_links) || trend.background_links.some(link =>
+        !isRecord(link) || !hasText(link.label) || !isHttpUrl(link.url) || !link.url.startsWith('https://') ||
+        !isCalendarDate(link.published_at) || link.published_at >= edition.edition_date))) {
+        errors.push(schemaIssue(resolvedFilename, field + '.background_links', 'INVALID_BACKGROUND_READING', 'Use a labeled HTTPS reference with a dated publication before this edition.'));
+      }
       if (!TREND_STRENGTH_VALUES.has(trend.strength)) {
         errors.push(schemaIssue(resolvedFilename, field + '.strength', 'INVALID_TREND_STRENGTH', 'Expected one of: ' + enumList(TREND_STRENGTH_VALUES) + '.'));
       }
