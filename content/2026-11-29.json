@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "edition_date": "2026-11-29",
+  "edition_type": "daily_ai_catchup",
+  "locale": "vi-VN",
+  "edition_mode": "QUIET",
+  "headline": "llama.cpp sửa cách chọn mẫu cho phép đo KL",
+  "dek": "Cùng lệnh đánh giá một mô hình, hai phiên bản công cụ có thể đọc số đoạn khác nhau. Số hôm nay cũng điểm lại yêu cầu .NET khi thử Godot 4.8 RC 1.",
+  "meta": {
+    "cutoff_at": "2026-11-29T07:00:00+07:00",
+    "window_started_at": "2026-11-28T07:00:00+07:00",
+    "research_notes": [
+      "Đã rà các nguồn mô hình, công cụ lập trình, nghiên cứu, bảo mật và game. Godot thuộc cửa sổ bối cảnh 72 giờ."
+    ]
+  },
+  "trends": [
+    {
+      "event_id": "llamacpp-b12843-kl-divergence-chunks",
+      "event_signature": {
+        "organization": "ggml-org",
+        "product": "llama-cpp",
+        "action": "release",
+        "artifact": "b12843-kl-divergence-chunks"
+      },
+      "published_at": "2026-11-28T22:30:41Z",
+      "freshness": "NEW_TODAY",
+      "sources": [
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12843",
+          "type": "official",
+          "label": "llama.cpp · Ghi chú phát hành b12843",
+          "published_at": "2026-11-28T22:30:41Z"
+        }
+      ],
+      "visual": {
+        "kind": "image",
+        "key": "explainer",
+        "src": "editorial/2026-11-29/llamacpp-b12843-kl-divergence-chunks-hd.png",
+        "alt": "Với cùng tệp giả định 100 đoạn và giới hạn 4, bản trước đo cả 100 đoạn, còn b12843 đo 4 đoạn.",
+        "caption": "Hai lần chạy chỉ khác phiên bản công cụ. Con số trong hình là số đoạn được chọn theo mã nguồn, không phải thời gian chạy đo được.",
+        "credit": "Đồ họa của AI Morning."
+      },
+      "title": "llama.cpp sửa giới hạn mẫu khi đo độ lệch giữa hai mô hình",
+      "strength": "ESTABLISHED",
+      "importance": "LEAD",
+      "subheads": {
+        "2": "Vì sao cùng lệnh lại đo khác mẫu?",
+        "3": "Khi nào kết quả vẫn giống nhau?",
+        "4": "Kiểm chứng trước khi so điểm",
+        "5": "Ai nên cập nhật?"
+      },
+      "paragraphs": [
+        "Bản b12843 sửa một lỗi trong llama-perplexity. Khi dùng --kl-divergence để đo độ lệch giữa phân bố xác suất token của mô hình đang thử và bản tham chiếu, công cụ đã biết dừng ở số đoạn đặt bằng --chunks. Trước đó chế độ này có thể đọc hết các đoạn dù người chạy đã đặt giới hạn.",
+        "Ví dụ giả định, một kỹ sư muốn kiểm tra nhanh bản mô hình đã lượng tử hóa trước khi đưa vào ứng dụng. Tệp tham chiếu chứa 100 đoạn. Cả hai lần chạy dùng cùng mô hình, cùng tệp và cùng tham số --chunks 4. Người kỹ sư cần kết quả trên bốn đoạn để quyết định có chạy phép đánh giá đầy đủ hay không.",
+        "Ở bản cũ, số đoạn của tệp quyết định phạm vi phép đo KL. Bản sửa lấy số nhỏ hơn giữa số đoạn có sẵn và giới hạn do người dùng đặt, nếu giới hạn từ 0 trở lên. Trong ví dụ trên, hai con số KL vì thế có thể mô tả hai tập mẫu khác nhau dù câu lệnh giống hệt.",
+        "Nếu tệp tham chiếu chỉ có ba đoạn và vẫn đặt giới hạn bốn, cả hai phiên bản đều dùng ba đoạn. Một lần chạy như vậy không phân biệt được hai cách xử lý.",
+        "Để kiểm chứng, hãy lưu mã phiên bản, dùng chung tệp tham chiếu có nhiều hơn bốn đoạn và giữ nguyên tệp mô hình. Đối chiếu số đoạn đã xử lý trước khi đọc giá trị KL. Nếu số đoạn khác nhau, hãy chạy lại trên cùng phạm vi trước khi quy chênh lệch cho lượng tử hóa.",
+        "Bản sửa đáng dùng cho nhóm có bước đánh giá nhanh trong CI rồi mới chạy toàn bộ tập mẫu. Nhóm cần ghi số đoạn bên cạnh mỗi kết quả và giữ một phép đo đầy đủ cho quyết định phát hành. Nếu quy trình vốn luôn đánh giá toàn bộ tệp, riêng thay đổi này ít ảnh hưởng đến cách đọc kết quả."
+      ],
+      "action": "Ghi phiên bản llama-perplexity và số đoạn đã xử lý vào cùng báo cáo KL."
+    }
+  ],
+  "brief": [
+    {
+      "event_id": "godot-4-8-rc1-release",
+      "event_signature": {
+        "organization": "godot",
+        "product": "godot",
+        "action": "release",
+        "artifact": "4-8-rc1"
+      },
+      "published_at": "2026-11-27",
+      "freshness": "CONTEXT_72H",
+      "sources": [
+        {
+          "url": "https://godotengine.org/article/release-candidate-godot-4-8-rc-1/",
+          "type": "official",
+          "label": "Godot · Thông báo 4.8 RC 1",
+          "published_at": "2026-11-27"
+        }
+      ],
+      "visual": {
+        "kind": "image",
+        "key": "explainer",
+        "src": "editorial/2026-11-29/godot-4-8-rc1-release-hd.png",
+        "alt": "Dự án dùng C# cần bản Godot .NET và .NET 10 trở lên. Dự án chỉ dùng GDScript có thể chọn bản Standard.",
+        "caption": "Cùng mục tiêu mở dự án bằng RC 1, mã C# cần bản .NET. Với GDScript, bản Standard đã đủ.",
+        "credit": "Đồ họa của AI Morning."
+      },
+      "title": "Godot 4.8 có bản RC đầu tiên, bản C# yêu cầu .NET 10",
+      "text": "Ngày 27/11, Godot công bố 4.8 RC 1 sau khi chốt tính năng. Bản .NET yêu cầu .NET 10.0 trở lên, còn bản Standard hỗ trợ GDScript. Nếu chuẩn bị nâng một game C#, hãy mở bản sao dự án và kiểm tra cả SDK trên máy build trước khi đổi phiên bản của nhóm."
+    }
+  ],
+  "releases": [],
+  "radar": [],
+  "developer_memo": {
+    "title": "Đọc lại báo cáo đánh giá mô hình",
+    "direct_answer": "Kiểm tra tập mẫu của hai lần chạy trước khi so sánh điểm.",
+    "actions": [
+      "Lưu số đoạn cùng phiên bản công cụ trong kết quả CI."
+    ],
+    "avoid": [
+      "Suy ra chất lượng toàn bộ mô hình từ một lần chạy bốn đoạn."
+    ]
+  },
+  "takeaway": "Đối chiếu số đoạn trước khi dùng điểm KL để chọn bản mô hình."
+}

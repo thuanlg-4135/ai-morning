@@ -2,8 +2,8 @@
   "schema_version": 3,
   "generated_from": {
     "first_edition": "2026-08-22",
-    "last_edition": "2026-09-27",
-    "edition_count": 37,
+    "last_edition": "2026-11-29",
+    "edition_count": 38,
     "source_registry_count": 45
   },
   "events": [
@@ -4775,6 +4775,88 @@
             "artifact": "memory-usage-dashboard-cli"
           },
           "signature_key": "vercel|sandbox|feature-update|memory-usage-dashboard-cli",
+          "material_update": null,
+          "update_kind": null,
+          "dedupe_override_reason": null
+        }
+      ]
+    },
+    {
+      "event_id": "godot-4-8-rc1-release",
+      "event_signature": {
+        "organization": "godot",
+        "product": "godot",
+        "action": "release",
+        "artifact": "4-8-rc1"
+      },
+      "signature_key": "godot|godot|release|4-8-rc1",
+      "current_event_signature": {
+        "organization": "godot",
+        "product": "godot",
+        "action": "release",
+        "artifact": "4-8-rc1"
+      },
+      "current_signature_key": "godot|godot|release|4-8-rc1",
+      "first_published_at": "2026-11-27",
+      "first_edition": "2026-11-29",
+      "title": "Godot 4.8 có bản RC đầu tiên, bản C# yêu cầu .NET 10",
+      "fingerprint": "godot 4 8 co ban rc dau tien ban c yeu cau net 10",
+      "canonical_sources": [
+        "https://godotengine.org/article/release-candidate-godot-4-8-rc-1"
+      ],
+      "occurrences": [
+        {
+          "edition_date": "2026-11-29",
+          "section": "brief",
+          "published_at": "2026-11-27",
+          "event_signature": {
+            "organization": "godot",
+            "product": "godot",
+            "action": "release",
+            "artifact": "4-8-rc1"
+          },
+          "signature_key": "godot|godot|release|4-8-rc1",
+          "material_update": null,
+          "update_kind": null,
+          "dedupe_override_reason": null
+        }
+      ]
+    },
+    {
+      "event_id": "llamacpp-b12843-kl-divergence-chunks",
+      "event_signature": {
+        "organization": "ggml-org",
+        "product": "llama-cpp",
+        "action": "release",
+        "artifact": "b12843-kl-divergence-chunks"
+      },
+      "signature_key": "ggml-org|llama-cpp|release|b12843-kl-divergence-chunks",
+      "current_event_signature": {
+        "organization": "ggml-org",
+        "product": "llama-cpp",
+        "action": "release",
+        "artifact": "b12843-kl-divergence-chunks"
+      },
+      "current_signature_key": "ggml-org|llama-cpp|release|b12843-kl-divergence-chunks",
+      "first_published_at": "2026-11-28T22:30:41Z",
+      "first_edition": "2026-11-29",
+      "title": "llama.cpp sửa giới hạn mẫu khi đo độ lệch giữa hai mô hình",
+      "fingerprint": "llama cpp sua gioi han mau khi do do lech giua hai mo hinh",
+      "canonical_sources": [
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b12843"
+      ],
+      "occurrences": [
+        {
+          "edition_date": "2026-11-29",
+          "section": "trends",
+          "published_at": "2026-11-28T22:30:41Z",
+          "event_signature": {
+            "organization": "ggml-org",
+            "product": "llama-cpp",
+            "action": "release",
+            "artifact": "b12843-kl-divergence-chunks"
+          },
+          "signature_key": "ggml-org|llama-cpp|release|b12843-kl-divergence-chunks",
           "material_update": null,
           "update_kind": null,
           "dedupe_override_reason": null
