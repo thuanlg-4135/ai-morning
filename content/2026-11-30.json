@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "edition_date": "2026-11-30",
+  "locale": "vi-VN",
+  "edition_type": "daily_ai_catchup",
+  "edition_mode": "QUIET",
+  "headline": "Qwen Code cho chọn nơi tạo worktree của phiên làm việc",
+  "dek": "Bản 0.29.1 cho CLI và Web Shell dùng chung thư mục worktree do nhóm chọn. Đổi vị trí có thể giúp tránh quét mã hai lần, nhưng cần tính đến các phiên đang mở.",
+  "brief": [
+    {
+      "event_id": "llamacpp-b12847-minicpm5-moe",
+      "event_signature": {
+        "organization": "ggml-org",
+        "product": "llama-cpp",
+        "action": "integration",
+        "artifact": "minicpm5-moe-gguf"
+      },
+      "published_at": "2026-11-29T18:11:59Z",
+      "freshness": "NEW_TODAY",
+      "title": "llama.cpp bổ sung hỗ trợ MiniCPM5 MoE",
+      "text": "Bản b12847 bổ sung hỗ trợ chạy MiniCPM5 MoE ở định dạng GGUF. Tác giả PR đã thử ba biến thể của MiniCPM5-15B-A2.5B trên một GPU NVIDIA H800 80 GB. Nếu định đưa mô hình vào ứng dụng, hãy đo bộ nhớ và tốc độ sinh token trên đúng GPU sẽ dùng.",
+      "sources": [
+        {
+          "label": "llama.cpp · Bản phát hành b12847",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12847",
+          "published_at": "2026-11-29T18:11:59Z",
+          "type": "official"
+        },
+        {
+          "label": "PR #32644 · Bản hợp nhất và kết quả thử nghiệm",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/32644",
+          "published_at": "2026-11-29T17:38:44Z",
+          "type": "official"
+        }
+      ],
+      "visual": {
+        "kind": "image",
+        "src": "editorial/2026-11-30/llamacpp-b12847-minicpm5-moe-hd.png",
+        "alt": "Ba tệp GGUF BF16, Q8_0 và Q4_K_M của cùng mô hình đều sinh được văn bản trên một H800 80 GB theo tác giả PR.",
+        "caption": "Các tệp khác nhau ở cách biểu diễn trọng số. Kết quả ghi nhận khả năng sinh văn bản trên cùng GPU, chưa cho biết tệp nào nhanh hơn.",
+        "credit": "Đồ họa của AI Morning theo phần Validation của PR #32644."
+      }
+    }
+  ],
+  "trends": [
+    {
+      "event_id": "qwen-code-0-29-1-worktree-root",
+      "event_signature": {
+        "organization": "qwenlm",
+        "product": "qwen-code",
+        "action": "feature-update",
+        "artifact": "configurable-worktree-root"
+      },
+      "published_at": "2026-11-29T17:43:37Z",
+      "freshness": "NEW_TODAY",
+      "importance": "LEAD",
+      "strength": "ESTABLISHED",
+      "title": "Qwen Code cho chọn thư mục chứa worktree",
+      "editorial_theme": "coding-agent-workspaces",
+      "editorial_angle": "worktree-location-and-session-restore",
+      "paragraphs": [
+        "Qwen Code 0.29.1 cho phép chọn nơi đặt worktree, tức thư mục Git dùng để làm một tác vụ riêng trong cùng kho mã. Cả CLI và Web Shell đều đọc thiết lập worktree.root. Trước đây, Qwen Code đặt các thư mục này dưới .qwen/worktrees.",
+        "Ví dụ giả định, nhóm cần mở một worktree tên QA-42 để sửa bộ lọc ngày. Công cụ theo dõi tệp của dự án đã bỏ qua .worktrees/ nhưng vẫn quét .qwen/worktrees/. Với cùng kho mã và cùng tác vụ, sơ đồ cho thấy lúc nào công cụ này nhìn thấy thêm một bản mã nguồn.",
+        "Giữ mặc định, phiên mới làm việc tại .qwen/worktrees/QA-42. Đặt worktree.root thành .worktrees, phiên mới sẽ dùng .worktrees/QA-42. Khác biệt trong ví dụ đến từ quy tắc bỏ qua mà nhóm đã có. Nếu công cụ theo dõi tệp quét cả hai nơi, việc đổi thư mục tự nó không giảm phạm vi quét.",
+        "Qwen Code còn dùng đường dẫn đã cấu hình để kiểm tra worktree khi khôi phục và dọn phiên. Một phiên tạo trước khi đổi cấu hình có thể vẫn nằm ở thư mục cũ. Khi phiên đó nằm ngoài thư mục gốc hiện tại, bước kiểm tra có thể từ chối khôi phục. Người dùng có thể đặt lại giá trị cũ để mở phiên và hoàn tất công việc.",
+        "Để kiểm chứng trên một kho thử, hãy xem đường dẫn trong lệnh xem trước của Web Shell rồi tạo phiên QA-42. Chạy git worktree list ở thư mục dự án để xem Git đã tạo worktree ở đâu. Nếu vị trí đúng nhưng công cụ theo dõi tệp vẫn báo thay đổi hai lần, hãy đối chiếu hai đường dẫn trong nhật ký của công cụ với danh sách thư mục nó bỏ qua.",
+        "Thay đổi này đáng thử khi nhóm đã dành riêng một thư mục cho các bản làm việc và muốn CLI lẫn Web Shell tuân theo quy ước đó. Nhóm sẽ cần duy trì quy tắc bỏ qua trên máy phát triển và xử lý các phiên đang mở trước khi chuyển. Nếu chỉ một công cụ quét nhầm thư mục mặc định, thêm .qwen/worktrees/ vào cấu hình của công cụ đó thường ít việc hơn."
+      ],
+      "subheads": {
+        "2": "Bộ theo dõi tệp nhìn thấy gì?",
+        "3": "Phiên đang làm dở sẽ ra sao?",
+        "4": "Kiểm tra vị trí thực tế",
+        "5": "Khi nào đáng đổi thư mục?"
+      },
+      "action": "Chọn một phiên thử, kiểm tra đường dẫn bằng git worktree list rồi đối chiếu với nhật ký theo dõi tệp.",
+      "visual": {
+        "kind": "image",
+        "key": "explainer",
+        "src": "editorial/2026-11-30/qwen-code-0-29-1-worktree-root-hd.png",
+        "alt": "Cùng tác vụ QA-42 đi vào .qwen/worktrees theo mặc định hoặc .worktrees khi đổi cấu hình. Trong ví dụ, bộ theo dõi chỉ bỏ qua đường dẫn thứ hai.",
+        "caption": "Cả hai cách đều tạo một worktree. Trong ví dụ giả định, chỉ .worktrees/ đã có trong danh sách bỏ qua của bộ theo dõi tệp.",
+        "credit": "Đồ họa của AI Morning, dựa trên ghi chú Qwen Code 0.29.1."
+      },
+      "sources": [
+        {
+          "label": "Qwen Code 0.29.1 · Ghi chú phát hành",
+          "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.1",
+          "published_at": "2026-11-29T17:43:37Z",
+          "type": "official"
+        }
+      ],
+      "background_links": [
+        {
+          "label": "PR #18580 · Cách tạo, khôi phục và kiểm tra worktree",
+          "url": "https://github.com/QwenLM/qwen-code/pull/18580",
+          "published_at": "2026-11-28"
+        }
+      ]
+    }
+  ],
+  "releases": [],
+  "radar": [],
+  "developer_memo": {
+    "title": "Trước khi đổi cấu hình dự án",
+    "direct_answer": "Kiểm tra quy tắc bỏ qua của bộ theo dõi tệp và vị trí các phiên đang làm dở.",
+    "actions": [
+      "Đóng hoặc hoàn tất phiên cũ trước khi áp dụng đường dẫn chung cho nhóm."
+    ],
+    "avoid": [
+      "Dùng việc đổi thư mục như một phép đo hiệu năng."
+    ]
+  },
+  "takeaway": "Xem đường dẫn mà bộ theo dõi tệp đang quét rồi mới quyết định đổi worktree.root.",
+  "meta": {
+    "cutoff_at": "2026-11-30T07:00:00+07:00",
+    "window_started_at": "2026-11-29T07:00:00+07:00",
+    "scan_hours": 24,
+    "context_hours": 72,
+    "research_notes": [
+      "Đã rà nhóm mô hình, công cụ kỹ sư, nghiên cứu, vận hành và công cụ game. Bản 0.29.1 phát hành lúc 00:43 ngày 30/11 theo giờ Việt Nam. Godot RC 1 đã có trong số trước. Ví dụ QA-42 là giả định, chưa chạy thử Qwen Code."
+    ]
+  }
+}

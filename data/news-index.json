@@ -2,8 +2,8 @@
   "schema_version": 3,
   "generated_from": {
     "first_edition": "2026-08-22",
-    "last_edition": "2026-11-29",
-    "edition_count": 38,
+    "last_edition": "2026-11-30",
+    "edition_count": 39,
     "source_registry_count": 45
   },
   "events": [
@@ -4857,6 +4857,89 @@
             "artifact": "b12843-kl-divergence-chunks"
           },
           "signature_key": "ggml-org|llama-cpp|release|b12843-kl-divergence-chunks",
+          "material_update": null,
+          "update_kind": null,
+          "dedupe_override_reason": null
+        }
+      ]
+    },
+    {
+      "event_id": "llamacpp-b12847-minicpm5-moe",
+      "event_signature": {
+        "organization": "ggml-org",
+        "product": "llama-cpp",
+        "action": "integration",
+        "artifact": "minicpm5-moe-gguf"
+      },
+      "signature_key": "ggml-org|llama-cpp|integration|minicpm5-moe-gguf",
+      "current_event_signature": {
+        "organization": "ggml-org",
+        "product": "llama-cpp",
+        "action": "integration",
+        "artifact": "minicpm5-moe-gguf"
+      },
+      "current_signature_key": "ggml-org|llama-cpp|integration|minicpm5-moe-gguf",
+      "first_published_at": "2026-11-29T18:11:59Z",
+      "first_edition": "2026-11-30",
+      "title": "llama.cpp bổ sung hỗ trợ MiniCPM5 MoE",
+      "fingerprint": "llama cpp bo sung ho tro minicpm5 moe",
+      "canonical_sources": [
+        "https://github.com/ggml-org/llama.cpp/pull/32644",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b12847"
+      ],
+      "occurrences": [
+        {
+          "edition_date": "2026-11-30",
+          "section": "brief",
+          "published_at": "2026-11-29T18:11:59Z",
+          "event_signature": {
+            "organization": "ggml-org",
+            "product": "llama-cpp",
+            "action": "integration",
+            "artifact": "minicpm5-moe-gguf"
+          },
+          "signature_key": "ggml-org|llama-cpp|integration|minicpm5-moe-gguf",
+          "material_update": null,
+          "update_kind": null,
+          "dedupe_override_reason": null
+        }
+      ]
+    },
+    {
+      "event_id": "qwen-code-0-29-1-worktree-root",
+      "event_signature": {
+        "organization": "qwenlm",
+        "product": "qwen-code",
+        "action": "feature-update",
+        "artifact": "configurable-worktree-root"
+      },
+      "signature_key": "qwenlm|qwen-code|feature-update|configurable-worktree-root",
+      "current_event_signature": {
+        "organization": "qwenlm",
+        "product": "qwen-code",
+        "action": "feature-update",
+        "artifact": "configurable-worktree-root"
+      },
+      "current_signature_key": "qwenlm|qwen-code|feature-update|configurable-worktree-root",
+      "first_published_at": "2026-11-29T17:43:37Z",
+      "first_edition": "2026-11-30",
+      "title": "Qwen Code cho chọn thư mục chứa worktree",
+      "fingerprint": "qwen code cho chon thu muc chua worktree",
+      "canonical_sources": [
+        "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.1"
+      ],
+      "occurrences": [
+        {
+          "edition_date": "2026-11-30",
+          "section": "trends",
+          "published_at": "2026-11-29T17:43:37Z",
+          "event_signature": {
+            "organization": "qwenlm",
+            "product": "qwen-code",
+            "action": "feature-update",
+            "artifact": "configurable-worktree-root"
+          },
+          "signature_key": "qwenlm|qwen-code|feature-update|configurable-worktree-root",
           "material_update": null,
           "update_kind": null,
           "dedupe_override_reason": null
