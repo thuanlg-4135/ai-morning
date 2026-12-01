@@ -2,8 +2,8 @@
   "schema_version": 3,
   "generated_from": {
     "first_edition": "2026-08-22",
-    "last_edition": "2026-11-30",
-    "edition_count": 39,
+    "last_edition": "2026-12-01",
+    "edition_count": 40,
     "source_registry_count": 45
   },
   "events": [
@@ -4940,6 +4940,88 @@
             "artifact": "configurable-worktree-root"
           },
           "signature_key": "qwenlm|qwen-code|feature-update|configurable-worktree-root",
+          "material_update": null,
+          "update_kind": null,
+          "dedupe_override_reason": null
+        }
+      ]
+    },
+    {
+      "event_id": "github-copilot-jetbrains-agent-preferred-model-list",
+      "event_signature": {
+        "organization": "github",
+        "product": "copilot-jetbrains",
+        "action": "feature-update",
+        "artifact": "custom-agent-preferred-model-selection"
+      },
+      "signature_key": "github|copilot-jetbrains|feature-update|custom-agent-preferred-model-selection",
+      "current_event_signature": {
+        "organization": "github",
+        "product": "copilot-jetbrains",
+        "action": "feature-update",
+        "artifact": "custom-agent-preferred-model-selection"
+      },
+      "current_signature_key": "github|copilot-jetbrains|feature-update|custom-agent-preferred-model-selection",
+      "first_published_at": "2026-11-30T19:59:59Z",
+      "first_edition": "2026-12-01",
+      "title": "Copilot cho JetBrains chọn mô hình khả dụng đầu tiên cho agent",
+      "fingerprint": "copilot cho jetbrains chon mo hinh kha dung dau tien cho agent",
+      "canonical_sources": [
+        "https://github.blog/changelog/2026-11-30-automation-and-more-in-github-copilot-for-jetbrains"
+      ],
+      "occurrences": [
+        {
+          "edition_date": "2026-12-01",
+          "section": "trends",
+          "published_at": "2026-11-30T19:59:59Z",
+          "event_signature": {
+            "organization": "github",
+            "product": "copilot-jetbrains",
+            "action": "feature-update",
+            "artifact": "custom-agent-preferred-model-selection"
+          },
+          "signature_key": "github|copilot-jetbrains|feature-update|custom-agent-preferred-model-selection",
+          "material_update": null,
+          "update_kind": null,
+          "dedupe_override_reason": null
+        }
+      ]
+    },
+    {
+      "event_id": "github-copilot-retire-claude-opus-4-8-fast",
+      "event_signature": {
+        "organization": "github",
+        "product": "copilot",
+        "action": "deprecation",
+        "artifact": "claude-opus-4-8-fast"
+      },
+      "signature_key": "github|copilot|deprecation|claude-opus-4-8-fast",
+      "current_event_signature": {
+        "organization": "github",
+        "product": "copilot",
+        "action": "deprecation",
+        "artifact": "claude-opus-4-8-fast"
+      },
+      "current_signature_key": "github|copilot|deprecation|claude-opus-4-8-fast",
+      "first_published_at": "2026-11-30T21:12:27Z",
+      "first_edition": "2026-12-01",
+      "title": "GitHub Copilot gỡ Claude Opus 4.8 (fast)",
+      "fingerprint": "github copilot go claude opus 4 8 fast",
+      "canonical_sources": [
+        "https://github.blog/changelog/2026-11-30-claude-opus-4-8-fast-deprecated-on-november-30-2026"
+      ],
+      "occurrences": [
+        {
+          "edition_date": "2026-12-01",
+          "section": "brief",
+          "published_at": "2026-11-30T21:12:27Z",
+          "event_signature": {
+            "organization": "github",
+            "product": "copilot",
+            "action": "deprecation",
+            "artifact": "claude-opus-4-8-fast"
+          },
+          "signature_key": "github|copilot|deprecation|claude-opus-4-8-fast",
           "material_update": null,
           "update_kind": null,
           "dedupe_override_reason": null

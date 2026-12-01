@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "locale": "vi-VN",
+  "edition_type": "daily_ai_catchup",
+  "edition_date": "2026-12-01",
+  "edition_mode": "NORMAL",
+  "headline": "Copilot trong JetBrains chọn mô hình nào cho một lượt rà soát mã?",
+  "dek": "Agent tùy chỉnh nay xét danh sách mô hình theo thứ tự nhóm đã đặt. Cùng ngày, GitHub gỡ Claude Opus 4.8 (fast) khỏi Copilot.",
+  "trends": [
+    {
+      "event_id": "github-copilot-jetbrains-agent-preferred-model-list",
+      "event_signature": {
+        "organization": "github",
+        "product": "copilot-jetbrains",
+        "action": "feature-update",
+        "artifact": "custom-agent-preferred-model-selection"
+      },
+      "published_at": "2026-11-30T19:59:59Z",
+      "freshness": "NEW_TODAY",
+      "sources": [
+        {
+          "label": "GitHub · Cập nhật Copilot cho JetBrains",
+          "url": "https://github.blog/changelog/2026-11-30-automation-and-more-in-github-copilot-for-jetbrains/",
+          "type": "official",
+          "published_at": "2026-11-30T19:59:59Z"
+        }
+      ],
+      "visual": {
+        "kind": "image",
+        "key": "explainer",
+        "src": "editorial/2026-12-01/github-copilot-jetbrains-agent-preferred-model-list-hd.png",
+        "alt": "Cùng một PR, khi chỉ có B, người duyệt tự chọn B hoặc để agent lấy B từ danh sách ưu tiên A rồi B.",
+        "caption": "Hai cách đều gửi cùng bản thay đổi cho B. Danh sách ưu tiên chuyển bước chọn mô hình từ người duyệt sang agent.",
+        "credit": "Đồ họa của AI Morning theo GitHub Changelog."
+      },
+      "title": "Copilot cho JetBrains chọn mô hình khả dụng đầu tiên cho agent",
+      "importance": "LEAD",
+      "strength": "ESTABLISHED",
+      "editorial_theme": "agent-model-selection",
+      "editorial_angle": "availability-versus-review-quality",
+      "paragraphs": [
+        "Agent tùy chỉnh trong GitHub Copilot cho JetBrains nay tự chọn mô hình khả dụng đầu tiên trong danh sách ưu tiên. Nhóm có thể quyết định trước mô hình nào sẽ rà soát mã khi một thành viên không có quyền dùng lựa chọn đầu bảng.",
+        "Ví dụ giả định, một kỹ sư muốn rà soát PR sửa bộ lọc ngày để tìm ca kiểm thử còn thiếu. Nhóm ưu tiên mô hình A, kế đến là B. Tài khoản của người duyệt chỉ dùng được B. Nếu chọn thủ công, người duyệt chọn B rồi gửi phần mã thay đổi. Với agent đã cấu hình danh sách A, B, người duyệt gửi cùng phần mã đó và agent chọn B.",
+        "Thứ tự trong danh sách quyết định kết quả khi có nhiều mô hình khả dụng. Nếu cùng kỹ sư đó được cấp thêm quyền dùng A, agent sẽ chọn A cho một lượt rà soát mới. Câu hỏi và mã đầu vào vẫn như cũ. Việc mô hình được chọn đầu tiên chỉ cho biết nó phù hợp với thứ tự và quyền truy cập, chứ chưa cho biết nó tìm lỗi tốt đến đâu.",
+        "Khi kết quả rà soát khác dự kiến, hãy kiểm tra hai việc riêng. Trước hết, đối chiếu thứ tự ưu tiên với danh sách mô hình tài khoản được phép dùng. Sau đó, dùng cùng bản sửa và cùng câu hỏi để kiểm tra câu trả lời có chỉ đúng ca biên, chẳng hạn đơn hàng lúc 00:00 ngày cuối kỳ, hay không. Câu trả lời khác nhau chưa đủ để suy ra agent đã đổi mô hình.",
+        "Danh sách ưu tiên đáng dùng khi nhiều người dùng chung agent và nhóm đã chấp nhận kết quả của cả hai mô hình trên một bộ PR mẫu. Người quản lý cấu hình cần cập nhật danh sách khi quyền truy cập thay đổi. Nếu đang so sánh chất lượng hai mô hình, hãy chọn từng mô hình một và ghi lại tên cùng kết quả mỗi lượt."
+      ],
+      "subheads": {
+        "2": "Nếu cả A và B đều khả dụng?",
+        "3": "Kiểm tra lựa chọn và chất lượng thế nào?",
+        "4": "Khi nào đáng đặt danh sách ưu tiên?"
+      },
+      "action": "Thử cùng một PR có ca biên đã biết bằng hai tài khoản có quyền mô hình khác nhau, rồi ghi lại mô hình được chọn và ca kiểm thử được đề xuất."
+    }
+  ],
+  "brief": [
+    {
+      "event_id": "github-copilot-retire-claude-opus-4-8-fast",
+      "event_signature": {
+        "organization": "github",
+        "product": "copilot",
+        "action": "deprecation",
+        "artifact": "claude-opus-4-8-fast"
+      },
+      "published_at": "2026-11-30T21:12:27Z",
+      "freshness": "NEW_TODAY",
+      "sources": [
+        {
+          "label": "GitHub · Ngừng cung cấp Claude Opus 4.8 (fast)",
+          "url": "https://github.blog/changelog/2026-11-30-claude-opus-4-8-fast-deprecated-on-november-30-2026/",
+          "type": "official",
+          "published_at": "2026-11-30T21:12:27Z"
+        }
+      ],
+      "visual": {
+        "kind": "image",
+        "key": "explainer",
+        "src": "editorial/2026-12-01/github-copilot-retire-claude-opus-4-8-fast-hd.png",
+        "alt": "Claude Opus 4.8 (fast) đã bị gỡ. GitHub đề xuất Claude Opus mới nhất, tùy chính sách cho phép của tổ chức.",
+        "caption": "Việc gỡ bản fast áp dụng cho mọi trải nghiệm Copilot. Quyền dùng bản thay thế trên Business và Enterprise còn phụ thuộc vào chính sách mô hình.",
+        "credit": "Đồ họa của AI Morning theo GitHub Changelog."
+      },
+      "title": "GitHub Copilot gỡ Claude Opus 4.8 (fast)",
+      "text": "Từ 30/11, Claude Opus 4.8 (fast) đã rời danh sách mô hình của GitHub Copilot. GitHub đề xuất chuyển sang Claude Opus mới nhất. Với Business và Enterprise, bản thay thế được bật theo mặc định trừ khi quản trị viên đã tắt mặc định chung hoặc vô hiệu hóa riêng mô hình đó."
+    }
+  ],
+  "releases": [],
+  "radar": [],
+  "developer_memo": {
+    "title": "Rà lại cấu hình agent của nhóm",
+    "direct_answer": "Chọn mô hình dự phòng mà nhóm đã thử trên tác vụ cụ thể.",
+    "actions": [
+      "Kiểm tra quyền dùng từng mô hình bằng một tài khoản thành viên."
+    ],
+    "avoid": [
+      "Đánh giá chất lượng mô hình chỉ dựa vào thứ tự ưu tiên."
+    ]
+  },
+  "takeaway": "Ghi lại mô hình được chọn cùng kết quả rà soát để có thể so sánh các lượt chạy.",
+  "meta": {
+    "cutoff_at": "2026-12-01T07:00:00+07:00",
+    "window_started_at": "2026-11-30T07:00:00+07:00",
+    "scan_hours": 24,
+    "context_hours": 72,
+    "research_notes": [
+      "Đã đối chiếu thời điểm hai thông báo qua RSS chính thức của GitHub và kiểm tra sổ sự kiện. Đã rà cả nguồn mô hình, vận hành, nghiên cứu, tin độc lập và game. Ví dụ PR và quyền A, B là giả định."
+    ]
+  }
+}
