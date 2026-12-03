@@ -2,8 +2,8 @@
   "schema_version": 3,
   "generated_from": {
     "first_edition": "2026-08-22",
-    "last_edition": "2026-12-01",
-    "edition_count": 40,
+    "last_edition": "2026-12-03",
+    "edition_count": 41,
     "source_registry_count": 45
   },
   "events": [
@@ -5022,6 +5022,88 @@
             "artifact": "claude-opus-4-8-fast"
           },
           "signature_key": "github|copilot|deprecation|claude-opus-4-8-fast",
+          "material_update": null,
+          "update_kind": null,
+          "dedupe_override_reason": null
+        }
+      ]
+    },
+    {
+      "event_id": "github-ai-credit-usage-api-per-model-token-counts",
+      "event_signature": {
+        "organization": "github",
+        "product": "ai-credit-usage-api",
+        "action": "feature-update",
+        "artifact": "per-model-token-counts"
+      },
+      "signature_key": "github|ai-credit-usage-api|feature-update|per-model-token-counts",
+      "current_event_signature": {
+        "organization": "github",
+        "product": "ai-credit-usage-api",
+        "action": "feature-update",
+        "artifact": "per-model-token-counts"
+      },
+      "current_signature_key": "github|ai-credit-usage-api|feature-update|per-model-token-counts",
+      "first_published_at": "2026-12-02T18:22:05Z",
+      "first_edition": "2026-12-03",
+      "title": "GitHub trả số token theo mô hình qua API sử dụng AI",
+      "fingerprint": "github tra so token theo mo hinh qua api su dung ai",
+      "canonical_sources": [
+        "https://blog.github.com/changelog/2026-12-02-per-model-token-breakdown-in-the-ai-usage-rest-api"
+      ],
+      "occurrences": [
+        {
+          "edition_date": "2026-12-03",
+          "section": "trends",
+          "published_at": "2026-12-02T18:22:05Z",
+          "event_signature": {
+            "organization": "github",
+            "product": "ai-credit-usage-api",
+            "action": "feature-update",
+            "artifact": "per-model-token-counts"
+          },
+          "signature_key": "github|ai-credit-usage-api|feature-update|per-model-token-counts",
+          "material_update": null,
+          "update_kind": null,
+          "dedupe_override_reason": null
+        }
+      ]
+    },
+    {
+      "event_id": "github-usage-report-user-id-column",
+      "event_signature": {
+        "organization": "github",
+        "product": "billing-usage-reports",
+        "action": "feature-update",
+        "artifact": "user-id-column"
+      },
+      "signature_key": "github|billing-usage-reports|feature-update|user-id-column",
+      "current_event_signature": {
+        "organization": "github",
+        "product": "billing-usage-reports",
+        "action": "feature-update",
+        "artifact": "user-id-column"
+      },
+      "current_signature_key": "github|billing-usage-reports|feature-update|user-id-column",
+      "first_published_at": "2026-12-02T16:07:21Z",
+      "first_edition": "2026-12-03",
+      "title": "GitHub thêm user_id ngay sau username trong báo cáo sử dụng",
+      "fingerprint": "github them user id ngay sau username trong bao cao su dung",
+      "canonical_sources": [
+        "https://blog.github.com/changelog/2026-12-02-usage-reports-now-include-a-user-id-column"
+      ],
+      "occurrences": [
+        {
+          "edition_date": "2026-12-03",
+          "section": "brief",
+          "published_at": "2026-12-02T16:07:21Z",
+          "event_signature": {
+            "organization": "github",
+            "product": "billing-usage-reports",
+            "action": "feature-update",
+            "artifact": "user-id-column"
+          },
+          "signature_key": "github|billing-usage-reports|feature-update|user-id-column",
           "material_update": null,
           "update_kind": null,
           "dedupe_override_reason": null

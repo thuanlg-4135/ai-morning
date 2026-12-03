@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "edition_date": "2026-12-03",
+  "locale": "vi-VN",
+  "edition_type": "daily_ai_catchup",
+  "edition_mode": "NORMAL",
+  "headline": "Đối soát token Copilot theo mô hình bằng API của GitHub",
+  "dek": "GitHub cho phép lấy số token trực tiếp qua API. Khi đối chiếu với báo cáo tải về, cần chọn cùng phạm vi dữ liệu và lưu ý mốc bắt đầu ghi nhận ngày 01/12.",
+  "trends": [
+    {
+      "event_id": "github-ai-credit-usage-api-per-model-token-counts",
+      "event_signature": {
+        "organization": "github",
+        "product": "ai-credit-usage-api",
+        "action": "feature-update",
+        "artifact": "per-model-token-counts"
+      },
+      "published_at": "2026-12-02T18:22:05Z",
+      "freshness": "NEW_TODAY",
+      "sources": [
+        {
+          "type": "official",
+          "label": "GitHub · Số token theo mô hình trong REST API",
+          "published_at": "2026-12-02T18:22:05Z",
+          "url": "https://blog.github.com/changelog/2026-12-02-per-model-token-breakdown-in-the-ai-usage-rest-api/"
+        }
+      ],
+      "visual": {
+        "kind": "image",
+        "key": "explainer",
+        "src": "editorial/2026-12-03/github-ai-credit-usage-api-per-model-token-counts-hd.png",
+        "alt": "Để lấy số token đầu vào của một mô hình, kỹ sư có thể tải báo cáo và lọc dòng, hoặc gửi bộ lọc tới API rồi cộng trường tokenInput.",
+        "caption": "Cùng ngày và mô hình, API bỏ được bước tải tệp báo cáo. Hai cách dùng cùng định nghĩa token của GitHub.",
+        "credit": "Đồ họa của AI Morning theo GitHub Changelog."
+      },
+      "title": "GitHub trả số token theo mô hình qua API sử dụng AI",
+      "strength": "ESTABLISHED",
+      "importance": "LEAD",
+      "editorial_theme": "ai-usage-accounting",
+      "editorial_angle": "matching-report-and-api-windows",
+      "paragraphs": [
+        "GitHub đã bổ sung sáu bộ đếm token vào API báo cáo mức sử dụng tín dụng AI. Nhóm đang lấy dữ liệu qua API có thể xem số token theo từng mô hình bằng quyền truy cập hiện có. Đây là số lượng thô, trước khi tính giá hoặc chiết khấu.",
+        "Ví dụ giả định, một quản trị viên muốn biết nhóm đã gửi bao nhiêu token đầu vào cho mô hình A trong ngày 02/12. Với báo cáo tải về, người này lọc các dòng của tổ chức theo ngày và mô hình rồi cộng số token đầu vào. Với API, người này gọi GET /organizations/{org}/settings/billing/ai_credit/usage với cùng phạm vi và cộng tokenInput trên các mục tương ứng.",
+        "Trường tokenOutput cho biết số token mô hình tạo ra. GitHub tách token ảnh thành tokenImageInput và tokenImageOutput, còn tokenCacheRead và tokenCacheWrite ghi phần đọc và ghi bộ nhớ đệm. Bộ đếm ghi không bao gồm phần tạo bộ nhớ đệm kéo dài. Khi đối chiếu hai nguồn, hãy chọn đúng loại token trước khi cộng.",
+        "Đổi ví dụ sang ngày 30/11, API có thể trả 0 dù nhóm đã dùng mô hình. GitHub nhìn chung bắt đầu ghi các bộ đếm từ ngày 01/12/2026. Một số khách hàng thử sớm có dữ liệu một phần trước mốc này. Với kỳ cũ, quản trị viên có thể tải AI usage report từ trang thanh toán để kiểm tra.",
+        "Nếu hai tổng khác nhau, trước tiên hãy đối chiếu tổ chức, khoảng thời gian, mô hình và bộ lọc người dùng. Sau đó so riêng tokenInput ở từng mục với các dòng tương ứng trong báo cáo. So số token với số tín dụng trên hóa đơn sẽ trả lời một câu hỏi khác vì tín dụng còn phụ thuộc giá.",
+        "API phù hợp với nhóm cần cập nhật bảng theo dõi định kỳ và có người duy trì bộ lọc, quyền đọc và mốc bắt đầu dữ liệu. Trên Copilot Business và Enterprise, số token dành cho quản trị viên. Người dùng gói cá nhân có thể xem số của mình. Nếu chỉ đối soát một kỳ cũ, tải báo cáo sẽ ít việc hơn."
+      ],
+      "subheads": {
+        "2": "Đọc bộ đếm nào?",
+        "3": "Vì sao một ngày có sử dụng lại hiện 0?",
+        "4": "Đối soát khi hai tổng khác nhau",
+        "5": "Khi nào đáng nối API?"
+      },
+      "action": "Đối chiếu tokenInput của một mô hình trong một ngày từ 01/12 trở đi trước khi đưa số liệu lên bảng theo dõi."
+    }
+  ],
+  "brief": [
+    {
+      "event_id": "github-usage-report-user-id-column",
+      "event_signature": {
+        "organization": "github",
+        "product": "billing-usage-reports",
+        "action": "feature-update",
+        "artifact": "user-id-column"
+      },
+      "published_at": "2026-12-02T16:07:21Z",
+      "freshness": "NEW_TODAY",
+      "sources": [
+        {
+          "type": "official",
+          "label": "GitHub · Báo cáo sử dụng thêm cột ID tài khoản",
+          "published_at": "2026-12-02T16:07:21Z",
+          "url": "https://blog.github.com/changelog/2026-12-02-usage-reports-now-include-a-user-id-column/"
+        }
+      ],
+      "visual": {
+        "kind": "image",
+        "key": "explainer",
+        "src": "editorial/2026-12-03/github-usage-report-user-id-column-hd.png",
+        "alt": "Cột user_id nằm ngay sau username, đẩy các cột kế tiếp sang phải một vị trí.",
+        "caption": "Với cùng tệp mới, script đọc theo vị trí có thể lấy nhầm user_id. Đọc theo tên cột giữ đúng trường cần lấy.",
+        "credit": "Đồ họa của AI Morning theo GitHub Changelog."
+      },
+      "title": "GitHub thêm user_id ngay sau username trong báo cáo sử dụng",
+      "text": "Báo cáo chi tiết, báo cáo AI và báo cáo premium request của GitHub nay có thêm user_id để theo dõi cùng tài khoản sau khi đổi tên. Ví dụ giả định, script nhập CSV lấy trường ngay sau username sẽ đọc nhầm sang ID mới. Hãy tra trường theo tên trong hàng tiêu đề. Thay đổi áp dụng cho GitHub Enterprise Cloud và tổ chức độc lập dùng GitHub Team."
+    }
+  ],
+  "releases": [],
+  "radar": [],
+  "developer_memo": {
+    "title": "Kiểm tra lần nhập báo cáo tiếp theo",
+    "direct_answer": "Chọn một mô hình và một ngày đã có dữ liệu để đối chiếu hai nguồn.",
+    "actions": [
+      "Đọc CSV theo tên trường và lưu bộ lọc đã dùng khi gọi API."
+    ],
+    "avoid": [
+      "Diễn giải số 0 trước kỳ ghi nhận thành bằng chứng không có sử dụng."
+    ]
+  },
+  "takeaway": "Ghi rõ kỳ dữ liệu và loại token bên cạnh mỗi con số dùng để đối soát.",
+  "meta": {
+    "cutoff_at": "2026-12-03T07:00:00+07:00",
+    "window_started_at": "2026-12-02T07:00:00+07:00",
+    "scan_hours": 24,
+    "context_hours": 72,
+    "research_notes": [
+      "Giờ xuất bản lấy từ RSS GitHub Changelog và đã đối chiếu nội dung hai thông báo chính thức. Đã rà nguồn công cụ phát triển, nền tảng AI, nghiên cứu, vận hành, báo chí và game. Ví dụ trong bài là giả định."
+    ]
+  }
+}
