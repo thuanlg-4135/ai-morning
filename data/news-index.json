@@ -2,8 +2,8 @@
   "schema_version": 3,
   "generated_from": {
     "first_edition": "2026-08-22",
-    "last_edition": "2026-12-03",
-    "edition_count": 41,
+    "last_edition": "2026-12-04",
+    "edition_count": 42,
     "source_registry_count": 45
   },
   "events": [
@@ -5104,6 +5104,88 @@
             "artifact": "user-id-column"
           },
           "signature_key": "github|billing-usage-reports|feature-update|user-id-column",
+          "material_update": null,
+          "update_kind": null,
+          "dedupe_override_reason": null
+        }
+      ]
+    },
+    {
+      "event_id": "github-copilot-code-review-dependency-scans",
+      "event_signature": {
+        "organization": "github",
+        "product": "copilot-code-review",
+        "action": "feature-update",
+        "artifact": "dependency-scans"
+      },
+      "signature_key": "github|copilot-code-review|feature-update|dependency-scans",
+      "current_event_signature": {
+        "organization": "github",
+        "product": "copilot-code-review",
+        "action": "feature-update",
+        "artifact": "dependency-scans"
+      },
+      "current_signature_key": "github|copilot-code-review|feature-update|dependency-scans",
+      "first_published_at": "2026-12-03T23:47:58Z",
+      "first_edition": "2026-12-04",
+      "title": "Copilot kiểm tra gói phụ thuộc ngay khi duyệt pull request",
+      "fingerprint": "copilot kiem tra goi phu thuoc ngay khi duyet pull request",
+      "canonical_sources": [
+        "https://blog.github.com/changelog/2026-12-03-copilot-code-review-dependency-scans"
+      ],
+      "occurrences": [
+        {
+          "edition_date": "2026-12-04",
+          "section": "trends",
+          "published_at": "2026-12-03T23:47:58Z",
+          "event_signature": {
+            "organization": "github",
+            "product": "copilot-code-review",
+            "action": "feature-update",
+            "artifact": "dependency-scans"
+          },
+          "signature_key": "github|copilot-code-review|feature-update|dependency-scans",
+          "material_update": null,
+          "update_kind": null,
+          "dedupe_override_reason": null
+        }
+      ]
+    },
+    {
+      "event_id": "github-copilot-connectors-cypress-trello-preview",
+      "event_signature": {
+        "organization": "github",
+        "product": "copilot-connectors",
+        "action": "feature-update",
+        "artifact": "17-additional-services"
+      },
+      "signature_key": "github|copilot-connectors|feature-update|17-additional-services",
+      "current_event_signature": {
+        "organization": "github",
+        "product": "copilot-connectors",
+        "action": "feature-update",
+        "artifact": "17-additional-services"
+      },
+      "current_signature_key": "github|copilot-connectors|feature-update|17-additional-services",
+      "first_published_at": "2026-12-03T20:05:47Z",
+      "first_edition": "2026-12-04",
+      "title": "Copilot thêm kết nối với Cypress Cloud, Trello và Azure DevOps",
+      "fingerprint": "copilot them ket noi voi cypress cloud trello va azure devops",
+      "canonical_sources": [
+        "https://blog.github.com/changelog/2026-12-03-connect-azure-devops-trello-cypress-and-more-to-copilot"
+      ],
+      "occurrences": [
+        {
+          "edition_date": "2026-12-04",
+          "section": "brief",
+          "published_at": "2026-12-03T20:05:47Z",
+          "event_signature": {
+            "organization": "github",
+            "product": "copilot-connectors",
+            "action": "feature-update",
+            "artifact": "17-additional-services"
+          },
+          "signature_key": "github|copilot-connectors|feature-update|17-additional-services",
           "material_update": null,
           "update_kind": null,
           "dedupe_override_reason": null

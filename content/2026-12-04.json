@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "edition_date": "2026-12-04",
+  "locale": "vi-VN",
+  "edition_type": "daily_ai_catchup",
+  "edition_mode": "NORMAL",
+  "headline": "Copilot quét gói phụ thuộc khi duyệt mã",
+  "dek": "Copilot có thể chỉ ra phiên bản đã vá ngay trong pull request. Người duyệt vẫn cần tự kiểm tra hai trường hợp dễ bỏ sót là cảnh báo mức thấp và gói thiếu thông tin giấy phép.",
+  "trends": [
+    {
+      "title": "Copilot kiểm tra gói phụ thuộc ngay khi duyệt pull request",
+      "event_id": "github-copilot-code-review-dependency-scans",
+      "event_signature": {
+        "organization": "github",
+        "product": "copilot-code-review",
+        "action": "feature-update",
+        "artifact": "dependency-scans"
+      },
+      "published_at": "2026-12-03T23:47:58Z",
+      "freshness": "NEW_TODAY",
+      "sources": [
+        {
+          "type": "official",
+          "label": "GitHub Changelog · Hai phép quét gói phụ thuộc",
+          "published_at": "2026-12-03T23:47:58Z",
+          "url": "https://blog.github.com/changelog/2026-12-03-copilot-code-review-dependency-scans/"
+        }
+      ],
+      "importance": "LEAD",
+      "strength": "ESTABLISHED",
+      "editorial_theme": "dependency-review",
+      "editorial_angle": "review-comment-coverage",
+      "visual": {
+        "kind": "image",
+        "key": "explainer",
+        "src": "editorial/2026-12-04/github-copilot-code-review-dependency-scans-hd.png",
+        "alt": "Cùng một gói vừa nâng phiên bản, người duyệt có thể tự tra cảnh báo hoặc đọc kết quả Copilot đối chiếu với cơ sở dữ liệu GitHub.",
+        "caption": "Với cùng phiên bản gói, hai cách khác nhau ở người thực hiện bước tra cứu. Copilot đưa kết quả đủ điều kiện vào ngay cuộc thảo luận trên pull request.",
+        "credit": "Sơ đồ của AI Morning theo mô tả kỹ thuật của GitHub."
+      },
+      "paragraphs": [
+        "GitHub vừa mở thử nghiệm hai phép kiểm tra trong Copilot code review. Khi một pull request thêm gói hoặc đổi phiên bản gói, Copilot có thể bình luận về lỗ hổng đã biết và giấy phép. Hai phép kiểm tra bật riêng, mặc định đều tắt và khi chạy sẽ tiêu tốn thêm tín dụng AI.",
+        "Ví dụ giả định, một đồng nghiệp đề nghị nâng thư viện A lên phiên bản X. Bạn cần biết X có nằm trong dải phiên bản bị cảnh báo hay không. Khi tự duyệt, bạn tra tên gói trong GitHub Advisory Database, đọc dải phiên bản rồi ghi kết quả vào pull request. Nếu bật quét lỗ hổng, Copilot làm bước đối chiếu với các cảnh báo GitHub đã thẩm định. Bình luận nêu cảnh báo, mức độ nghiêm trọng và phiên bản đầu tiên đã vá nếu có.",
+        "Giả sử X chỉ khớp một cảnh báo mức thấp. Khi tự tra, bạn vẫn có thể tìm thấy cảnh báo đó. Copilot bỏ qua mức thấp nên dù đã bật quét, người duyệt vẫn có thể không thấy bình luận. Hãy kiểm tra tên gói, phiên bản và mức độ trên bản ghi gốc trước khi kết luận.",
+        "Phép quét giấy phép dùng danh sách giấy phép nguồn mở phổ biến có sẵn của GitHub. Gói khai báo giấy phép ngoài danh sách sẽ bị đánh dấu, còn gói thiếu thông tin giấy phép thì được bỏ qua. Nếu doanh nghiệp cần bắt buộc tuân thủ chính sách riêng, hãy dùng kiểm tra giấy phép chuyên dụng. Trên nhánh đã bắt buộc kết quả kiểm tra đó trước khi hợp nhất, phép quét giấy phép của Copilot sẽ không chạy.",
+        "Để phân biệt gói không thuộc diện cảnh báo với phép quét chưa bật, mở Settings của kho mã, chọn Copilot rồi Code review và xem công tắc tương ứng. Cấu hình của kho mã được ưu tiên hơn mặc định của tổ chức. Sau đó đối chiếu thay đổi trong pull request với cảnh báo gốc hoặc giấy phép mà gói khai báo.",
+        "Nhóm thường nâng thư viện và đã dùng Copilot duyệt mã có thể thử trước trên một kho, ghi lại bình luận nào dẫn đến thay đổi phiên bản và theo dõi tín dụng phát sinh. Kho ít thay đổi phụ thuộc có thể tiếp tục tra thủ công. GitHub mở bản thử nghiệm cho Copilot Pro, Pro+, Max, Business và Enterprise."
+      ],
+      "subheads": {
+        "2": "Khi nào tự tra và Copilot cho kết quả khác nhau?",
+        "3": "Giấy phép nào sẽ bị đánh dấu?",
+        "4": "Kiểm chứng một lần duyệt không có cảnh báo",
+        "5": "Kho mã nào đáng bật thử?"
+      },
+      "action": "Chọn một pull request nâng gói, đối chiếu phiên bản với cảnh báo gốc rồi kiểm tra bình luận của Copilot."
+    }
+  ],
+  "brief": [
+    {
+      "event_id": "github-copilot-connectors-cypress-trello-preview",
+      "event_signature": {
+        "organization": "github",
+        "product": "copilot-connectors",
+        "action": "feature-update",
+        "artifact": "17-additional-services"
+      },
+      "published_at": "2026-12-03T20:05:47Z",
+      "freshness": "NEW_TODAY",
+      "sources": [
+        {
+          "type": "official",
+          "label": "GitHub Changelog · 17 kết nối mới cho Copilot",
+          "published_at": "2026-12-03T20:05:47Z",
+          "url": "https://blog.github.com/changelog/2026-12-03-connect-azure-devops-trello-cypress-and-more-to-copilot/"
+        }
+      ],
+      "title": "Copilot thêm kết nối với Cypress Cloud, Trello và Azure DevOps",
+      "text": "GitHub mở thử nghiệm 17 kết nối mới trên mọi gói Copilot. Ví dụ giả định, để phân tích cùng một lần kiểm thử thất bại, bạn có thể tự lấy kết quả từ Cypress Cloud rồi đưa vào Copilot, hoặc để Copilot đọc kết quả qua kết nối mà quản trị viên Cypress Cloud đã bật. Với Business và Enterprise, quản trị viên còn phải cho phép Editor preview features và bổ sung kết nối nếu doanh nghiệp duyệt từng máy chủ MCP.",
+      "visual": {
+        "kind": "image",
+        "key": "explainer",
+        "src": "editorial/2026-12-04/github-copilot-connectors-cypress-trello-preview-hd.png",
+        "alt": "Hai đường đưa kết quả kiểm thử vào Copilot, một qua người sao chép và một qua kết nối Cypress Cloud.",
+        "caption": "Cùng một lần chạy lỗi, kết nối Cypress Cloud bỏ bước người dùng sao chép kết quả sang phiên Copilot. Quản trị viên Cypress Cloud cần bật tích hợp MCP.",
+        "credit": "Sơ đồ của AI Morning theo GitHub Changelog."
+      }
+    }
+  ],
+  "releases": [],
+  "radar": [],
+  "developer_memo": {
+    "title": "Đọc lại một lần nâng thư viện",
+    "direct_answer": "Mở bản ghi cảnh báo và đối chiếu dải phiên bản với phiên bản trong pull request.",
+    "actions": [
+      "Kiểm tra cấu hình riêng tại kho mã nếu kết quả khác dự kiến."
+    ],
+    "avoid": [
+      "Coi một lần duyệt không có bình luận là bằng chứng gói đã đạt chính sách giấy phép."
+    ]
+  },
+  "takeaway": "Xem mức độ cảnh báo và giấy phép của gói trước khi quyết định hợp nhất.",
+  "meta": {
+    "cutoff_at": "2026-12-04T07:00:00+07:00",
+    "window_started_at": "2026-12-03T07:00:00+07:00",
+    "scan_hours": 24,
+    "context_hours": 72,
+    "research_notes": [
+      "Đã đối chiếu bài gốc GitHub với giờ RSS và tra sổ sự kiện. Đã rà thêm nền tảng AI, nghiên cứu, tin độc lập và công cụ sáng tạo. Tình huống nâng thư viện là ví dụ giả định."
+    ]
+  }
+}
