@@ -2,8 +2,8 @@
   "schema_version": 3,
   "generated_from": {
     "first_edition": "2026-08-22",
-    "last_edition": "2026-12-04",
-    "edition_count": 42,
+    "last_edition": "2026-12-05",
+    "edition_count": 43,
     "source_registry_count": 45
   },
   "events": [
@@ -5186,6 +5186,88 @@
             "artifact": "17-additional-services"
           },
           "signature_key": "github|copilot-connectors|feature-update|17-additional-services",
+          "material_update": null,
+          "update_kind": null,
+          "dedupe_override_reason": null
+        }
+      ]
+    },
+    {
+      "event_id": "github-code-quality-repository-coverage-view",
+      "event_signature": {
+        "organization": "github",
+        "product": "code-quality",
+        "action": "feature-update",
+        "artifact": "repository-coverage-view"
+      },
+      "signature_key": "github|code-quality|feature-update|repository-coverage-view",
+      "current_event_signature": {
+        "organization": "github",
+        "product": "code-quality",
+        "action": "feature-update",
+        "artifact": "repository-coverage-view"
+      },
+      "current_signature_key": "github|code-quality|feature-update|repository-coverage-view",
+      "first_published_at": "2026-12-04T18:06:45Z",
+      "first_edition": "2026-12-05",
+      "title": "GitHub gộp độ bao phủ kiểm thử trên nhánh mặc định",
+      "fingerprint": "github gop do bao phu kiem thu tren nhanh mac dinh",
+      "canonical_sources": [
+        "https://blog.github.com/changelog/2026-12-04-repository-code-coverage-view-is-now-in-public-preview"
+      ],
+      "occurrences": [
+        {
+          "edition_date": "2026-12-05",
+          "section": "brief",
+          "published_at": "2026-12-04T18:06:45Z",
+          "event_signature": {
+            "organization": "github",
+            "product": "code-quality",
+            "action": "feature-update",
+            "artifact": "repository-coverage-view"
+          },
+          "signature_key": "github|code-quality|feature-update|repository-coverage-view",
+          "material_update": null,
+          "update_kind": null,
+          "dedupe_override_reason": null
+        }
+      ]
+    },
+    {
+      "event_id": "github-copilot-metrics-user-pr-activity",
+      "event_signature": {
+        "organization": "github",
+        "product": "copilot-usage-metrics",
+        "action": "feature-update",
+        "artifact": "user-pr-activity"
+      },
+      "signature_key": "github|copilot-usage-metrics|feature-update|user-pr-activity",
+      "current_event_signature": {
+        "organization": "github",
+        "product": "copilot-usage-metrics",
+        "action": "feature-update",
+        "artifact": "user-pr-activity"
+      },
+      "current_signature_key": "github|copilot-usage-metrics|feature-update|user-pr-activity",
+      "first_published_at": "2026-12-04T22:38:42Z",
+      "first_edition": "2026-12-05",
+      "title": "Vì sao một pull request có thể được đếm hai lần trong báo cáo Copilot?",
+      "fingerprint": "vi sao mot pull request co the duoc dem hai lan trong bao cao copilot",
+      "canonical_sources": [
+        "https://blog.github.com/changelog/2026-12-04-copilot-usage-metrics-api-adds-pull-request-activity-to-user-reports"
+      ],
+      "occurrences": [
+        {
+          "edition_date": "2026-12-05",
+          "section": "trends",
+          "published_at": "2026-12-04T22:38:42Z",
+          "event_signature": {
+            "organization": "github",
+            "product": "copilot-usage-metrics",
+            "action": "feature-update",
+            "artifact": "user-pr-activity"
+          },
+          "signature_key": "github|copilot-usage-metrics|feature-update|user-pr-activity",
           "material_update": null,
           "update_kind": null,
           "dedupe_override_reason": null
