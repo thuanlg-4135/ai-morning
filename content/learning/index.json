@@ -4,85 +4,124 @@
   "note": "Bài thực hành do AI Morning biên soạn, dựa trên tài liệu tham khảo. Thời gian là ước tính; chưa phải báo cáo chạy thử toàn bộ bài trên từng phiên bản công cụ.",
   "articles": [
     {
+      "format": "story",
       "slug": "spec-kit-superpowers-2026-12-07-ket-noi-lai-am-thanh",
       "track": "work",
-      "title": "Spec Kit và Superpowers sửa lỗi B kết nối lại nhưng vẫn báo mất âm thanh",
-      "summary": "Cả hai agent sửa cùng một dòng và vượt qua cả ba test. Spec Kit để lại ba báo cáo để bàn giao. Với Superpowers, phép đổi vai A và B cho thấy vì sao âm thanh đã trở lại mà cảnh báo vẫn sai.",
-      "practice_time": "10–15 phút để tự chạy lại",
-      "tools": "GitHub Spec Kit 1.4.8 · Bug Triage Workflow 1.0.2 · Superpowers 7.0.1 · Python 3.12.16",
-      "setup": "Tải audio.py và test_audio.py từ bộ mẫu ở cuối bài vào cùng một thư mục. Python và thư viện chuẩn đủ để chạy lại phần tái hiện. Muốn thử chính quy trình của agent, dùng thêm extension hoặc skill tương ứng trong một bản sao riêng.",
-      "work_connection": "Ngày 07/12/2026, hai phiên coding agent độc lập nhận cùng một mô hình hai đầu ra âm thanh. A phải tiếp tục phát khi B bị ngắt. Khi B trở lại, cảnh báo mất kết nối của B phải biến mất. Nếu A đã có cảnh báo giới hạn âm lượng riêng, cảnh báo ấy phải còn, kể cả khi máy gửi sự kiện kết nối lại hai lần.",
-      "steps": [
-        {
-          "title": "Có âm thanh trở lại, màn hình vẫn báo lỗi",
-          "text": "Trong mẫu Python, playing ghi các thiết bị đang phát, còn warnings lưu cảnh báo theo mã thiết bị. Một test chỉ kiểm tra B có quay lại playing sẽ bỏ sót hai lỗi hiển thị. Khi thêm cảnh báo độc lập lên A, ta thấy B vẫn bị báo mất kết nối còn cảnh báo của A lại biến mất. Ba test nghiệm thu đã được chốt trước khi giao hai bản sao mã nguồn.",
-          "code": "python -m unittest -v\n\nAssertionError: {'B': 'disconnected'} != {}\nAssertionError: {'B': 'disconnected'} != {'A': 'volume-limited'}\nFAILED (failures=2)",
-          "visual": {
-            "src": "editorial/2026-12-07/spec-kit-superpowers-audio-hd.png",
-            "alt": "Sau khi B kết nối lại, cả hai đầu ra đều phát. Bản lỗi xóa cảnh báo giới hạn âm lượng của A và giữ cảnh báo mất kết nối của B. Bản sửa chỉ xóa cảnh báo của B.",
-            "caption": "Nhìn vào thiết bị đang phát, hai phiên bản giống nhau. Nhìn vào cảnh báo còn lại mới thấy bản nào xử lý đúng sự kiện."
-          }
-        },
-        {
-          "title": "Spec Kit để lại gì cho người nhận bàn giao?",
-          "text": "Lượt thứ nhất cài Specify CLI từ phiên bản 1.4.8 và khởi tạo extension bug trong bản sao tạm. Agent lần lượt dùng ba skill đánh giá, sửa và kiểm chứng. assessment.md ghi giả thuyết xóa nhầm cảnh báo theo mã thiết bị. fix.md chỉ ra dòng đã sửa. test.md ghi kết quả lần chạy lại. Người review có thể đọc riêng bằng chứng trước và sau bản sửa.",
-          "code": "specify init --here --force --non-interactive --integration codex --extension bug --script py\n\nInstall extension: bug (Bug Triage Workflow v1.0.2 installed)"
-        },
-        {
-          "title": "Superpowers đổi vai hai thiết bị để kiểm tra giả thuyết",
-          "text": "Lượt thứ hai dùng skill systematic-debugging của Superpowers 7.0.1. Trước khi sửa code, agent cho B rớt rồi trở lại, sau đó lặp lại với A. Ở mỗi lượt, thiết bị còn lại có sẵn cảnh báo giới hạn âm lượng. Hai lần đều khôi phục đúng danh sách đang phát. Chỉ khi B trở lại thì cảnh báo còn lại thuộc sai thiết bị. Dấu vết này dẫn tới xử lý sự kiện reconnect.",
-          "code": "input=B after reconnect:  playing=['A', 'B'] warnings={'B': 'disconnected'}\ninput=A after reconnect:  playing=['A', 'B'] warnings={'B': 'volume-limited'}"
-        },
-        {
-          "title": "Hai bản sửa giống nhau đến từng dòng",
-          "text": "Hàm disconnect ghi cảnh báo theo mã thiết bị nhận được. Hàm reconnect lại luôn xóa mục của A. Cả hai agent đổi khóa cố định thành tham số device. Đối số None giữ cho thao tác lặp lại an toàn khi cảnh báo của B đã biến mất. Sau khi sửa, từng phiên chạy lại nguyên bộ test và nhận mã thoát 0. Tệp test giữ nguyên nội dung ở cả hai lượt.",
-          "code": "-        self.warnings.pop(\"A\", None)\n+        self.warnings.pop(device, None)\n\n# Spec Kit\nRan 3 tests in 0.000s\nOK\n\n# Superpowers\nRan 3 tests in 0.000s\nOK"
-        },
-        {
-          "title": "Khi nào đáng dùng quy trình nào?",
-          "text": "Nếu ticket đi qua nhiều người, ba báo cáo của Spec Kit giúp QA tìm thấy cách tái hiện và người review tìm thấy bằng chứng đã kiểm lại. Với lỗi một dòng do cùng một người xử lý, ba tài liệu và bước thiết lập là phần việc thêm. Ở lượt Superpowers, phép đổi vai giúp loại trừ giả thuyết định tuyến sai ngay trước khi sửa. Phép thử đó cũng là một bước chẩn đoán cần thêm công, và người nhận bàn giao cần log để xem lại được lý do. Bài này không đo thời gian của agent hay chi phí token."
-        },
-        {
-          "title": "Hai repo có gì mới trong bảy ngày qua?",
-          "text": "Ngày 05/12 theo giờ Việt Nam, Spec Kit phát hành 1.4.8. Bản này sửa trường hợp điều kiện workflow có thể coi chuỗi \"0\" như boolean false. Bản phát hành cũng cập nhật mục Superpowers Implementation Bridge trong danh mục cộng đồng. Phía obra/superpowers, bản phát hành mới nhất khi đối chiếu là 7.0.2, đã ra từ tháng 11. Lượt thử ở trên dùng bản 7.0.1 đã cài, và chỉ kiểm tra lỗi cảnh báo âm thanh."
-        },
-        {
-          "title": "Làm IT cần chuẩn bị gì?",
-          "text": "Dành 10–15 phút cho một ticket từng bị mở lại. Viết một câu nêu rõ trạng thái nào thuộc quyền thay đổi của sự kiện và trạng thái nào phải được giữ nguyên. Chẳng hạn, nối lại B được phép xóa cảnh báo mất kết nối của B. Cảnh báo giới hạn âm lượng của A thuộc một sự kiện khác. Chạy test trước và sau bản sửa rồi gửi hai đoạn output cho người review."
-        }
+      "series": "Spec Kit và Superpowers",
+      "published_at": "2026-12-07",
+      "title": "Tai nghe đã phát nhạc, vì sao tôi vẫn chưa đóng lỗi?",
+      "summary": "GitHub Spec Kit và Superpowers đều dẫn tới cùng một bản sửa. Tôi chọn Superpowers cho ca này vì phép thử đổi vai loa và tai nghe đã giải thích được vì sao chương trình lúc đúng, lúc sai.",
+      "practice_time": "6 phút đọc",
+      "paragraphs": [
+        "Tôi có thể làm cho lỗi này trông như đã được sửa chỉ bằng cách chọn đúng thứ để nhìn. Rút tai nghe, chiếc loa vẫn phát. Cắm tai nghe lại, cả hai cùng phát. Một bản trình diễn đến đây là đẹp. Chỉ có màn hình hơi bất hợp tác. Tai nghe vẫn mang dòng chữ “Mất kết nối”, còn lời nhắc loa đang bị giới hạn âm lượng lại biến mất. Không ai vừa đụng vào loa cả.",
+        "Tôi muốn biết hai cách hướng dẫn trợ lý lập trình sẽ xử lý sự mâu thuẫn ấy ra sao. Tôi giao hai bản sao của cùng một chương trình nhỏ cho hai phiên AI làm việc độc lập. Một phiên dùng quy trình xử lý lỗi của GitHub Spec Kit, phiên còn lại dùng phương pháp điều tra lỗi của Superpowers. Ràng buộc tôi đặt ra khá hẹp. Mỗi bên chỉ sửa bản của mình và phải giữ nguyên ba phép kiểm tra tôi đã chuẩn bị từ trước. Tôi không có thiết bị vật lý hay một phiên Chrome trong phép thử này. Quyết định cuối buổi là chọn cách điều tra cho một lỗi tương tự, chưa phải cho phép phát hành bản sửa.",
+        "Điều khiến tôi chưa thể đóng lỗi là có hai lời giải thích nghe đều hợp lý. Có thể chương trình quên xóa mọi cảnh báo mất kết nối. Cũng có thể nó vẫn xóa cảnh báo mỗi lần một thiết bị quay lại, nhưng luôn xóa của cùng một thiết bị. Nếu cứ rút rồi cắm lại đúng chiếc tai nghe, cả hai giả thuyết đều giải thích được vì sao cảnh báo của nó còn nguyên. Đổi sang rút chiếc loa thì khác. Nếu chương trình quên xóa mọi cảnh báo, cảnh báo của loa cũng sẽ còn.",
+        "Ở lượt Spec Kit, tôi cài phiên bản 1.4.8 với phần mở rộng xử lý lỗi 1.0.2. Trợ lý lần lượt đánh giá hiện tượng, sửa và kiểm chứng. Chi tiết tôi giữ lại từ bản đánh giá là cảnh báo được tạo cho đúng thiết bị lúc ngắt kết nối. Chỗ đáng nghi nằm ở sự kiện ngược lại, khi thiết bị trở về. Trợ lý sửa cách chọn cảnh báo cần xóa, rồi chạy lại ba phép kiểm tra. Nó để lại ba bản ghi riêng. Tôi có thể mở thẳng bản kiểm chứng để xem trường hợp hệ thống gửi cùng một sự kiện hai lần đã được thử hay chưa.",
+        "Ở lượt Superpowers, tôi dùng bản 7.0.1 đã có sẵn. Trước khi sửa, trợ lý đổi vai hai thiết bị. Lần đầu, tai nghe mất kết nối rồi trở lại, còn loa có sẵn một lời nhắc độc lập. Lần sau, loa mất kết nối rồi trở lại, còn tai nghe mang lời nhắc riêng. Khi loa quay lại, chương trình xóa cảnh báo của loa, nghe rất hợp lý. Khi tai nghe quay lại, nó cũng xóa cảnh báo của loa. Chương trình có vẻ xử lý đúng trong lần thử thứ hai chỉ vì chúng tôi tình cờ chọn trúng thiết bị mà nó luôn xóa cảnh báo.",
+        "Hai lượt đi đến cùng một thay đổi một dòng. Phần mềm dùng danh tính của thiết bị vừa nối lại để chọn lời nhắc cần xóa. Ban đầu, hai trong ba phép kiểm tra thất bại. Sau khi sửa, cả ba đều đạt ở từng lượt. Mô hình vẫn ghi nhận loa đang phát lúc tai nghe bị rút. Khi tai nghe quay lại, cảnh báo mất kết nối của nó biến mất. Lời nhắc giới hạn âm lượng của loa vẫn còn, kể cả sau một thông báo kết nối lại lặp lần hai. Vì bộ kiểm tra đã được viết sẵn và giữ nguyên, tôi có thể so kết quả trên cùng một thước đo.",
+        "Sai sót của tôi đến ở khâu bàn giao. Tôi biến bài đầu tiên thành hướng dẫn chạy thử. Người muốn hiểu vì sao màn hình báo sai phải đi qua phần chuẩn bị, lệnh cài và bốn khối kết quả. Tôi đã buộc người đọc tự rút ra kết luận mà một phép đổi vai có thể giải thích trong hai câu. Còn nếu chịu trách nhiệm phát hành bản sửa cho một sản phẩm, tôi sẽ bổ sung một lượt trên trình duyệt với thiết bị âm thanh thực. Mô hình cho tôi quyền chủ động gửi hai sự kiện liên tiếp. Nó không cho tôi biết hệ điều hành sẽ gửi những sự kiện nào.",
+        "Nếu chọn Spec Kit cho ticket đầu tiên của một nhóm, tôi sẽ chọn một lỗi có người sửa và người nghiệm thu khác nhau. Trong tuần đầu, câu hỏi đáng thử là liệu người nhận có đọc được bản ghi và tự kiểm lại mà không phải gọi người sửa hay không. Khi có nhiều ticket, tôi sẽ để ý chi phí đọc nữa. Ba tài liệu có giá trị khi chúng trả lời ba câu hỏi khác nhau. Nếu cả ba cùng kể lại một đoạn lịch sử, người được bàn giao chỉ có thêm ba chỗ để tìm.",
+        "Nếu chọn Superpowers, tôi sẽ bắt đầu bằng một lỗi còn hai nguyên nhân khả dĩ và yêu cầu người điều tra đưa ra một phép thử phân biệt được chúng. Đổi vai loa và tai nghe là phép thử như thế. Khi đội lớn lên, tôi vẫn sẽ ghi vào yêu cầu duyệt bản sửa hai quan sát trước và sau khi đổi vai. Một đồng nghiệp chưa dự buổi điều tra cần thấy vì sao giả thuyết kia bị loại. Chỉ gửi họ kết luận cuối thì phần có giá trị nhất của lượt thử sẽ nằm lại trong cuộc trò chuyện.",
+        "Khác biệt tôi quan sát được nằm ở bằng chứng người tiếp theo có trong tay. Lượt Spec Kit để lại một đường đi từ hiện tượng đến lần kiểm tra cuối. Lượt Superpowers để lại một thí nghiệm ngắn đủ sức giải thích vì sao lỗi trông lúc đúng, lúc sai. Người dùng Spec Kit cũng có thể nghĩ ra phép đổi vai, và người dùng Superpowers hoàn toàn có thể viết bản bàn giao. Tôi chỉ có một lượt cho mỗi bên, nên sẽ không dùng kết quả này để tuyên bố bên nào luôn nhanh hơn hay cả đội phải đổi cách làm việc.",
+        "Với chính lỗi âm thanh này, tôi chọn Superpowers. Việc khó nhất là tìm phép thử khiến hai giả thuyết cho kết quả khác nhau. Tôi sẽ đưa phép đổi vai và hai quan sát của nó vào phần mô tả bản sửa. Tôi chọn Spec Kit ngay từ đầu khi việc nghiệm thu có người phụ trách riêng, đội cần lưu rõ ai sẽ kiểm lại điều gì, hoặc ticket có khả năng qua vài lần bàn giao. Nếu một lập trình viên đã tái hiện được lỗi, có phép kiểm tra đủ chặt và tự theo việc đến cùng, tôi sẽ để họ sửa trực tiếp. Cài cả hai công cụ cho một thay đổi như thế khó giúp bản sửa đến tay người dùng sớm hơn."
       ],
-      "done": [
-        "Rút B, A vẫn có trong tập đang phát.",
-        "Nối lại B, cảnh báo mất kết nối của B biến mất.",
-        "Gửi lại sự kiện nối B lần hai, cảnh báo giới hạn âm lượng của A vẫn còn."
-      ],
-      "pitfall": "Bài thử dùng mô hình Python chạy trong bộ nhớ. Muốn kết luận extension đã sửa lỗi cho người dùng, cần thử thêm Chrome, thiết bị âm thanh và sự kiện từ hệ điều hành. Cả hai phiên áp dụng các skill được cài trong môi trường coding agent. Cơ chế tự nhận diện skill của một phiên Codex CLI hoặc Claude Code mới chưa được đo.",
-      "ai_prompt": "Output A must keep playing when B disconnects. When B reconnects, clear B’s stale warning and preserve any unrelated warning on A, even if the reconnect event repeats. Keep the acceptance tests unchanged. Reproduce the failure, explain the cause, then show the patch and the exact test output.",
+      "visual_after": 4,
+      "visual": {
+        "src": "editorial/2026-12-07/spec-kit-superpowers-canh-bao-hd.png",
+        "alt": "Loa và tai nghe cùng phát trở lại. Trước khi sửa, loa mất lời nhắc giới hạn âm lượng và tai nghe vẫn báo mất kết nối. Sau khi sửa, chỉ còn lời nhắc âm lượng của loa.",
+        "caption": "Cả hai phiên bản đều cho loa và tai nghe phát tiếp. Hai dòng cảnh báo cho thấy phiên bản nào nhận ra đúng thiết bị vừa được cắm lại."
+      },
       "sources": [
         {
-          "label": "Tự chạy lại với hai tệp Python, log, diff và ba báo cáo gốc",
-          "url": "https://github.com/thuanlg-4135/ai-morning/tree/sites-editions/artifacts/labs/2026-12-07"
+          "label": "GitHub Spec Kit 1.4.8 · Quy trình đánh giá, sửa và kiểm chứng lỗi",
+          "url": "https://github.com/github/spec-kit/blob/4ffb98d96e958f51492544e31a6edeee2f029cfd/docs/reference/agentic-bugfix.md"
         },
         {
-          "label": "Spec Kit 1.4.8 · Quy trình xử lý lỗi tại commit đã thử",
-          "url": "https://github.com/github/spec-kit/tree/4ffb98d96e958f51492544e31a6edeee2f029cfd/extensions/bug"
-        },
-        {
-          "label": "Superpowers 7.0.1 · Skill systematic-debugging tại commit đã thử",
+          "label": "Superpowers 7.0.1 · Phương pháp điều tra lỗi ở phiên bản đã thử",
           "url": "https://github.com/obra/superpowers/blob/2ce8aa15d05bd57213e6f746f953aafb7ded7a8b/skills/systematic-debugging/SKILL.md"
         },
         {
-          "label": "Spec Kit · Ghi chú phát hành 1.4.8",
+          "label": "GitHub Spec Kit · Ghi chú phát hành 1.4.8",
           "url": "https://github.com/github/spec-kit/releases/tag/v1.4.8"
-        },
-        {
-          "label": "Spec Kit · PR sửa lỗi so sánh chuỗi số với boolean",
-          "url": "https://github.com/github/spec-kit/pull/5629"
         },
         {
           "label": "Superpowers · Ghi chú phát hành 7.0.2",
           "url": "https://github.com/obra/superpowers/releases/tag/v7.0.2"
+        },
+        {
+          "label": "AI Morning · Mã mẫu, kết quả chạy và ba bản ghi để kiểm lại",
+          "url": "https://github.com/thuanlg-4135/ai-morning/tree/04c90c4e42bf8715e06566a13e2e931044fb3f0e/artifacts/labs/2026-12-07"
         }
+      ],
+      "disclosure": "Tình huống loa và tai nghe được mô phỏng. Hai lượt làm việc của AI và các kết quả dưới đây đã được chạy và kiểm tra.",
+      "subheads": {
+        "2": "Tôi cần phân biệt hai nguyên nhân",
+        "3": "Hai trợ lý lần theo cùng một lỗi",
+        "5": "Kết quả giống nhau. Chỗ tôi làm chưa tốt là phần giải thích",
+        "7": "Nếu phải chọn cho ticket kế tiếp",
+        "10": "Lựa chọn của tôi"
+      },
+      "comparison": {
+        "after": 8,
+        "caption": "Cùng một lỗi, tám tiêu chí để chọn cách làm",
+        "columns": [
+          "Tiêu chí",
+          "GitHub Spec Kit",
+          "Superpowers"
+        ],
+        "rows": [
+          [
+            "Công thiết lập",
+            "Trong lượt này tôi cài công cụ và bật quy trình xử lý lỗi.",
+            "Đã cài sẵn trước khi thử. Tôi không đo chi phí cài mới."
+          ],
+          [
+            "Đường học",
+            "Cần hiểu lúc nào dùng bản đánh giá, bản sửa và bản kiểm chứng.",
+            "Cần biết đặt giả thuyết và chọn phép thử có thể bác bỏ nó."
+          ],
+          [
+            "Hiệu năng",
+            "Chưa đo thời gian xử lý, chi phí hay độ trễ âm thanh. Bản sửa đạt 3/3 phép kiểm tra hành vi.",
+            "Cũng đạt 3/3. Kết quả này không cho biết công cụ nào nhanh hơn hoặc rẻ hơn."
+          ],
+          [
+            "Chi phí bảo trì",
+            "Có ba bản ghi để tra cứu. Nếu quyết định thay đổi, người phụ trách phải cập nhật phần liên quan.",
+            "Muốn tái sử dụng phép đổi vai, đội cần giữ ví dụ hoặc kết quả trong hồ sơ của ticket."
+          ],
+          [
+            "Phù hợp với đội",
+            "Tôi ưu tiên khi người sửa và người nghiệm thu là hai người khác nhau.",
+            "Tôi ưu tiên khi một người chịu trách nhiệm điều tra từ lúc nhận lỗi đến khi giải thích được nguyên nhân."
+          ],
+          [
+            "Điểm dễ thất bại",
+            "Có thể hoàn thành đủ giấy tờ mà vẫn bỏ sót hành vi ngoài mô hình.",
+            "Có thể chọn một phép thử mà cả hai giả thuyết đều vượt qua, rồi tưởng mình đã tìm được nguyên nhân."
+          ],
+          [
+            "Khả năng quay lại",
+            "Bản sửa sản phẩm chỉ có một dòng. Tôi có thể bỏ bản sao thử. Chưa thử gỡ công cụ khỏi dự án đang vận hành.",
+            "Bản sửa cũng chỉ một dòng. Tôi có thể bỏ bản sao thử. Chưa đo công sức gỡ một bản cài dùng chung."
+          ],
+          [
+            "Trường hợp đáng dùng nhất",
+            "Một lỗi sẽ qua nhiều lượt bàn giao và cần người khác kiểm lại về sau.",
+            "Một triệu chứng lặp lại, nguyên nhân chưa rõ, nhưng có thể thay đổi một điều kiện để thử."
+          ]
+        ]
+      },
+      "takeaways": [
+        "Khi một thiết bị báo lỗi, hãy quan sát cả thiết bị không bị tác động. Trong ca này, chiếc loa mới cho manh mối quyết định.",
+        "Chốt tiêu chí đạt trước khi giao việc cho hai công cụ. Nếu mỗi bên tự chọn đề thi, kết quả sẽ rất khó so.",
+        "Trong bản bàn giao, ghi phép thử nào đã khiến mình đổi ý. Một dòng “đã kiểm tra” không lưu được lý do.",
+        "Tách việc sửa đúng trên mô hình khỏi quyết định phát hành. Với lỗi âm thanh này, bước tiếp theo là kiểm tra trên trình duyệt và thiết bị thực."
+      ],
+      "fact_notes": [
+        "Đã chạy và kiểm tra. Hai phiên độc lập dùng cùng ba phép kiểm tra. Ban đầu hai phép thất bại do cùng một lỗi. Sau cùng một bản sửa, cả ba đều đạt ở mỗi lượt.",
+        "Đã đối chiếu tài liệu: Spec Kit 1.4.8 và quy trình xử lý lỗi 1.0.2; Superpowers dùng 7.0.1 trong lượt thử, còn bản phát hành mới nhất đã kiểm tra là 7.0.2.",
+        "Nhận định của tôi: lựa chọn cho ticket tiếp theo và khả năng bàn giao khi đội lớn lên. Thời gian, chi phí, tác động khi vận hành và hành vi trên thiết bị thực chưa được đo."
       ]
     },
     {

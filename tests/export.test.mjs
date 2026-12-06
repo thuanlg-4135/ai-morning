@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile, readdir, stat } from "node:fs/promises";
 import path from "node:path";
 import test from "node:test";
-import { basePath } from "../lib/site.mjs";
+import { asset, basePath } from "../lib/site.mjs";
 import { translatedEdition } from "../lib/localize.mjs";
 
 const escape = (value) =>
@@ -149,17 +149,77 @@ test("learning collection exports complete guides and official references", asyn
   for (const a of articles) {
     assert.ok(index.includes(escape(a.title)));
     const html = await readFile(`dist/learn/${a.slug}/index.html`, "utf8");
-    for (const text of [
-      a.title,
-      a.summary,
-      a.setup,
-      a.work_connection,
-      a.pitfall,
-      a.ai_prompt,
-      ...a.steps.flatMap((s) => [s.title, s.text]),
-      ...a.done,
-    ])
+    const body =
+      a.format === "story"
+        ? [
+            ...a.paragraphs,
+            ...Object.values(a.subheads || {}),
+            ...(a.takeaways || []),
+            ...(a.fact_notes || []),
+            ...(a.disclosure ? [a.disclosure] : []),
+          ]
+        : [
+            a.setup,
+            a.work_connection,
+            a.pitfall,
+            a.ai_prompt,
+            ...a.steps.flatMap((s) => [s.title, s.text]),
+            ...a.done,
+          ];
+    for (const text of [a.title, a.summary, ...body])
       assert.ok(html.includes(escape(text)), `${a.slug}: missing content`);
+    if (a.format === "story") {
+      assert.ok(html.includes(`<time dateTime="${a.published_at}">`));
+      assert.ok(!html.includes('class="learn-toc"'));
+      assert.ok(!html.includes('class="learn-ai"'));
+      for (const [i, text] of Object.entries(a.subheads || {}))
+        assert.ok(
+          html.includes(
+            `<h2>${escape(text)}</h2><p>${escape(a.paragraphs[i])}</p>`,
+          ),
+        );
+      if (a.takeaways) assert.ok(html.includes("<h2>Bài học tôi giữ lại</h2>"));
+      if (a.fact_notes) assert.ok(html.includes("<h2>Phạm vi kiểm chứng</h2>"));
+      if (a.comparison) {
+        const tableStart = html.indexOf(
+          `<caption>${escape(a.comparison.caption)}</caption>`,
+        );
+        const paragraph = html.indexOf(
+          `<p>${escape(a.paragraphs[a.comparison.after])}</p>`,
+        );
+        assert.ok(tableStart > paragraph && paragraph >= 0);
+        const table = html.slice(
+          tableStart,
+          html.indexOf("</table>", tableStart),
+        );
+        for (const column of a.comparison.columns)
+          assert.ok(table.includes(`<th scope="col">${escape(column)}</th>`));
+        for (const [subject, left, right] of a.comparison.rows)
+          assert.ok(
+            table.includes(
+              `<th scope="row">${escape(subject)}</th><td>${escape(left)}</td><td>${escape(right)}</td>`,
+            ),
+          );
+      }
+      if (a.visual) {
+        const image = html.indexOf(`src="${asset(a.visual.src)}"`);
+        const paragraph = html.indexOf(
+          `<p>${escape(a.paragraphs[a.visual_after])}</p>`,
+        );
+        assert.ok(
+          paragraph >= 0 && image > paragraph,
+          `${a.slug}: figure placement`,
+        );
+        if (a.visual_after + 1 < a.paragraphs.length)
+          assert.ok(
+            image <
+              html.indexOf(
+                `<p>${escape(a.paragraphs[a.visual_after + 1])}</p>`,
+              ),
+          );
+        assert.ok(html.includes(escape(a.visual.caption)));
+      }
+    }
     for (const s of a.sources)
       assert.ok(
         html.includes(

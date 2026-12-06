@@ -107,12 +107,18 @@ export function FrontPage({
             <div className={styles.learningStrip}>
               {learning.slice(0, 3).map((a) => (
                 <article key={a.slug}>
-                  <span className={styles.kicker}>{a.tools}</span>
+                  <span className={styles.kicker}>
+                    {a.format === "story" ? a.series : a.tools}
+                  </span>
                   <h3>
                     <Link href={`/learn/${a.slug}/`}>{a.title}</Link>
                   </h3>
                   <p>{a.summary}</p>
-                  <small>Thực hành · {a.practice_time}</small>
+                  <small>
+                    {a.format === "story"
+                      ? a.practice_time
+                      : `Thực hành · ${a.practice_time}`}
+                  </small>
                 </article>
               ))}
             </div>

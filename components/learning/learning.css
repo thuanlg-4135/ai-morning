@@ -220,6 +220,65 @@
   gap: 16px;
   padding: 22px 0;
 }
+.learn-story-prose {
+  max-width: 68ch;
+  margin: 1.6rem auto 2rem;
+  font:
+    var(--body-size)/1.75 var(--font-serif),
+    Georgia,
+    serif;
+}
+.learn-story-prose p,
+.learn-story-prose figure {
+  margin: 0 0 1.25em;
+}
+.learn-story-prose img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.learn-story-prose figcaption {
+  margin-top: 0.5em;
+  font:
+    1rem/1.5 var(--font-serif),
+    Georgia,
+    serif;
+  color: var(--muted);
+}
+.learn-story-prose h2 {
+  margin-top: 1.7em;
+}
+.story-disclosure {
+  margin-top: 1rem;
+  font-size: 1rem;
+}
+.story-comparison {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin-block: 1.5rem;
+  text-align: left;
+  font-size: clamp(0.95rem, 1.4vw, 1.08rem);
+  line-height: 1.45;
+}
+.story-comparison caption {
+  text-align: left;
+  font-weight: 650;
+  padding-block: 0.5rem;
+}
+.story-comparison td,
+.story-comparison th {
+  padding: 0.55rem 0.35rem;
+  border-block: 1px solid var(--line);
+  overflow-wrap: anywhere;
+  vertical-align: top;
+}
+.story-comparison th:first-child {
+  width: 24%;
+}
+.learn-sources summary {
+  cursor: pointer;
+}
 @media (max-width: 900px) {
   .learn-cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));

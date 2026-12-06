@@ -1,7 +1,113 @@
+import { Fragment } from "react";
 import Link from "next/link";
+import { asset, formatDate } from "../../lib/site.mjs";
 import { learningTracks } from "../../lib/learning.mjs";
 
+function StoryComparison({ comparison }) {
+  return (
+    <table className="story-comparison">
+      <caption>{comparison.caption}</caption>
+      <thead>
+        <tr>
+          {comparison.columns.map((column, i) => (
+            <th scope="col" key={i}>
+              {column}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {comparison.rows.map(([subject, left, right], i) => (
+          <tr key={i}>
+            <th scope="row">{subject}</th>
+            <td>{left}</td>
+            <td>{right}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+function LearningStory({ article: story }) {
+  return (
+    <main id="main-content" className="shell learn-main">
+      <article className="learn-article">
+        <Link className="learn-back" href="/learn/">
+          Học &amp; làm
+        </Link>
+        <header>
+          <span className="eyebrow">{story.series}</span>
+          <h1>{story.title}</h1>
+          <p className="learn-summary">{story.summary}</p>
+          <div className="learn-meta">
+            <time dateTime={story.published_at}>
+              {formatDate(story.published_at, "vi")}
+            </time>
+            {story.practice_time && <span>{story.practice_time}</span>}
+          </div>
+          {story.disclosure && (
+            <p className="story-disclosure">{story.disclosure}</p>
+          )}
+        </header>
+        <div className="learn-story-prose">
+          {story.paragraphs.map((paragraph, index) => (
+            <Fragment key={index}>
+              {story.subheads?.[index] && <h2>{story.subheads[index]}</h2>}
+              <p>{paragraph}</p>
+              {story.visual && story.visual_after === index && (
+                <figure>
+                  <img src={asset(story.visual.src)} alt={story.visual.alt} />
+                  <figcaption>{story.visual.caption}</figcaption>
+                </figure>
+              )}
+              {story.comparison?.after === index && (
+                <StoryComparison comparison={story.comparison} />
+              )}
+            </Fragment>
+          ))}
+          {story.takeaways && (
+            <section>
+              <h2>Bài học tôi giữ lại</h2>
+              <ul>
+                {story.takeaways.map((point, i) => (
+                  <li key={i}>{point}</li>
+                ))}
+              </ul>
+            </section>
+          )}
+          {story.fact_notes && (
+            <section>
+              <h2>Phạm vi kiểm chứng</h2>
+              <ul>
+                {story.fact_notes.map((note, i) => (
+                  <li key={i}>{note}</li>
+                ))}
+              </ul>
+            </section>
+          )}
+        </div>
+        <footer className="learn-sources">
+          <details open>
+            <summary>Nguồn</summary>
+            <ul>
+              {story.sources.map((s) => (
+                <li key={s.url}>
+                  <a href={s.url} target="_blank" rel="noopener noreferrer">
+                    {s.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </details>
+        </footer>
+      </article>
+    </main>
+  );
+}
+
 export function LearningArticle({ article: a, articles, updated_at }) {
+  if (a.format === "story") return <LearningStory article={a} />;
   const track = learningTracks.find((t) => t.id === a.track);
   const related = articles.filter(
     (b) => b.track === a.track && b.slug !== a.slug,

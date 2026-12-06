@@ -9,12 +9,11 @@ export function LearningIndex({ articles }) {
         <span className="eyebrow">AI MORNING / THƯ VIỆN</span>
         <h1>Thư viện thực hành</h1>
         <p>
-          Những bài học nối với công việc developer, và một góc để thử sức với
-          hoạt hình 3D, video, game. Mỗi bài bắt đầu từ một việc nhỏ, kết thúc
-          bằng thứ có thể kiểm tra hoặc chia sẻ.
+          Những câu chuyện về công nghệ trong công việc, cùng các bài hướng dẫn
+          làm phần mềm, dựng hoạt hình và thiết kế trò chơi.
         </p>
         <span className="learn-count">
-          {articles.length} bài thực hành · 3 hướng khám phá
+          {articles.length} bài · 3 hướng khám phá
         </span>
       </header>
       <nav className="learn-tracks" aria-label="Hướng học">
@@ -40,7 +39,9 @@ export function LearningIndex({ articles }) {
               .filter((a) => a.track === t.id)
               .map((a) => (
                 <article className="learn-card" key={a.slug}>
-                  <span className="eyebrow">{a.tools}</span>
+                  <span className="eyebrow">
+                    {a.format === "story" ? a.series : a.tools}
+                  </span>
                   <h3>
                     <Link href={`/learn/${a.slug}/`}>{a.title}</Link>
                   </h3>
@@ -51,7 +52,7 @@ export function LearningIndex({ articles }) {
                       href={`/learn/${a.slug}/`}
                       aria-label={`Đọc bài: ${a.title}`}
                     >
-                      Đọc & thực hành{" "}
+                      {a.format === "story" ? "Đọc bài" : "Đọc & thực hành"}{" "}
                       <ArrowUpRight size={16} aria-hidden="true" />
                     </Link>
                   </div>

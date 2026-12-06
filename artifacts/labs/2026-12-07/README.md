@@ -127,3 +127,9 @@ OK
 ```
 
 Đơn vị thời gian trong output chỉ đo ba test Python. Bài này không đo thời gian làm việc của agent, token hoặc chi phí.
+
+## Phiên bản và nguồn đối chiếu, ngày 07/12/2026
+
+Khi thực hiện bài, Spec Kit đã [phát hành bản 1.4.8](https://github.com/github/spec-kit/releases/tag/v1.4.8) vào ngày 05/12 theo giờ Việt Nam. Một thay đổi trong bản này là [sửa cách so sánh chuỗi số với giá trị đúng/sai](https://github.com/github/spec-kit/pull/5629). Bản phát hành cũng cập nhật [mục Superpowers Implementation Bridge của danh mục cộng đồng](https://github.com/github/spec-kit/pull/5671).
+
+Bản phát hành công khai mới nhất xác minh được của obra/superpowers là [7.0.2](https://github.com/obra/superpowers/releases/tag/v7.0.2). Môi trường thử nghiệm đã cài 7.0.1. Hai lượt so sánh trên trang báo dùng đúng những phiên bản được ghi trong mỗi mục thử nghiệm.
