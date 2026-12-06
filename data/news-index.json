@@ -2,8 +2,8 @@
   "schema_version": 3,
   "generated_from": {
     "first_edition": "2026-08-22",
-    "last_edition": "2026-12-05",
-    "edition_count": 43,
+    "last_edition": "2026-12-06",
+    "edition_count": 44,
     "source_registry_count": 45
   },
   "events": [
@@ -5268,6 +5268,89 @@
             "artifact": "user-pr-activity"
           },
           "signature_key": "github|copilot-usage-metrics|feature-update|user-pr-activity",
+          "material_update": null,
+          "update_kind": null,
+          "dedupe_override_reason": null
+        }
+      ]
+    },
+    {
+      "event_id": "openai-node-7-71-completion-window",
+      "event_signature": {
+        "organization": "openai",
+        "product": "openai-node",
+        "action": "release",
+        "artifact": "7-71-completion-window"
+      },
+      "signature_key": "openai|openai-node|release|7-71-completion-window",
+      "current_event_signature": {
+        "organization": "openai",
+        "product": "openai-node",
+        "action": "release",
+        "artifact": "7-71-completion-window"
+      },
+      "current_signature_key": "openai|openai-node|release|7-71-completion-window",
+      "first_published_at": "2026-12-05T04:19:34Z",
+      "first_edition": "2026-12-06",
+      "title": "SDK Node của OpenAI tách chi phí theo khung hoàn tất",
+      "fingerprint": "sdk node cua openai tach chi phi theo khung hoan tat",
+      "canonical_sources": [
+        "https://github.com/openai/openai-node/commit/03107edcb6fc81fae0a739d99a95902eafef5b80",
+        "https://github.com/openai/openai-node/releases/tag/v7.71.0"
+      ],
+      "occurrences": [
+        {
+          "edition_date": "2026-12-06",
+          "section": "brief",
+          "published_at": "2026-12-05T04:19:34Z",
+          "event_signature": {
+            "organization": "openai",
+            "product": "openai-node",
+            "action": "release",
+            "artifact": "7-71-completion-window"
+          },
+          "signature_key": "openai|openai-node|release|7-71-completion-window",
+          "material_update": null,
+          "update_kind": null,
+          "dedupe_override_reason": null
+        }
+      ]
+    },
+    {
+      "event_id": "ray-2-61-cluster-token-default",
+      "event_signature": {
+        "organization": "ray-project",
+        "product": "ray",
+        "action": "release",
+        "artifact": "2-61-default-token"
+      },
+      "signature_key": "ray-project|ray|release|2-61-default-token",
+      "current_event_signature": {
+        "organization": "ray-project",
+        "product": "ray",
+        "action": "release",
+        "artifact": "2-61-default-token"
+      },
+      "current_signature_key": "ray-project|ray|release|2-61-default-token",
+      "first_published_at": "2026-12-05T02:07:10Z",
+      "first_edition": "2026-12-06",
+      "title": "Ray 2.61 yêu cầu token khi khởi động cụm nhiều máy",
+      "fingerprint": "ray 2 61 yeu cau token khi khoi dong cum nhieu may",
+      "canonical_sources": [
+        "https://github.com/ray-project/ray/releases/tag/ray-2.61.0"
+      ],
+      "occurrences": [
+        {
+          "edition_date": "2026-12-06",
+          "section": "trends",
+          "published_at": "2026-12-05T02:07:10Z",
+          "event_signature": {
+            "organization": "ray-project",
+            "product": "ray",
+            "action": "release",
+            "artifact": "2-61-default-token"
+          },
+          "signature_key": "ray-project|ray|release|2-61-default-token",
           "material_update": null,
           "update_kind": null,
           "dedupe_override_reason": null

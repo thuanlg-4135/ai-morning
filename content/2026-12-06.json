@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "edition_date": "2026-12-06",
+  "locale": "vi-VN",
+  "edition_type": "daily_ai_catchup",
+  "edition_mode": "NORMAL",
+  "headline": "Nâng cấp Ray 2.61: kiểm tra token từ máy gửi việc đến cụm",
+  "dek": "Ray đã đổi cách khởi động cụm và xác thực kết nối. Một lần chạy thử trên máy cá nhân có thể bỏ sót lỗi mà máy gửi việc hoặc bộ thu số liệu sẽ gặp.",
+  "trends": [
+    {
+      "event_id": "ray-2-61-cluster-token-default",
+      "event_signature": {
+        "organization": "ray-project",
+        "product": "ray",
+        "action": "release",
+        "artifact": "2-61-default-token"
+      },
+      "title": "Ray 2.61 yêu cầu token khi khởi động cụm nhiều máy",
+      "published_at": "2026-12-05T02:07:10Z",
+      "freshness": "NEW_TODAY",
+      "sources": [
+        {
+          "type": "official",
+          "label": "ray-project · ray-2.61.0",
+          "url": "https://github.com/ray-project/ray/releases/tag/ray-2.61.0",
+          "published_at": "2026-12-05T02:07:10Z"
+        }
+      ],
+      "visual": {
+        "kind": "image",
+        "key": "explainer",
+        "src": "editorial/2026-12-06/ray-2-61-cluster-token-default-hd.png",
+        "alt": "Cùng tác vụ xử lý dữ liệu, cụm cục bộ mới do ray.init() tạo có token tự sinh. Cụm khởi động thủ công cần token trước khi nút điều phối và máy xử lý kết nối.",
+        "caption": "Ví dụ giả định. Hai cách chạy cùng một tác vụ khác nhau ở bước cấp token: Ray tự tạo khi mở cụm cục bộ mới, còn người vận hành phải chuẩn bị token cho cụm khởi động thủ công.",
+        "credit": "Sơ đồ của AI Morning dựa trên tài liệu phát hành."
+      },
+      "importance": "LEAD",
+      "strength": "ESTABLISHED",
+      "editorial_theme": "distributed-computing",
+      "editorial_angle": "local-versus-manual-cluster-authentication",
+      "paragraphs": [
+        "Ray 2.61.0 bật xác thực bằng token theo mặc định cho mọi cụm. Với nhóm dùng Ray để chia việc xử lý dữ liệu cho nhiều máy, thay đổi này ảnh hưởng cả nút điều phối, máy chạy tác vụ và chương trình gửi việc. Một cấu hình từng chạy trên Ray 2.60 mà không cần token có thể dừng ngay khi nâng cấp.",
+        "Ví dụ giả định, bạn cần tính độ dài của từng đoạn văn trong cùng một tệp trước khi tạo dữ liệu huấn luyện. Trên máy cá nhân, khi ray.init() tạo cụm cục bộ mới, Ray tự sinh token. Nếu chạy cùng tác vụ trên hai máy khởi động thủ công, bạn phải tạo token trước khi gọi ray start --head trên nút điều phối, rồi cấp cùng token cho máy xử lý và máy gửi việc. Phép tính trên từng đoạn văn vẫn như cũ.",
+        "Nếu chỉ thử trên một máy, việc tác vụ chạy thành công dễ che khuất bước còn thiếu trong quy trình triển khai. Khi khởi động cụm thủ công mà chưa có token, chính nút điều phối sẽ không khởi động. Nếu nút điều phối đã chạy nhưng máy gửi việc dùng sai token, kết nối sẽ báo AuthenticationError. Với cụm do ray up quản lý, Ray có cơ chế phân phối token xuống các nút xử lý.",
+        "Hãy kiểm tra nút điều phối đã khởi động hay chưa trước khi điều tra mã xử lý dữ liệu. Khi nút đã chạy, thử gửi một tác vụ nhỏ từ chính máy sẽ gửi việc trong môi trường triển khai. Nếu chỉ biểu đồ giám sát mất dữ liệu, xem phản hồi mà Prometheus nhận được từ Ray: 401 khi thiếu token và 403 khi token sai. Đó là một đường kết nối riêng với đường gửi tác vụ.",
+        "Nhóm vận hành cụm nhiều máy nên thử nâng cấp trên cụm thử nghiệm có đủ máy gửi việc, nút xử lý và bộ thu số liệu. Chi phí vận hành mới là cấp và cập nhật token nhất quán ở các nơi đó. Với người chỉ chạy thử phép biến đổi trên một máy, cụm cục bộ do ray.init() tạo vẫn là cách đơn giản để kiểm tra kết quả tính toán."
+      ],
+      "subheads": {
+        "2": "Vì sao máy cá nhân chạy được mà cụm lại dừng?",
+        "3": "Kiểm tra đường kết nối nào trước?",
+        "4": "Khi nào cần thử trên nhiều máy?"
+      },
+      "action": "Gửi một tác vụ nhỏ từ máy khách và kiểm tra riêng lượt thu số liệu Prometheus trước khi nâng cấp cụm chính."
+    }
+  ],
+  "brief": [
+    {
+      "event_id": "openai-node-7-71-completion-window",
+      "event_signature": {
+        "organization": "openai",
+        "product": "openai-node",
+        "action": "release",
+        "artifact": "7-71-completion-window"
+      },
+      "title": "SDK Node của OpenAI tách chi phí theo khung hoàn tất",
+      "published_at": "2026-12-05T04:19:34Z",
+      "freshness": "NEW_TODAY",
+      "sources": [
+        {
+          "type": "official",
+          "label": "openai · v7.71.0",
+          "url": "https://github.com/openai/openai-node/releases/tag/v7.71.0",
+          "published_at": "2026-12-05T04:19:34Z"
+        },
+        {
+          "type": "official",
+          "label": "OpenAI · Định nghĩa các nhóm trong SDK",
+          "url": "https://github.com/openai/openai-node/commit/03107edcb6fc81fae0a739d99a95902eafef5b80",
+          "published_at": "2026-12-05T03:58:39Z"
+        }
+      ],
+      "visual": {
+        "kind": "image",
+        "key": "explainer",
+        "src": "editorial/2026-12-06/openai-node-7-71-completion-window-hd.png",
+        "alt": "Hai truy vấn cùng kỳ và bộ lọc. Giữ nguyên báo cáo tổng cho biết tổng chi phí. Thêm completion_window vào tiêu chí nhóm cho biết phần chi phí theo từng khung.",
+        "caption": "Cùng kỳ báo cáo, cách thứ hai tách thêm các nhóm 2h, 8h và unlabeled khi có dữ liệu tương ứng. Nhãn là khung hoàn tất của yêu cầu nền, không phải thời gian chạy đã đo.",
+        "credit": "Sơ đồ của AI Morning dựa trên tài liệu phát hành."
+      },
+      "text": "SDK Node 7.71.0 của OpenAI hỗ trợ nhóm mức sử dụng Completions và chi phí theo khung hoàn tất của yêu cầu chạy nền. Ví dụ giả định, để đối soát chi phí một ngày, hãy so truy vấn tổng với truy vấn giữ nguyên kỳ và bộ lọc nhưng thêm completion_window vào group_by. Các dòng có thể mang nhãn 2h, 8h hoặc unlabeled. Giữ riêng nhóm unlabeled vì nhãn này không đủ để kết luận yêu cầu thuộc gói Standard."
+    }
+  ],
+  "releases": [],
+  "radar": [],
+  "developer_memo": {
+    "title": "Thử nâng cấp trên cụm nhỏ",
+    "direct_answer": "Kiểm tra cả đường gửi tác vụ và đường thu số liệu.",
+    "actions": [
+      "Đối chiếu kết quả cùng một tác vụ trên máy cá nhân và cụm thử nghiệm."
+    ],
+    "avoid": [
+      "Suy ra trạng thái cụm từ một biểu đồ Prometheus trống."
+    ]
+  },
+  "takeaway": "Thử từ đúng máy sẽ gửi việc trước khi đưa cụm mới vào sử dụng.",
+  "meta": {
+    "cutoff_at": "2026-12-06T07:00:00+07:00",
+    "window_started_at": "2026-12-05T07:00:00+07:00",
+    "scan_hours": 24,
+    "context_hours": 72,
+    "research_notes": [
+      "Đã đối chiếu giờ phát hành GitHub, ghi chú hai dự án, thay đổi SDK và sổ sự kiện. Đã rà các nguồn AI, công cụ phát triển, nghiên cứu, vận hành, Blender và Godot. Nguồn RSS AWS không trả dữ liệu. Hai ví dụ là giả định."
+    ]
+  }
+}
