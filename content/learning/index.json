@@ -1,8 +1,90 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-09-06",
+  "updated_at": "2026-12-07",
   "note": "Bài thực hành do AI Morning biên soạn, dựa trên tài liệu tham khảo. Thời gian là ước tính; chưa phải báo cáo chạy thử toàn bộ bài trên từng phiên bản công cụ.",
   "articles": [
+    {
+      "slug": "spec-kit-superpowers-2026-12-07-ket-noi-lai-am-thanh",
+      "track": "work",
+      "title": "Spec Kit và Superpowers sửa lỗi B kết nối lại nhưng vẫn báo mất âm thanh",
+      "summary": "Cả hai agent sửa cùng một dòng và vượt qua cả ba test. Spec Kit để lại ba báo cáo để bàn giao. Với Superpowers, phép đổi vai A và B cho thấy vì sao âm thanh đã trở lại mà cảnh báo vẫn sai.",
+      "practice_time": "10–15 phút để tự chạy lại",
+      "tools": "GitHub Spec Kit 1.4.8 · Bug Triage Workflow 1.0.2 · Superpowers 7.0.1 · Python 3.12.16",
+      "setup": "Tải audio.py và test_audio.py từ bộ mẫu ở cuối bài vào cùng một thư mục. Python và thư viện chuẩn đủ để chạy lại phần tái hiện. Muốn thử chính quy trình của agent, dùng thêm extension hoặc skill tương ứng trong một bản sao riêng.",
+      "work_connection": "Ngày 07/12/2026, hai phiên coding agent độc lập nhận cùng một mô hình hai đầu ra âm thanh. A phải tiếp tục phát khi B bị ngắt. Khi B trở lại, cảnh báo mất kết nối của B phải biến mất. Nếu A đã có cảnh báo giới hạn âm lượng riêng, cảnh báo ấy phải còn, kể cả khi máy gửi sự kiện kết nối lại hai lần.",
+      "steps": [
+        {
+          "title": "Có âm thanh trở lại, màn hình vẫn báo lỗi",
+          "text": "Trong mẫu Python, playing ghi các thiết bị đang phát, còn warnings lưu cảnh báo theo mã thiết bị. Một test chỉ kiểm tra B có quay lại playing sẽ bỏ sót hai lỗi hiển thị. Khi thêm cảnh báo độc lập lên A, ta thấy B vẫn bị báo mất kết nối còn cảnh báo của A lại biến mất. Ba test nghiệm thu đã được chốt trước khi giao hai bản sao mã nguồn.",
+          "code": "python -m unittest -v\n\nAssertionError: {'B': 'disconnected'} != {}\nAssertionError: {'B': 'disconnected'} != {'A': 'volume-limited'}\nFAILED (failures=2)",
+          "visual": {
+            "src": "editorial/2026-12-07/spec-kit-superpowers-audio-hd.png",
+            "alt": "Sau khi B kết nối lại, cả hai đầu ra đều phát. Bản lỗi xóa cảnh báo giới hạn âm lượng của A và giữ cảnh báo mất kết nối của B. Bản sửa chỉ xóa cảnh báo của B.",
+            "caption": "Nhìn vào thiết bị đang phát, hai phiên bản giống nhau. Nhìn vào cảnh báo còn lại mới thấy bản nào xử lý đúng sự kiện."
+          }
+        },
+        {
+          "title": "Spec Kit để lại gì cho người nhận bàn giao?",
+          "text": "Lượt thứ nhất cài Specify CLI từ phiên bản 1.4.8 và khởi tạo extension bug trong bản sao tạm. Agent lần lượt dùng ba skill đánh giá, sửa và kiểm chứng. assessment.md ghi giả thuyết xóa nhầm cảnh báo theo mã thiết bị. fix.md chỉ ra dòng đã sửa. test.md ghi kết quả lần chạy lại. Người review có thể đọc riêng bằng chứng trước và sau bản sửa.",
+          "code": "specify init --here --force --non-interactive --integration codex --extension bug --script py\n\nInstall extension: bug (Bug Triage Workflow v1.0.2 installed)"
+        },
+        {
+          "title": "Superpowers đổi vai hai thiết bị để kiểm tra giả thuyết",
+          "text": "Lượt thứ hai dùng skill systematic-debugging của Superpowers 7.0.1. Trước khi sửa code, agent cho B rớt rồi trở lại, sau đó lặp lại với A. Ở mỗi lượt, thiết bị còn lại có sẵn cảnh báo giới hạn âm lượng. Hai lần đều khôi phục đúng danh sách đang phát. Chỉ khi B trở lại thì cảnh báo còn lại thuộc sai thiết bị. Dấu vết này dẫn tới xử lý sự kiện reconnect.",
+          "code": "input=B after reconnect:  playing=['A', 'B'] warnings={'B': 'disconnected'}\ninput=A after reconnect:  playing=['A', 'B'] warnings={'B': 'volume-limited'}"
+        },
+        {
+          "title": "Hai bản sửa giống nhau đến từng dòng",
+          "text": "Hàm disconnect ghi cảnh báo theo mã thiết bị nhận được. Hàm reconnect lại luôn xóa mục của A. Cả hai agent đổi khóa cố định thành tham số device. Đối số None giữ cho thao tác lặp lại an toàn khi cảnh báo của B đã biến mất. Sau khi sửa, từng phiên chạy lại nguyên bộ test và nhận mã thoát 0. Tệp test giữ nguyên nội dung ở cả hai lượt.",
+          "code": "-        self.warnings.pop(\"A\", None)\n+        self.warnings.pop(device, None)\n\n# Spec Kit\nRan 3 tests in 0.000s\nOK\n\n# Superpowers\nRan 3 tests in 0.000s\nOK"
+        },
+        {
+          "title": "Khi nào đáng dùng quy trình nào?",
+          "text": "Nếu ticket đi qua nhiều người, ba báo cáo của Spec Kit giúp QA tìm thấy cách tái hiện và người review tìm thấy bằng chứng đã kiểm lại. Với lỗi một dòng do cùng một người xử lý, ba tài liệu và bước thiết lập là phần việc thêm. Ở lượt Superpowers, phép đổi vai giúp loại trừ giả thuyết định tuyến sai ngay trước khi sửa. Phép thử đó cũng là một bước chẩn đoán cần thêm công, và người nhận bàn giao cần log để xem lại được lý do. Bài này không đo thời gian của agent hay chi phí token."
+        },
+        {
+          "title": "Hai repo có gì mới trong bảy ngày qua?",
+          "text": "Ngày 05/12 theo giờ Việt Nam, Spec Kit phát hành 1.4.8. Bản này sửa trường hợp điều kiện workflow có thể coi chuỗi \"0\" như boolean false. Bản phát hành cũng cập nhật mục Superpowers Implementation Bridge trong danh mục cộng đồng. Phía obra/superpowers, bản phát hành mới nhất khi đối chiếu là 7.0.2, đã ra từ tháng 11. Lượt thử ở trên dùng bản 7.0.1 đã cài, và chỉ kiểm tra lỗi cảnh báo âm thanh."
+        },
+        {
+          "title": "Làm IT cần chuẩn bị gì?",
+          "text": "Dành 10–15 phút cho một ticket từng bị mở lại. Viết một câu nêu rõ trạng thái nào thuộc quyền thay đổi của sự kiện và trạng thái nào phải được giữ nguyên. Chẳng hạn, nối lại B được phép xóa cảnh báo mất kết nối của B. Cảnh báo giới hạn âm lượng của A thuộc một sự kiện khác. Chạy test trước và sau bản sửa rồi gửi hai đoạn output cho người review."
+        }
+      ],
+      "done": [
+        "Rút B, A vẫn có trong tập đang phát.",
+        "Nối lại B, cảnh báo mất kết nối của B biến mất.",
+        "Gửi lại sự kiện nối B lần hai, cảnh báo giới hạn âm lượng của A vẫn còn."
+      ],
+      "pitfall": "Bài thử dùng mô hình Python chạy trong bộ nhớ. Muốn kết luận extension đã sửa lỗi cho người dùng, cần thử thêm Chrome, thiết bị âm thanh và sự kiện từ hệ điều hành. Cả hai phiên áp dụng các skill được cài trong môi trường coding agent. Cơ chế tự nhận diện skill của một phiên Codex CLI hoặc Claude Code mới chưa được đo.",
+      "ai_prompt": "Output A must keep playing when B disconnects. When B reconnects, clear B’s stale warning and preserve any unrelated warning on A, even if the reconnect event repeats. Keep the acceptance tests unchanged. Reproduce the failure, explain the cause, then show the patch and the exact test output.",
+      "sources": [
+        {
+          "label": "Tự chạy lại với hai tệp Python, log, diff và ba báo cáo gốc",
+          "url": "https://github.com/thuanlg-4135/ai-morning/tree/sites-editions/artifacts/labs/2026-12-07"
+        },
+        {
+          "label": "Spec Kit 1.4.8 · Quy trình xử lý lỗi tại commit đã thử",
+          "url": "https://github.com/github/spec-kit/tree/4ffb98d96e958f51492544e31a6edeee2f029cfd/extensions/bug"
+        },
+        {
+          "label": "Superpowers 7.0.1 · Skill systematic-debugging tại commit đã thử",
+          "url": "https://github.com/obra/superpowers/blob/2ce8aa15d05bd57213e6f746f953aafb7ded7a8b/skills/systematic-debugging/SKILL.md"
+        },
+        {
+          "label": "Spec Kit · Ghi chú phát hành 1.4.8",
+          "url": "https://github.com/github/spec-kit/releases/tag/v1.4.8"
+        },
+        {
+          "label": "Spec Kit · PR sửa lỗi so sánh chuỗi số với boolean",
+          "url": "https://github.com/github/spec-kit/pull/5629"
+        },
+        {
+          "label": "Superpowers · Ghi chú phát hành 7.0.2",
+          "url": "https://github.com/obra/superpowers/releases/tag/v7.0.2"
+        }
+      ]
+    },
     {
       "slug": "playwright-tu-ticket-den-test",
       "track": "work",
