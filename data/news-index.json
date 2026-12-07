@@ -2,8 +2,8 @@
   "schema_version": 3,
   "generated_from": {
     "first_edition": "2026-08-22",
-    "last_edition": "2026-12-06",
-    "edition_count": 44,
+    "last_edition": "2026-12-07",
+    "edition_count": 45,
     "source_registry_count": 45
   },
   "events": [
@@ -5351,6 +5351,88 @@
             "artifact": "2-61-default-token"
           },
           "signature_key": "ray-project|ray|release|2-61-default-token",
+          "material_update": null,
+          "update_kind": null,
+          "dedupe_override_reason": null
+        }
+      ]
+    },
+    {
+      "event_id": "invokeai-7-projects-root-migration",
+      "event_signature": {
+        "organization": "invoke-ai",
+        "product": "invokeai",
+        "action": "release",
+        "artifact": "v7-projects-root-migration"
+      },
+      "signature_key": "invoke-ai|invokeai|release|v7-projects-root-migration",
+      "current_event_signature": {
+        "organization": "invoke-ai",
+        "product": "invokeai",
+        "action": "release",
+        "artifact": "v7-projects-root-migration"
+      },
+      "current_signature_key": "invoke-ai|invokeai|release|v7-projects-root-migration",
+      "first_published_at": "2026-12-06T21:45:11Z",
+      "first_edition": "2026-12-07",
+      "title": "Thử InvokeAI 7 mà vẫn mở được thư viện ảnh trong v6",
+      "fingerprint": "thu invokeai 7 ma van mo duoc thu vien anh trong v6",
+      "canonical_sources": [
+        "https://github.com/invoke-ai/InvokeAI/releases/tag/v7.0.0"
+      ],
+      "occurrences": [
+        {
+          "edition_date": "2026-12-07",
+          "section": "trends",
+          "published_at": "2026-12-06T21:45:11Z",
+          "event_signature": {
+            "organization": "invoke-ai",
+            "product": "invokeai",
+            "action": "release",
+            "artifact": "v7-projects-root-migration"
+          },
+          "signature_key": "invoke-ai|invokeai|release|v7-projects-root-migration",
+          "material_update": null,
+          "update_kind": null,
+          "dedupe_override_reason": null
+        }
+      ]
+    },
+    {
+      "event_id": "openai-java-5-optional-getters",
+      "event_signature": {
+        "organization": "openai",
+        "product": "openai-java",
+        "action": "release",
+        "artifact": "v5-optional-getters"
+      },
+      "signature_key": "openai|openai-java|release|v5-optional-getters",
+      "current_event_signature": {
+        "organization": "openai",
+        "product": "openai-java",
+        "action": "release",
+        "artifact": "v5-optional-getters"
+      },
+      "current_signature_key": "openai|openai-java|release|v5-optional-getters",
+      "first_published_at": "2026-12-06T22:00:41Z",
+      "first_edition": "2026-12-07",
+      "title": "OpenAI Java SDK 5 thay đổi cách đọc ID phản hồi",
+      "fingerprint": "openai java sdk 5 thay doi cach doc id phan hoi",
+      "canonical_sources": [
+        "https://github.com/openai/openai-java/releases/tag/v5.0.0"
+      ],
+      "occurrences": [
+        {
+          "edition_date": "2026-12-07",
+          "section": "brief",
+          "published_at": "2026-12-06T22:00:41Z",
+          "event_signature": {
+            "organization": "openai",
+            "product": "openai-java",
+            "action": "release",
+            "artifact": "v5-optional-getters"
+          },
+          "signature_key": "openai|openai-java|release|v5-optional-getters",
           "material_update": null,
           "update_kind": null,
           "dedupe_override_reason": null
