@@ -39,18 +39,22 @@
       "editorial_theme": "creative-tooling",
       "editorial_angle": "projects-and-reversible-trial",
       "paragraphs": [
-        "InvokeAI 7.0.0 gom khung vẽ, thiết lập tạo ảnh, quy trình xử lý và lịch sử hàng đợi vào từng dự án. Người làm nhiều bộ ảnh có thể đóng dự án rồi mở lại để tiếp tục. Với người đang dùng v6, quyết định quan trọng nhất đến trước cả lần tạo ảnh đầu tiên: chọn thư mục dữ liệu nào cho v7.",
-        "Ví dụ giả định, bạn muốn thử tạo ba phương án nền cho cùng một cảnh phim ở v7. Ngày mai bạn vẫn cần mở thư viện đạo cụ bằng v6. Nếu mở v7 với thư mục dữ liệu hiện tại, ứng dụng sao lưu rồi chuyển cơ sở dữ liệu cũ sang định dạng mới. V7 dùng được dữ liệu đó, nhưng v6 sẽ từ chối mở cơ sở dữ liệu đã chuyển.",
-        "Để thử đúng tác vụ ấy mà vẫn dùng v6 cho công việc ngày mai, hãy chọn một thư mục cài đặt mới, trống trong Invoke Launcher. Nếu cài thủ công, chỉ định thư mục gốc riêng bằng --root. Kiểm tra thêm đường dẫn cơ sở dữ liệu nếu trước đây đã tùy chỉnh db_dir. Phương án này giữ hai môi trường riêng; các bảng ảnh của thư viện v6 không tự xuất hiện trong thư viện v7 mới.",
-        "Nếu đã chạy v7 trên thư mục cũ, ảnh còn trên đĩa không có nghĩa là v6 đọc được danh mục. Xem nhật ký của lần đầu khởi động v7 để xác định đúng bản sao lưu trước chuyển đổi. Hướng dẫn khôi phục trong ghi chú phát hành cũng giải thích vì sao ảnh tạo sau mốc sao lưu vẫn nằm trong thư mục outputs nhưng không hiện trong thư viện v6 sau khi khôi phục.",
-        "Đội cần thử cách quản lý nhiều cảnh trong khi vẫn bàn giao ảnh bằng v6 nên chọn thư mục riêng. Trước khi chuyển hẳn, hãy mở lại một dự án thử, kiểm tra khung vẽ, thiết lập và lịch sử hàng đợi. Nếu đây là lần cài mới hoàn toàn, có thể bắt đầu trực tiếp ở v7. Bản này yêu cầu Python 3.12; Launcher xử lý phần môi trường Python."
+        "InvokeAI 7.0.0 đưa canvas, thiết lập tạo ảnh, workflow, lịch sử hàng đợi và các board vào từng project. Một project có thể đóng rồi mở lại mà không phải dựng lại toàn bộ phiên làm việc. Nhưng nếu vẫn cần thư viện InvokeAI 6, quyết định quan trọng nhất lại xảy ra trước khi tạo ảnh: v7 sẽ dùng thư mục dữ liệu nào?",
+        "Ví dụ giả định: một người làm video muốn tạo ba phương án hậu cảnh bằng v7, nhưng ngày mai vẫn phải sửa bộ đạo cụ đang lưu trong v6. Có hai cách bắt đầu. Mở v7 với thư mục dữ liệu v6 đồng nghĩa chấp nhận quá trình sao lưu rồi nâng cấp cơ sở dữ liệu; v6 không đọc được định dạng đã chuyển đổi. Mở v7 với một thư mục gốc mới giúp tiếp tục sử dụng v6 độc lập, đổi lại thư viện cũ không tự xuất hiện trong môi trường mới.",
+        "Đây là khác biệt giữa giữ được tệp ảnh và giữ được trạng thái làm việc. Tệp xuất ra vẫn có thể còn trên ổ đĩa, nhưng gallery và thông tin project phụ thuộc vào cơ sở dữ liệu. Nếu buộc phải quay lại v6 sau khi dùng chung thư mục, cần xác định bản sao lưu trước nâng cấp, khôi phục đúng hướng dẫn và kiểm tra lại các mục trong thư viện. Ảnh tạo sau thời điểm sao lưu có thể vẫn nằm trong outputs mà không có bản ghi trong gallery v6.",
+        "Với phép thử có thể quay lại, hãy tạo một thư mục gốc trống bằng Invoke Launcher hoặc tham số --root khi cài thủ công. Nếu trước đó từng tùy chỉnh db_dir, kiểm tra cả đường dẫn cơ sở dữ liệu; đổi --root mà cơ sở dữ liệu vẫn trỏ vào chỗ cũ thì hai môi trường chưa thực sự tách biệt. Trước lần thử, ghi lại hai đường dẫn, sau đó tạo một project mẫu và xác nhận nó xuất hiện ở v7 nhưng không làm thay đổi thư viện v6.",
+        "Tính năng Projects còn thay đổi cách cộng tác với chính mình qua nhiều phiên: canvas, generation settings, workflow và queue history nằm cùng project; các sửa đổi được lưu trước trong trình duyệt rồi đồng bộ lên server. Đó là cơ chế giảm mất thao tác khi ngắt mạng hoặc tab gặp sự cố, không đồng nghĩa một chế độ offline đầy đủ. Mở cùng một project ở nhiều cửa sổ cần được đánh giá riêng, thay vì mặc định mọi trạng thái đều đồng bộ tức thì.",
+        "Một rủi ro vận hành khác là v7 bật đăng nhập theo mặc định. Lần mở đầu yêu cầu tạo tài khoản quản trị; người chạy công cụ trên máy chia sẻ hoặc truy cập qua mạng cần kiểm tra quyền và cấu hình trước khi để người khác dùng. V7 cũng yêu cầu Python 3.12, trong khi Launcher có thể tự xử lý môi trường Python. Cả hai thay đổi này là điều kiện triển khai, không phải bằng chứng rằng render sẽ nhanh hoặc đẹp hơn.",
+        "Chọn thư mục riêng nếu cần thử v7 mà vẫn giao việc bằng v6; chọn nâng cấp tại chỗ khi đã sẵn sàng chuyển hẳn và có kế hoạch khôi phục được kiểm tra. Với cùng một project mẫu, hãy đối chiếu canvas, thiết lập, lịch sử hàng đợi và quyền truy cập sau khi mở lại. Tài liệu phát hành cho biết đường nâng cấp, còn việc project cụ thể của bạn có tái hiện đúng hay không vẫn cần tự thử."
       ],
       "subheads": {
-        "2": "Muốn giữ v6 để bàn giao thì chọn thư mục nào?",
-        "3": "Ảnh còn trên đĩa, vì sao thư viện v6 vẫn thiếu ảnh?",
-        "4": "Khi nào đáng tách hai môi trường?"
+        "2": "Ảnh còn nhưng thư viện có thể không đọc được",
+        "3": "Cách thử có đường quay lại",
+        "4": "Project lưu trạng thái thế nào?",
+        "5": "Hai điều kiện cần kiểm tra trước khi dùng chung",
+        "6": "Khi nào nên chuyển hẳn?"
       },
-      "action": "Đối chiếu thư mục gốc và đường dẫn cơ sở dữ liệu trước khi mở v7 lần đầu."
+      "action": "Kiểm tra --root, db_dir và bản sao lưu trước khi mở v7 trên thư viện đang dùng; thử một project riêng rồi mở lại cả v6 và v7 để đối chiếu."
     }
   ],
   "brief": [
@@ -71,6 +75,12 @@
           "label": "openai-java · v5.0.0",
           "url": "https://github.com/openai/openai-java/releases/tag/v5.0.0",
           "published_at": "2026-12-06T22:00:41Z"
+        },
+        {
+          "type": "official",
+          "label": "OpenAI Java SDK · v4 to v5 migration guide",
+          "url": "https://github.com/openai/openai-java/blob/v5.0.0/docs/v5-migration/README.md",
+          "published_at": "2026-12-06T22:00:41Z"
         }
       ],
       "visual": {
@@ -81,7 +91,7 @@
         "caption": "Cùng đọc ID để ghi nhật ký. Khi thiếu ID, cách dùng Optional cho phép tiếp tục theo nhánh dự phòng, còn idOrThrow() báo lỗi tại chỗ đọc.",
         "credit": "Sơ đồ của AI Morning theo ghi chú phát hành chính thức."
       },
-      "text": "Trong OpenAI Java SDK 5.0.0, response.id() trả về Optional, kiểu biểu thị giá trị có thể vắng mặt. Ví dụ giả định, để ghi ID phản hồi vào nhật ký, ứng dụng có thể dùng id() và tự ghi chú khi thiếu ID, hoặc dùng idOrThrow() nếu bắt buộc phải có ID mới được đi tiếp. Hãy biên dịch lại mã gọi sau khi nâng cấp. Ứng dụng Kotlin cần Kotlin 2.3 trở lên."
+      "text": "OpenAI Java SDK 5.0.0 đổi các getter như response.id() sang Optional: code cần giá trị bắt buộc dùng idOrThrow(), còn chỗ chấp nhận thiếu ID phải xử lý nhánh rỗng. Đây không chỉ là đổi cú pháp: assertion so String với Optional<String> có thể sai dù vẫn biên dịch; _additionalProperties() cũng được thay bằng _allProperties(). Nếu ứng dụng dùng Assistants/Threads, Videos hoặc Evals SDK cũ, cần xem migration guide vì các bindings này đã bị loại bỏ, không thể chỉ sửa getter rồi nâng version. Hãy nâng SDK trong nhánh thử, dùng BOM để đồng bộ version, biên dịch lại mọi module và kiểm thử các nhánh dữ liệu thiếu, enum lạ và xử lý lỗi; dự án Kotlin cần compiler 2.3 trở lên."
     }
   ],
   "releases": [],
@@ -103,7 +113,8 @@
     "scan_hours": 24,
     "context_hours": 72,
     "research_notes": [
-      "Đã kiểm tra thời điểm phát hành qua GitHub, nội dung hai bản chính thức và sổ sự kiện. Đã rà thêm nguồn AI, nghiên cứu, an toàn, công cụ phát triển và sáng tạo. Các tình huống sử dụng là giả định."
+      "Đã kiểm tra thời điểm phát hành qua GitHub, nội dung hai bản chính thức và sổ sự kiện. Đã rà thêm nguồn AI, nghiên cứu, an toàn, công cụ phát triển và sáng tạo. Các tình huống sử dụng là giả định.",
+      "Biên tập mở rộng ngày 07/12: đối chiếu trực tiếp release notes InvokeAI v7 và hướng dẫn migration OpenAI Java SDK v5. Không chạy thử ứng dụng hoặc SDK; các ví dụ được ghi là giả định."
     ]
   }
 }
