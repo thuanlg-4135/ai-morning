@@ -2,8 +2,8 @@
   "schema_version": 3,
   "generated_from": {
     "first_edition": "2026-08-22",
-    "last_edition": "2026-12-07",
-    "edition_count": 45,
+    "last_edition": "2026-12-08",
+    "edition_count": 46,
     "source_registry_count": 45
   },
   "events": [
@@ -5419,6 +5419,7 @@
       "title": "OpenAI Java SDK 5 thay đổi cách đọc ID phản hồi",
       "fingerprint": "openai java sdk 5 thay doi cach doc id phan hoi",
       "canonical_sources": [
+        "https://github.com/openai/openai-java/blob/v5.0.0/docs/v5-migration/README.md",
         "https://github.com/openai/openai-java/releases/tag/v5.0.0"
       ],
       "occurrences": [
@@ -5433,6 +5434,89 @@
             "artifact": "v5-optional-getters"
           },
           "signature_key": "openai|openai-java|release|v5-optional-getters",
+          "material_update": null,
+          "update_kind": null,
+          "dedupe_override_reason": null
+        }
+      ]
+    },
+    {
+      "event_id": "ultralytics-8-4-230-confusion-examples",
+      "event_signature": {
+        "organization": "ultralytics",
+        "product": "ultralytics",
+        "action": "release",
+        "artifact": "8-4-230-confusion-examples"
+      },
+      "signature_key": "ultralytics|ultralytics|release|8-4-230-confusion-examples",
+      "current_event_signature": {
+        "organization": "ultralytics",
+        "product": "ultralytics",
+        "action": "release",
+        "artifact": "8-4-230-confusion-examples"
+      },
+      "current_signature_key": "ultralytics|ultralytics|release|8-4-230-confusion-examples",
+      "first_published_at": "2026-12-07T10:33:55Z",
+      "first_edition": "2026-12-08",
+      "title": "Ultralytics bỏ ảnh ví dụ theo ô trong ma trận nhầm lẫn",
+      "fingerprint": "ultralytics bo anh vi du theo o trong ma tran nham lan",
+      "canonical_sources": [
+        "https://github.com/ultralytics/ultralytics/pull/27583",
+        "https://github.com/ultralytics/ultralytics/releases/tag/v8.4.230"
+      ],
+      "occurrences": [
+        {
+          "edition_date": "2026-12-08",
+          "section": "brief",
+          "published_at": "2026-12-07T10:33:55Z",
+          "event_signature": {
+            "organization": "ultralytics",
+            "product": "ultralytics",
+            "action": "release",
+            "artifact": "8-4-230-confusion-examples"
+          },
+          "signature_key": "ultralytics|ultralytics|release|8-4-230-confusion-examples",
+          "material_update": null,
+          "update_kind": null,
+          "dedupe_override_reason": null
+        }
+      ]
+    },
+    {
+      "event_id": "vercel-sandbox-desktop-chat-mcp",
+      "event_signature": {
+        "organization": "vercel",
+        "product": "vercel-sandbox",
+        "action": "feature-update",
+        "artifact": "desktop-in-chat"
+      },
+      "signature_key": "vercel|vercel-sandbox|feature-update|desktop-in-chat",
+      "current_event_signature": {
+        "organization": "vercel",
+        "product": "vercel-sandbox",
+        "action": "feature-update",
+        "artifact": "desktop-in-chat"
+      },
+      "current_signature_key": "vercel|vercel-sandbox|feature-update|desktop-in-chat",
+      "first_published_at": "2026-12-07T05:00:00Z",
+      "first_edition": "2026-12-08",
+      "title": "Mở desktop của Vercel Sandbox ngay trong chat",
+      "fingerprint": "mo desktop cua vercel sandbox ngay trong chat",
+      "canonical_sources": [
+        "https://vercel.com/changelog/stream-a-vercel-sandbox-desktop-to-your-browser-or-chat-client"
+      ],
+      "occurrences": [
+        {
+          "edition_date": "2026-12-08",
+          "section": "trends",
+          "published_at": "2026-12-07T05:00:00Z",
+          "event_signature": {
+            "organization": "vercel",
+            "product": "vercel-sandbox",
+            "action": "feature-update",
+            "artifact": "desktop-in-chat"
+          },
+          "signature_key": "vercel|vercel-sandbox|feature-update|desktop-in-chat",
           "material_update": null,
           "update_kind": null,
           "dedupe_override_reason": null

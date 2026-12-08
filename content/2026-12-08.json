@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "edition_date": "2026-12-08",
+  "locale": "vi-VN",
+  "edition_type": "daily_ai_catchup",
+  "edition_mode": "NORMAL",
+  "headline": "Điều khiển desktop của Vercel Sandbox ngay trong chat",
+  "dek": "Vercel đưa màn hình Sandbox vào cuộc hội thoại. Với cùng một cảnh Blender, bước nhường quyền cho agent và cách giữ tệp quyết định nên dùng chat hay trình duyệt.",
+  "trends": [
+    {
+      "event_id": "vercel-sandbox-desktop-chat-mcp",
+      "event_signature": {
+        "organization": "vercel",
+        "product": "vercel-sandbox",
+        "action": "feature-update",
+        "artifact": "desktop-in-chat"
+      },
+      "title": "Mở desktop của Vercel Sandbox ngay trong chat",
+      "published_at": "2026-12-07T05:00:00Z",
+      "freshness": "NEW_TODAY",
+      "sources": [
+        {
+          "type": "official",
+          "label": "Vercel Changelog · Desktop trong trình duyệt và ứng dụng chat",
+          "url": "https://vercel.com/changelog/stream-a-vercel-sandbox-desktop-to-your-browser-or-chat-client",
+          "published_at": "2026-12-07T05:00:00Z"
+        }
+      ],
+      "visual": {
+        "kind": "image",
+        "key": "explainer",
+        "src": "editorial/2026-12-08/vercel-sandbox-desktop-chat-mcp-hd.png",
+        "alt": "Cùng kiểm tra một cảnh Blender từ xa. Ở trình duyệt, người xem nhường quyền nhập cho agent. Trong chat hỗ trợ MCP Apps, người và agent thao tác trên cùng desktop mà không cần bước bàn giao này.",
+        "caption": "Ví dụ giả định. Hai cách đều hiển thị desktop từ xa; phần khác nhau là bước nhường quyền chuột và bàn phím cho agent, không phải tốc độ dựng hình.",
+        "credit": "Sơ đồ của AI Morning dựa trên tài liệu của dự án."
+      },
+      "importance": "LEAD",
+      "strength": "ESTABLISHED",
+      "editorial_theme": "agent-tooling",
+      "editorial_angle": "desktop-control-handoff",
+      "paragraphs": [
+        "Trong thông báo ngày 07/12, Vercel mô tả cách mở desktop của Sandbox ngay trong ứng dụng chat hỗ trợ MCP Apps. Sandbox là máy chạy ứng dụng từ xa. Điểm mới đáng chú ý với người đã dùng trình xem screen-relay là có thể theo dõi và tiếp tục thao tác cùng agent ngay trong cuộc hội thoại.",
+        "Ví dụ giả định, một kỹ sư đã chuẩn bị Blender và cùng một tệp cảnh trên môi trường thử. Việc cần làm là mở đúng cảnh, xoay góc nhìn để kiểm tra mặt sau của đạo cụ rồi lưu tệp. Có hai đường đưa hình ảnh và thao tác giữa người dùng, agent và desktop. Cả hai đều giữ Blender chạy trong Sandbox.",
+        "Với trình duyệt, kỹ sư mở liên kết xem do screen-relay cung cấp. Theo Vercel, ban đầu người xem giữ quyền chuột và bàn phím. Muốn agent thao tác, kỹ sư chọn Release control. Sau khi agent xoay cảnh, người xem chọn Take control để chỉnh tiếp. Liên kết có token cho phép điều khiển desktop, nên chỉ chia sẻ với người được phép thao tác.",
+        "Trong chat, ứng dụng cần hỗ trợ MCP Apps và kết nối Vercel MCP phải có quyền vào đúng nhóm Vercel. Agent gọi open_sandbox_desktop để mở desktop trong cuộc hội thoại. Người xem có thể dùng chuột, bàn phím trong khi agent chụp màn hình hoặc thao tác trên cùng màn hình. Vercel mô tả luồng này không cần nhường quyền qua lại. Hai bên vẫn nên thống nhất ai đang chỉnh góc nhìn để tránh thao tác chồng nhau.",
+        "Nếu agent không xoay được cảnh trong trình duyệt, hãy kiểm tra ai đang giữ quyền nhập. Nếu trong chat không xuất hiện desktop, hãy kiểm tra ứng dụng có hỗ trợ MCP Apps và kết nối có quyền vào nhóm hay chưa. Để thử trước khi dùng tệp thật, hãy mở một cảnh mẫu, cho agent xoay khung nhìn rồi tự xoay lại. Phép thử này kiểm tra cả chiều điều khiển lẫn hình trả về.",
+        "Chọn chat khi cần vừa trao đổi vừa can thiệp vào một cảnh qua nhiều lượt. Vercel gắn mỗi desktop với một luồng chat: dừng desktop giữ lại tệp, còn đóng desktop sẽ xóa cả desktop và tệp của nó. Nếu chỉ cần kiểm tra trực quan một lần hoặc ứng dụng chat chưa hỗ trợ MCP Apps, trình duyệt là lựa chọn đơn giản. Vercel tính phí Sandbox trong thời gian desktop chạy; ví dụ trên không đo thời gian dựng hay chi phí."
+      ],
+      "subheads": {
+        "2": "Trình duyệt chuyển quyền điều khiển thế nào?",
+        "3": "Điều gì đổi khi mở desktop trong chat?",
+        "4": "Khi không thấy thao tác, kiểm tra ở đâu?",
+        "5": "Chọn cách nào và giữ tệp ra sao?"
+      },
+      "action": "Thử vòng thao tác người–agent trên một tệp mẫu và kiểm tra nơi lưu tệp trước khi đóng desktop."
+    }
+  ],
+  "brief": [
+    {
+      "event_id": "ultralytics-8-4-230-confusion-examples",
+      "event_signature": {
+        "organization": "ultralytics",
+        "product": "ultralytics",
+        "action": "release",
+        "artifact": "8-4-230-confusion-examples"
+      },
+      "title": "Ultralytics bỏ ảnh ví dụ theo ô trong ma trận nhầm lẫn",
+      "published_at": "2026-12-07T10:33:55Z",
+      "freshness": "NEW_TODAY",
+      "sources": [
+        {
+          "type": "official",
+          "label": "Ultralytics · Ghi chú bản 8.4.230",
+          "url": "https://github.com/ultralytics/ultralytics/releases/tag/v8.4.230",
+          "published_at": "2026-12-07T10:33:55Z"
+        },
+        {
+          "type": "official",
+          "url": "https://github.com/ultralytics/ultralytics/pull/27583",
+          "label": "Ultralytics · Thay đổi mã nguồn số 27583",
+          "published_at": "2026-12-07T10:33:27Z"
+        }
+      ],
+      "visual": {
+        "kind": "image",
+        "key": "explainer",
+        "src": "editorial/2026-12-08/ultralytics-8-4-230-confusion-examples-hd.png",
+        "alt": "Cùng kiểm tra lỗi nhầm cốc thành chai. Trước thay đổi, Platform có thể nhận ảnh ví dụ theo ô cùng số đếm. Bản 8.4.230 vẫn giữ số đếm và bản đồ màu nhưng bỏ bước gom ảnh theo ô.",
+        "caption": "Ví dụ giả định. Ô nhầm cốc thành chai vẫn cho biết số lần nhầm. Muốn xem lại một ảnh cụ thể, nhóm cần lưu dấu vết riêng thay cho bộ ảnh ví dụ theo ô.",
+        "credit": "Sơ đồ của AI Morning dựa trên tài liệu của dự án."
+      },
+      "text": "Theo ghi chú bản 8.4.230 và thay đổi mã nguồn số 27583, Ultralytics bỏ bước gom và tải ảnh ví dụ theo từng ô lên Platform khi đánh giá bộ phát hiện vật thể. Ví dụ giả định, cùng một bộ ảnh có cốc bị nhận nhầm thành chai: trước đây nhóm có thể xem ảnh ví dụ theo ô; ở bản mới vẫn có số đếm và biểu đồ màu nhưng cần tự lưu mã ảnh cùng dự đoán để xem lại từng lỗi. Dự án giữ cách tính mAP; thay đổi này không cung cấp bằng chứng mô hình chính xác hơn."
+    }
+  ],
+  "releases": [],
+  "radar": [],
+  "developer_memo": {
+    "title": "Thử trước với một cảnh Blender mẫu",
+    "direct_answer": "Mở cảnh, để agent đổi góc nhìn rồi tự điều khiển lại trên cùng desktop.",
+    "actions": [
+      "Kiểm tra quyền nhập và lưu bản cần giữ trước khi đóng desktop trong chat."
+    ],
+    "avoid": [
+      "Dùng tệp duy nhất của dự án để thử vòng đời desktop."
+    ]
+  },
+  "takeaway": "Chọn cách kết nối theo nhu cầu bàn giao chuột, bàn phím và giữ tệp.",
+  "meta": {
+    "cutoff_at": "2026-12-08T07:00:00+07:00",
+    "window_started_at": "2026-12-07T07:00:00+07:00",
+    "scan_hours": 24,
+    "context_hours": 72,
+    "research_notes": [
+      "Đối chiếu giờ Atom Vercel với ngày công bố, metadata và hướng dẫn gốc. Đối chiếu GitHub Release với PR đã hợp nhất và phần mã bị bỏ. Đã rà sổ sự kiện cùng các nguồn công cụ phát triển, AI, nghiên cứu và sáng tạo. Hai ví dụ giả định; không tự chạy sản phẩm hoặc benchmark."
+    ]
+  }
+}
