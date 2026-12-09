@@ -2,8 +2,8 @@
   "schema_version": 3,
   "generated_from": {
     "first_edition": "2026-08-22",
-    "last_edition": "2026-12-08",
-    "edition_count": 46,
+    "last_edition": "2026-12-09",
+    "edition_count": 47,
     "source_registry_count": 45
   },
   "events": [
@@ -5517,6 +5517,88 @@
             "artifact": "desktop-in-chat"
           },
           "signature_key": "vercel|vercel-sandbox|feature-update|desktop-in-chat",
+          "material_update": null,
+          "update_kind": null,
+          "dedupe_override_reason": null
+        }
+      ]
+    },
+    {
+      "event_id": "github-dependabot-runner-docker-23",
+      "event_signature": {
+        "organization": "github",
+        "product": "dependabot",
+        "action": "policy-change",
+        "artifact": "docker-engine-23"
+      },
+      "signature_key": "github|dependabot|policy-change|docker-engine-23",
+      "current_event_signature": {
+        "organization": "github",
+        "product": "dependabot",
+        "action": "policy-change",
+        "artifact": "docker-engine-23"
+      },
+      "current_signature_key": "github|dependabot|policy-change|docker-engine-23",
+      "first_published_at": "2026-12-08T22:21:55Z",
+      "first_edition": "2026-12-09",
+      "title": "Dependabot sẽ yêu cầu Docker Engine 23 trên runner tự quản",
+      "fingerprint": "dependabot se yeu cau docker engine 23 tren runner tu quan",
+      "canonical_sources": [
+        "https://blog.github.com/changelog/2026-12-08-dependabot-will-require-docker-v23-or-higher-ga"
+      ],
+      "occurrences": [
+        {
+          "edition_date": "2026-12-09",
+          "section": "brief",
+          "published_at": "2026-12-08T22:21:55Z",
+          "event_signature": {
+            "organization": "github",
+            "product": "dependabot",
+            "action": "policy-change",
+            "artifact": "docker-engine-23"
+          },
+          "signature_key": "github|dependabot|policy-change|docker-engine-23",
+          "material_update": null,
+          "update_kind": null,
+          "dedupe_override_reason": null
+        }
+      ]
+    },
+    {
+      "event_id": "vercel-workflow-durable-rate-limits",
+      "event_signature": {
+        "organization": "vercel",
+        "product": "workflow-sdk",
+        "action": "feature-update",
+        "artifact": "durable-rate-limits"
+      },
+      "signature_key": "vercel|workflow-sdk|feature-update|durable-rate-limits",
+      "current_event_signature": {
+        "organization": "vercel",
+        "product": "workflow-sdk",
+        "action": "feature-update",
+        "artifact": "durable-rate-limits"
+      },
+      "current_signature_key": "vercel|workflow-sdk|feature-update|durable-rate-limits",
+      "first_published_at": "2026-12-08T01:00:00Z",
+      "first_edition": "2026-12-09",
+      "title": "Hai workflow gọi cùng một API: ai giữ nhịp?",
+      "fingerprint": "hai workflow goi cung mot api ai giu nhip",
+      "canonical_sources": [
+        "https://vercel.com/changelog/workflow-sdk-adds-durable-rate-limits"
+      ],
+      "occurrences": [
+        {
+          "edition_date": "2026-12-09",
+          "section": "trends",
+          "published_at": "2026-12-08T01:00:00Z",
+          "event_signature": {
+            "organization": "vercel",
+            "product": "workflow-sdk",
+            "action": "feature-update",
+            "artifact": "durable-rate-limits"
+          },
+          "signature_key": "vercel|workflow-sdk|feature-update|durable-rate-limits",
           "material_update": null,
           "update_kind": null,
           "dedupe_override_reason": null

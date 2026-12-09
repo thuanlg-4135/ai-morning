@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "edition_date": "2026-12-09",
+  "locale": "vi-VN",
+  "edition_type": "daily_ai_catchup",
+  "edition_mode": "NORMAL",
+  "headline": "Giữ nhịp gọi API khi nhiều workflow cùng tóm tắt tài liệu",
+  "dek": "Vercel cho phép các lượt chạy chia nhau suất gọi API theo một khóa. Phạm vi của khóa quyết định hai yêu cầu sẽ xếp hàng hay vẫn có thể được gửi cùng lúc.",
+  "trends": [
+    {
+      "event_id": "vercel-workflow-durable-rate-limits",
+      "event_signature": {
+        "organization": "vercel",
+        "product": "workflow-sdk",
+        "action": "feature-update",
+        "artifact": "durable-rate-limits"
+      },
+      "title": "Hai workflow gọi cùng một API: ai giữ nhịp?",
+      "published_at": "2026-12-08T01:00:00Z",
+      "freshness": "NEW_TODAY",
+      "sources": [
+        {
+          "type": "official",
+          "label": "Vercel · Giới hạn lượt gọi trong Workflow SDK",
+          "url": "https://vercel.com/changelog/workflow-sdk-adds-durable-rate-limits",
+          "published_at": "2026-12-08T01:00:00Z"
+        }
+      ],
+      "visual": {
+        "kind": "image",
+        "key": "explainer",
+        "src": "editorial/2026-12-09/vercel-workflow-durable-rate-limits-hd.png",
+        "alt": "Hai lượt chạy tóm tắt hai tài liệu. Khi tự chờ riêng, cả hai có thể cùng gửi yêu cầu. Khi dùng chung khóa, lượt đến sau chờ suất kế tiếp trước khi gọi mô hình.",
+        "caption": "Ví dụ giả định với cùng hai tài liệu và cùng API. Bộ đếm riêng không biết lịch của lượt chạy kia. Khóa chung cấp suất cho cả hai theo một lịch; sơ đồ không biểu diễn độ trễ đo được.",
+        "credit": "Sơ đồ của AI Morning theo tài liệu chính thức."
+      },
+      "importance": "LEAD",
+      "strength": "ESTABLISHED",
+      "editorial_theme": "workflow-orchestration",
+      "editorial_angle": "shared-rate-limit-scope",
+      "paragraphs": [
+        "Ngày 08/12, Vercel công bố hàm experimental_rateLimit() dành cho Workflow SDK từ bản 5.8.0. Kỹ sư gọi hàm ngay trước bước gửi yêu cầu tới API. Các lượt chạy trong cùng dự án và môi trường có thể dùng một khóa chung để quyết định khi nào được gửi.",
+        "Ví dụ giả định, hai tài liệu A và B đến cùng lúc. Mỗi tài liệu kích hoạt một workflow tóm tắt bằng cùng tài khoản mô hình. Nếu mỗi workflow tự chờ một giây rồi gửi, hai bộ hẹn giờ vẫn có thể hết hạn cùng lúc. Giữ nguyên đầu vào nhưng cho cả hai xin suất theo khóa summarize trước khi gửi, lượt đến sau phải xét cả suất mà lượt trước đã lấy.",
+        "Theo tài liệu Rate Limits của Workflow SDK, mỗi khóa giữ thời điểm trống kế tiếp. Với cấu hình 60 lượt mỗi phút và burst mặc định bằng 1, hai suất liên tiếp cách nhau một giây. Lượt chạy có suất ở tương lai sẽ tạm dừng rồi tiếp tục khi đến lượt. Đây là khoảng cách cấp suất theo cấu hình; thời gian mô hình trả bản tóm tắt còn phụ thuộc từng yêu cầu.",
+        "Giả sử A chạy ở môi trường preview còn B chạy ở production nhưng cả hai dùng một tài khoản mô hình. Vercel tách giới hạn theo môi trường, nên dù viết cùng tên khóa, hai lượt vẫn có thể lấy suất đồng thời. Một khác biệt khác xuất hiện khi đặt maxWait: nếu suất trống nằm ngoài thời gian chấp nhận chờ, hàm trả lỗi ngay và không lấy suất.",
+        "Để tự kiểm chứng, dùng một API thử nghiệm ghi thời điểm nhận, mã tài liệu và mã lượt chạy. Gửi A và B trong cùng môi trường, lần đầu với hai bộ hẹn giờ riêng, lần sau với cùng khóa và burst bằng 1. Đối chiếu thời điểm xin suất, bắt đầu gửi và nhận phản hồi. Nếu yêu cầu gửi đúng nhịp nhưng phản hồi về sát nhau, hãy xem lại thời gian xử lý của từng yêu cầu trước khi đổi giới hạn.",
+        "Khóa chung đáng dùng khi nhiều workflow tiêu thụ cùng hạn mức và tác vụ có thể chờ. Đổi lại, tài liệu đến sau có thể nằm trong hàng đợi lâu hơn; nhóm cần chọn maxWait theo thời hạn còn hữu ích của bản tóm tắt. Với một tác vụ chạy tuần tự và đã có nơi điều phối hạn mức cho toàn bộ lưu lượng, hãy kiểm tra lịch gửi hiện có trước khi thêm một tầng chờ."
+      ],
+      "subheads": {
+        "2": "Khóa chung cấp suất như thế nào?",
+        "3": "Khi nào cùng tên khóa vẫn gọi trùng lúc?",
+        "4": "Đo lúc gửi hay lúc nhận phản hồi?",
+        "5": "Tác vụ nào đáng chờ?"
+      },
+      "action": "Thử hai lượt chạy trong cùng môi trường và so thời điểm bắt đầu gửi trước khi điều chỉnh hạn mức."
+    }
+  ],
+  "brief": [
+    {
+      "event_id": "github-dependabot-runner-docker-23",
+      "event_signature": {
+        "organization": "github",
+        "product": "dependabot",
+        "action": "policy-change",
+        "artifact": "docker-engine-23"
+      },
+      "title": "Dependabot sẽ yêu cầu Docker Engine 23 trên runner tự quản",
+      "published_at": "2026-12-08T22:21:55Z",
+      "freshness": "NEW_TODAY",
+      "sources": [
+        {
+          "type": "official",
+          "label": "GitHub Changelog · Yêu cầu Docker Engine cho Dependabot",
+          "url": "https://blog.github.com/changelog/2026-12-08-dependabot-will-require-docker-v23-or-higher-ga/",
+          "published_at": "2026-12-08T22:21:55Z"
+        }
+      ],
+      "visual": {
+        "kind": "image",
+        "key": "explainer",
+        "src": "editorial/2026-12-09/github-dependabot-runner-docker-23-hd.png",
+        "alt": "Cùng kiểm tra máy chạy cập nhật Dependabot. Ở runner dùng Docker trực tiếp, xem phiên bản Engine trên máy. Với Actions Runner Controller ở chế độ dind, xem Engine trong image docker:dind.",
+        "caption": "Hai cách kiểm tra cùng một yêu cầu phiên bản. Vị trí cần kiểm tra thay đổi theo nơi Docker Engine thực sự chạy.",
+        "credit": "Sơ đồ của AI Morning theo tài liệu chính thức."
+      },
+      "text": "GitHub công bố ngày 08/12 rằng từ 01/02/2027, tác vụ cập nhật Dependabot trên runner tự quản dùng Docker sẽ lỗi nếu Docker Engine thấp hơn 23.0.0. Ví dụ giả định, khi rà một tác vụ cập nhật thư viện, hãy kiểm tra Engine trên máy chạy trực tiếp; nếu dùng Actions Runner Controller ở chế độ dind, kiểm tra phiên bản trong image docker:dind. Máy dùng để tải thủ công image Dependabot cho hệ thống cách ly mạng cũng thuộc phạm vi yêu cầu."
+    }
+  ],
+  "releases": [],
+  "radar": [],
+  "developer_memo": {
+    "title": "Kiểm tra hạn mức theo nơi phát sinh yêu cầu",
+    "direct_answer": "Đối chiếu môi trường, tên khóa và thời điểm gửi của hai lượt chạy.",
+    "actions": [
+      "Ghi mã lượt chạy bên cạnh thời điểm API thử nghiệm nhận từng yêu cầu."
+    ],
+    "avoid": [
+      "Dùng thời điểm trả bản tóm tắt để suy ra khoảng cách giữa hai suất."
+    ]
+  },
+  "takeaway": "Chọn phạm vi khóa theo hạn mức thực tế mà các tác vụ dùng chung.",
+  "meta": {
+    "cutoff_at": "2026-12-09T07:00:00+07:00",
+    "window_started_at": "2026-12-08T07:00:00+07:00",
+    "scan_hours": 24,
+    "context_hours": 72,
+    "research_notes": [
+      "Đối chiếu Atom Vercel, thông báo ngày 08/12 và tài liệu Rate Limits. Đối chiếu thông báo GitHub với giờ RSS. Đã rà nguồn AI, công cụ phát triển, nghiên cứu và sáng tạo, rồi kiểm sổ sự kiện. Ví dụ là giả định; không có benchmark sản phẩm tự chạy."
+    ]
+  }
+}
