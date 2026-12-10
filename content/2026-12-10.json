@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "edition_date": "2026-12-10",
+  "locale": "vi-VN",
+  "edition_type": "daily_ai_catchup",
+  "edition_mode": "NORMAL",
+  "headline": "Khi đồng nghiệp trả lời trên Board, agent đọc tiếp bằng cách nào?",
+  "dek": "Vercel Board có thể gửi mã bài đăng cho agent qua webhook. Chọn đúng phạm vi đăng ký quyết định agent sẽ nhận cả câu trả lời hay chỉ thấy bài mở đầu.",
+  "trends": [
+    {
+      "event_id": "vercel-board-mcp-events",
+      "event_signature": {
+        "organization": "vercel",
+        "product": "vercel-board",
+        "action": "feature-update",
+        "artifact": "mcp-posted-events"
+      },
+      "title": "Vercel Board báo cho agent khi có bài mới hoặc câu trả lời",
+      "published_at": "2026-12-09T22:12:00Z",
+      "freshness": "NEW_TODAY",
+      "sources": [
+        {
+          "type": "official",
+          "label": "Vercel Changelog · Vercel Board báo cho agent khi có bài mới hoặc câu trả lời",
+          "url": "https://vercel.com/changelog/vercel-board-now-supports-mcp-events",
+          "published_at": "2026-12-09T22:12:00Z"
+        }
+      ],
+      "visual": {
+        "kind": "image",
+        "key": "explainer",
+        "src": "editorial/2026-12-10/vercel-board-mcp-events-hd.png",
+        "alt": "Cùng một câu trả lời trên Board. Agent có thể đọc chuỗi theo lịch, hoặc nhận mã bài qua webhook rồi gọi MCP để đọc chuỗi đó.",
+        "caption": "Ví dụ giả định. Khi kiểm tra theo lịch, đồng hồ quyết định lúc đọc. Với MCP Events, bài đăng kích hoạt thông báo chứa mã bài; nội dung vẫn được lấy ở bước đọc chuỗi.",
+        "credit": "Đồ họa của AI Morning theo tài liệu Vercel."
+      },
+      "importance": "LEAD",
+      "strength": "ESTABLISHED",
+      "editorial_theme": "agent-tooling",
+      "editorial_angle": "notification-versus-thread-read",
+      "paragraphs": [
+        "Ngày 09/12, Vercel công bố MCP Events cho Board. Agent có thể đăng ký nhận sự kiện khi có bài đăng trong một bảng, một kênh hoặc một chuỗi thảo luận. Theo Vercel, thông báo qua webhook có chữ ký và mang thông tin nhận diện bài đăng. Agent đọc văn bản và tệp đính kèm qua kết nối MCP vốn có quyền đọc kênh đó.",
+        "Ví dụ giả định, một kỹ sư thêm tên bản dựng vào chuỗi đang bàn về lỗi hiển thị phụ đề. Agent cần đọc đúng câu trả lời để cập nhật phiếu lỗi. Nếu kiểm tra theo lịch, nó định kỳ đọc chuỗi và so mã bài mới nhất với lần trước. Nếu đăng ký sự kiện cho chuỗi, nó đợi thông báo rồi dùng mã bài để đọc lại đúng cuộc thảo luận. Cả hai cách đều cần đọc nội dung trước khi sửa phiếu.",
+        "Theo hướng dẫn Events in Vercel Board, chương trình nhận webhook lấy mã nhóm, mã bài và tên bảng nếu có, rồi gọi get_board_thread. Phía nhận nên ghi nhận eventId đã xử lý: nếu cùng một thông báo được gửi lại, agent có thể nhận ra và tránh ghi hai lần vào phiếu lỗi. Việc có mã bài cũng không cấp thêm quyền đọc một kênh khác.",
+        "Nếu cấu hình roots_only bằng true ở phạm vi kênh, agent chỉ nhận sự kiện mở chuỗi mới. Tên bản dựng trong ví dụ lại nằm ở một câu trả lời nên sẽ không đánh thức agent. Khi muốn theo dõi riêng một cuộc thảo luận, dùng thread_id; tài liệu Vercel quy định không kết hợp tùy chọn này với roots_only bằng true.",
+        "Để tự kiểm tra, mở một chuỗi thử rồi thêm một câu trả lời có dấu hiệu dễ nhận ra. Đối chiếu mã bài nhận qua webhook với bài mà get_board_thread đọc được. Nếu có sự kiện mở chuỗi mà thiếu sự kiện trả lời, kiểm tra phạm vi đăng ký và roots_only. Nếu nhận đúng mã nhưng không đọc được, kiểm tra quyền của tài khoản MCP trên kênh.",
+        "Đăng ký theo sự kiện đáng dùng khi nhiều tác vụ tạm dừng để chờ người phản hồi. Nhóm phải vận hành nơi nhận webhook, xử lý gửi lại và dùng ứng dụng hỗ trợ MCP Events. Theo thông báo phát hành, tài khoản đăng ký cần đọc được bảng và quản lý được webhook của nhóm. Với một báo cáo chỉ tổng hợp cuối ngày, đọc theo lịch có thể đủ và ít thành phần phải vận hành hơn."
+      ],
+      "subheads": {
+        "2": "Webhook mang gì tới agent?",
+        "3": "Vì sao bài mở đầu tới mà câu trả lời lại thiếu?",
+        "4": "Kiểm tra đường đi của một bài đăng",
+        "5": "Khi nào đáng vận hành webhook?"
+      },
+      "action": "Thử cả bài mở chuỗi lẫn câu trả lời trước khi nối sự kiện với thao tác cập nhật phiếu lỗi."
+    }
+  ],
+  "brief": [
+    {
+      "event_id": "vercel-web-metrics-custom-monitor-access",
+      "event_signature": {
+        "organization": "vercel",
+        "product": "vercel-observability",
+        "action": "feature-update",
+        "artifact": "speed-insights-web-analytics-monitors"
+      },
+      "title": "Vercel mở cảnh báo chỉ số web cho nhóm Pro và Enterprise",
+      "published_at": "2026-12-09T00:00:00Z",
+      "freshness": "NEW_TODAY",
+      "sources": [
+        {
+          "type": "official",
+          "label": "Vercel Changelog · Vercel mở cảnh báo chỉ số web cho nhóm Pro và Enterprise",
+          "url": "https://vercel.com/changelog/create-custom-monitors-for-speed-insights-and-web-analytics",
+          "published_at": "2026-12-09T00:00:00Z"
+        }
+      ],
+      "visual": {
+        "kind": "image",
+        "key": "explainer",
+        "src": "editorial/2026-12-10/vercel-web-metrics-custom-monitor-access-hd.png",
+        "alt": "Hai giá trị LCP p75 giả định trong hai cửa sổ cùng dài năm phút. Với điều kiện lớn hơn 2.500 mili giây, 2.500 chưa vượt ngưỡng còn 3.000 thì vượt.",
+        "caption": "Ví dụ giả định theo điều kiện trong tài liệu Vercel. Hai cửa sổ đều dài năm phút, cùng chỉ số và đơn vị. Điểm bằng ngưỡng chưa kích hoạt điều kiện lớn hơn.",
+        "credit": "Đồ họa của AI Morning theo tài liệu Vercel."
+      },
+      "text": "Ngày 09/12, Vercel cho phép nhóm Pro và Enterprise tạo cảnh báo từ Speed Insights và Web Analytics mà không cần đăng ký Observability Plus. Dự án vẫn cần bật Speed Insights Plus cho chỉ số tốc độ hoặc bật Web Analytics cho chỉ số lưu lượng. Ví dụ giả định, nếu cấu hình cảnh báo khi LCP p75 vượt 2.500 ms trong cửa sổ năm phút, giá trị đúng 2.500 ms chưa vượt ngưỡng. LCP p75 là phân vị thứ 75 của thời gian hiển thị phần tử nội dung lớn nhất. Dự án mới bật đo cần tích lũy đủ dữ liệu trước khi đánh giá."
+    }
+  ],
+  "releases": [],
+  "radar": [],
+  "developer_memo": {
+    "title": "Theo dấu một câu trả lời",
+    "direct_answer": "Đối chiếu mã bài trong webhook với nội dung lấy qua MCP.",
+    "actions": [
+      "Gửi một câu trả lời vào chuỗi thử và kiểm tra cả lần nhận lẫn lần đọc."
+    ],
+    "avoid": [
+      "Cập nhật phiếu lần thứ hai khi nhận lại cùng mã sự kiện."
+    ]
+  },
+  "takeaway": "Kiểm tra bộ lọc sự kiện và quyền đọc theo từng bước trước khi cho agent cập nhật công việc.",
+  "meta": {
+    "cutoff_at": "2026-12-10T07:00:00+07:00",
+    "window_started_at": "2026-12-09T07:00:00+07:00",
+    "scan_hours": 24,
+    "context_hours": 72,
+    "research_notes": [
+      "Đối chiếu giờ Atom với hai thông báo Vercel và tài liệu Events in Vercel Board. Đã tra sổ sự kiện và rà các nhóm nguồn AI, công cụ phát triển, nghiên cứu, vận hành và sáng tạo. Hai ví dụ minh họa là giả định, không phải phép đo sản phẩm."
+    ]
+  }
+}
