@@ -1,0 +1,31 @@
+BASELINE (authored fixture)
+file: reported_success=True zip_exists=True members=['README.md', 'bundle.yml'] acceptance=PASS
+missing: reported_success=False zip_exists=False members=[] acceptance=PASS
+directory: reported_success=True zip_exists=True members=['bundle.yml'] acceptance=FAIL
+acceptance: 2/3
+
+PATH A: manual requirements review, then independent suite
+Requirement gap: README must be a regular file at root; reject invalid input without creating a zip.
+file: reported_success=True zip_exists=True members=['README.md', 'bundle.yml'] acceptance=PASS
+missing: reported_success=False zip_exists=False members=[] acceptance=PASS
+directory: reported_success=True zip_exists=True members=['bundle.yml'] acceptance=FAIL
+acceptance: 2/3
+Change: exists() -> is_file(); rerun frozen suite
+file: reported_success=True zip_exists=True members=['README.md', 'bundle.yml'] acceptance=PASS
+missing: reported_success=False zip_exists=False members=[] acceptance=PASS
+directory: reported_success=False zip_exists=False members=[] acceptance=PASS
+acceptance: 3/3
+
+PATH B: manual fresh verification, then independent suite
+Check normal build first:
+file: reported_success=True zip_exists=True members=['README.md'] acceptance=PASS
+Check all frozen cases:
+file: reported_success=True zip_exists=True members=['README.md', 'bundle.yml'] acceptance=PASS
+missing: reported_success=False zip_exists=False members=[] acceptance=PASS
+directory: reported_success=True zip_exists=True members=['bundle.yml'] acceptance=FAIL
+acceptance: 2/3
+Change: exists() -> is_file(); rerun frozen suite
+file: reported_success=True zip_exists=True members=['README.md', 'bundle.yml'] acceptance=PASS
+missing: reported_success=False zip_exists=False members=[] acceptance=PASS
+directory: reported_success=False zip_exists=False members=[] acceptance=PASS
+acceptance: 3/3
