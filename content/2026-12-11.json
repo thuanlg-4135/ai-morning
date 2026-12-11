@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "edition_date": "2026-12-11",
+  "locale": "vi-VN",
+  "edition_type": "daily_ai_catchup",
+  "edition_mode": "NORMAL",
+  "headline": "Khi nào nên để Copilot lọc kết quả trước khi mô hình đọc?",
+  "dek": "Hai báo cáo kiểm thử, một danh sách cần bàn giao. Cách gọi công cụ mới của Copilot thay đổi bước nào trong công việc của QA?",
+  "trends": [
+    {
+      "event_id": "github-copilot-programmatic-tool-calling",
+      "event_signature": {
+        "organization": "github",
+        "product": "copilot",
+        "action": "feature-update",
+        "artifact": "programmatic-tool-calling-public-preview"
+      },
+      "title": "Copilot có thể đọc và lọc nhiều kết quả trước khi trả lời",
+      "published_at": "2026-12-10T19:34:24Z",
+      "freshness": "NEW_TODAY",
+      "sources": [
+        {
+          "type": "official",
+          "label": "GitHub Changelog · Programmatic tool calling in GitHub Copilot",
+          "url": "https://github.blog/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/",
+          "published_at": "2026-12-10T19:34:24Z"
+        }
+      ],
+      "visual": {
+        "kind": "image",
+        "key": "explainer",
+        "src": "editorial/2026-12-11/github-copilot-programmatic-tool-calling-hd.png",
+        "alt": "Hai luồng đọc cùng hai báo cáo. Ở luồng thứ nhất mô hình nhận kết quả để lọc. Ở luồng thứ hai chương trình lọc trước rồi trả danh sách.",
+        "caption": "Ví dụ giả định. Cả hai cách vẫn phải đọc hai báo cáo. Điều thay đổi là nơi lọc lỗi và phần dữ liệu quay về mô hình.",
+        "credit": "Đồ họa của AI Morning."
+      },
+      "importance": "LEAD",
+      "strength": "ESTABLISHED",
+      "editorial_theme": "agent-tooling",
+      "editorial_angle": "filter-before-model",
+      "paragraphs": [
+        "Theo thông báo ngày 10/12 của GitHub, Copilot có thể viết một đoạn JavaScript để điều phối nhiều lần gọi công cụ. Tính năng đang ở bản xem trước công khai và mặc định tắt trên mọi gói Copilot. Người dùng CLI, ứng dụng Copilot, VS Code và Copilot SDK có thể bật thử. Với gói Business hoặc Enterprise, quyền sử dụng còn phụ thuộc chính sách của tổ chức.",
+        "Ví dụ giả định, QA cần tên các ca kiểm thử thất bại từ hai báo cáo JSON của cùng một bản dựng. Mỗi báo cáo có danh sách ca với hai trường name và status. Khi gọi từng bước, Copilot đọc báo cáo thứ nhất, nhận nội dung, rồi đọc báo cáo thứ hai. Mô hình tổng hợp các tên có status bằng failed. Với run_program, một đoạn JavaScript gọi công cụ đọc hai lần, duyệt từng danh sách rồi chỉ trả về tên ca lỗi kèm tên báo cáo.",
+        "Theo GitHub, run_program chạy cục bộ trong môi trường JavaScript giới hạn. Đoạn chương trình phải dùng các công cụ sẵn có của Copilot để đọc tệp. Các yêu cầu cấp quyền, hook và thiết lập sandbox vẫn áp dụng. Với ví dụ trên, hai báo cáo vẫn được đọc đầy đủ ở bước xử lý. Phần có thể giảm là lượng nội dung trung gian đưa vào ngữ cảnh của mô hình. Chưa có phép đo thời gian hay token cho ví dụ này.",
+        "Nếu báo cáo thứ hai đổi tên trường status thành outcome, bộ lọc cũ có thể trả danh sách rỗng dù vẫn có ca lỗi. Người nhận bàn giao rất dễ hiểu nhầm rằng cả hai báo cáo đều đạt. Hãy yêu cầu chương trình báo riêng từng tệp thiếu trường bắt buộc. Nếu nhiệm vụ là giải thích nguyên nhân lỗi, chỉ giữ lại tên ca cũng làm mất thông báo mà kỹ sư cần đọc.",
+        "Để tự kiểm chứng, dùng hai tệp thử cố định, trong đó có một ca đạt và một ca lỗi đã biết. Trên Copilot CLI từ 1.0.123, chạy một lượt với thiết lập mặc định. Sau đó nhập /settings programmaticToolCalling on, khởi động lại CLI và lặp lại cùng yêu cầu trong phiên mới. Xem lịch sử gọi công cụ để biết lượt nào dùng run_program. Đối chiếu tên tệp và tên ca với đáp án, rồi thử lại với một tệp thiếu status để kiểm tra cảnh báo.",
+        "Cách gộp đáng thử khi cấu trúc báo cáo ổn định và QA chỉ cần một danh sách ngắn. Nếu kỹ sư đang điều tra một lỗi mới và phải quyết định đọc gì tiếp theo dựa trên thông báo vừa thấy, gọi từng bước giúp giữ lại bằng chứng cho quyết định đó."
+      ],
+      "subheads": {
+        "2": "Dữ liệu được lọc ở đâu?",
+        "3": "Khi nào danh sách rỗng gây hiểu nhầm?",
+        "4": "Cách kiểm tra trên cùng hai tệp",
+        "5": "Khi nào nên gộp các lần gọi?"
+      },
+      "action": "Đối chiếu danh sách trả về với một ca lỗi đã biết và một báo cáo thiếu trường."
+    }
+  ],
+  "brief": [
+    {
+      "event_id": "godot-48-stable-editor-pseudolocalization",
+      "event_signature": {
+        "organization": "godot",
+        "product": "godot-engine",
+        "action": "feature-update",
+        "artifact": "4-8-stable"
+      },
+      "title": "Godot 4.8 cho xem trước cảnh game với bản dịch giả lập",
+      "published_at": "2026-12-10T19:16:23Z",
+      "freshness": "NEW_TODAY",
+      "sources": [
+        {
+          "type": "official",
+          "label": "Godot Engine · Bản phát hành 4.8-stable",
+          "url": "https://github.com/godotengine/godot/releases/tag/4.8-stable",
+          "published_at": "2026-12-10T19:16:23Z"
+        },
+        {
+          "type": "official",
+          "label": "Godot 4.8 · Internationalization",
+          "url": "https://godotengine.org/releases/4.8/",
+          "published_at": "2026-12-10"
+        }
+      ],
+      "visual": {
+        "kind": "image",
+        "key": "explainer",
+        "src": "editorial/2026-12-11/godot-48-stable-editor-pseudolocalization-hd.png",
+        "alt": "Cùng nhãn Chơi tiếp và cùng độ rộng. Nhãn gốc vừa chỗ, còn chuỗi giả lập dài hơn giúp lộ nguy cơ tràn.",
+        "caption": "Ví dụ giả định trên cùng một nhãn và cùng kích thước cảnh. Kéo dài chuỗi giúp kiểm tra bố cục trước khi có bản dịch.",
+        "credit": "Đồ họa của AI Morning."
+      },
+      "text": "Godot đã phát hành bản ổn định 4.8. Theo ghi chú phát hành, trình biên tập có thể thay các chuỗi được đánh dấu để dịch bằng văn bản giả lập dài hơn. Ví dụ giả định, hãy mở cùng cảnh ở độ rộng điện thoại và so nhãn “Chơi tiếp” trong hai chế độ xem. Nếu chữ bị cắt khi giả lập, hãy kiểm tra khoảng trống quanh nhãn. Nếu nhãn vẫn giữ nguyên giữa các chuỗi đã đổi, hãy kiểm tra xem nó đã được đánh dấu để dịch chưa. Phép thử này giúp tìm lỗi bố cục, còn nghĩa của câu vẫn cần người đọc bản dịch kiểm tra."
+    }
+  ],
+  "releases": [],
+  "radar": [],
+  "developer_memo": {
+    "title": "Kiểm tra đầu vào trước khi bàn giao",
+    "direct_answer": "Ghi rõ tệp nào thiếu dữ liệu để QA phân biệt với tệp đã chạy hết và không có lỗi.",
+    "actions": [
+      "Đưa một báo cáo thiếu trường vào bộ tệp thử."
+    ],
+    "avoid": [
+      "Kết luận mọi ca đều đạt chỉ vì danh sách lỗi rỗng."
+    ]
+  },
+  "takeaway": "Chọn nơi lọc theo phần bằng chứng người nhận cần giữ.",
+  "meta": {
+    "cutoff_at": "2026-12-11T07:00:00+07:00",
+    "window_started_at": "2026-12-10T07:00:00+07:00",
+    "scan_hours": 24,
+    "context_hours": 72,
+    "research_notes": [
+      "Kiểm tra nguồn GitHub, Godot, Blender, Hugging Face, OpenAI và Cloudflare. Đối chiếu giờ RSS GitHub và thời điểm công bố tag Godot stable, tách khỏi các bản thử trước đó. Hai tình huống minh họa là giả định."
+    ]
+  }
+}

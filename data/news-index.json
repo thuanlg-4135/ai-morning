@@ -2,8 +2,8 @@
   "schema_version": 3,
   "generated_from": {
     "first_edition": "2026-08-22",
-    "last_edition": "2026-12-10",
-    "edition_count": 48,
+    "last_edition": "2026-12-11",
+    "edition_count": 49,
     "source_registry_count": 45
   },
   "events": [
@@ -5681,6 +5681,89 @@
             "artifact": "speed-insights-web-analytics-monitors"
           },
           "signature_key": "vercel|vercel-observability|feature-update|speed-insights-web-analytics-monitors",
+          "material_update": null,
+          "update_kind": null,
+          "dedupe_override_reason": null
+        }
+      ]
+    },
+    {
+      "event_id": "github-copilot-programmatic-tool-calling",
+      "event_signature": {
+        "organization": "github",
+        "product": "copilot",
+        "action": "feature-update",
+        "artifact": "programmatic-tool-calling-public-preview"
+      },
+      "signature_key": "github|copilot|feature-update|programmatic-tool-calling-public-preview",
+      "current_event_signature": {
+        "organization": "github",
+        "product": "copilot",
+        "action": "feature-update",
+        "artifact": "programmatic-tool-calling-public-preview"
+      },
+      "current_signature_key": "github|copilot|feature-update|programmatic-tool-calling-public-preview",
+      "first_published_at": "2026-12-10T19:34:24Z",
+      "first_edition": "2026-12-11",
+      "title": "Copilot có thể đọc và lọc nhiều kết quả trước khi trả lời",
+      "fingerprint": "copilot co the doc va loc nhieu ket qua truoc khi tra loi",
+      "canonical_sources": [
+        "https://github.blog/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot"
+      ],
+      "occurrences": [
+        {
+          "edition_date": "2026-12-11",
+          "section": "trends",
+          "published_at": "2026-12-10T19:34:24Z",
+          "event_signature": {
+            "organization": "github",
+            "product": "copilot",
+            "action": "feature-update",
+            "artifact": "programmatic-tool-calling-public-preview"
+          },
+          "signature_key": "github|copilot|feature-update|programmatic-tool-calling-public-preview",
+          "material_update": null,
+          "update_kind": null,
+          "dedupe_override_reason": null
+        }
+      ]
+    },
+    {
+      "event_id": "godot-48-stable-editor-pseudolocalization",
+      "event_signature": {
+        "organization": "godot",
+        "product": "godot-engine",
+        "action": "feature-update",
+        "artifact": "4-8-stable"
+      },
+      "signature_key": "godot|godot-engine|feature-update|4-8-stable",
+      "current_event_signature": {
+        "organization": "godot",
+        "product": "godot-engine",
+        "action": "feature-update",
+        "artifact": "4-8-stable"
+      },
+      "current_signature_key": "godot|godot-engine|feature-update|4-8-stable",
+      "first_published_at": "2026-12-10T19:16:23Z",
+      "first_edition": "2026-12-11",
+      "title": "Godot 4.8 cho xem trước cảnh game với bản dịch giả lập",
+      "fingerprint": "godot 4 8 cho xem truoc canh game voi ban dich gia lap",
+      "canonical_sources": [
+        "https://github.com/godotengine/godot/releases/tag/4.8-stable",
+        "https://godotengine.org/releases/4.8"
+      ],
+      "occurrences": [
+        {
+          "edition_date": "2026-12-11",
+          "section": "brief",
+          "published_at": "2026-12-10T19:16:23Z",
+          "event_signature": {
+            "organization": "godot",
+            "product": "godot-engine",
+            "action": "feature-update",
+            "artifact": "4-8-stable"
+          },
+          "signature_key": "godot|godot-engine|feature-update|4-8-stable",
           "material_update": null,
           "update_kind": null,
           "dedupe_override_reason": null
