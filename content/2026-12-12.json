@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "edition_date": "2026-12-12",
+  "locale": "vi-VN",
+  "edition_type": "daily_ai_catchup",
+  "edition_mode": "NORMAL",
+  "headline": "Một clip, hai tín hiệu: Astra có nhận ra tiếng chuông lệch hình?",
+  "dek": "OpenAI đưa khả năng đọc âm thanh và chuyển động vào GPT‑6.3 Astra. Một tình huống kiểm thử game cho thấy khi nào ảnh rời và lời thoại bỏ sót bằng chứng.",
+  "trends": [
+    {
+      "event_id": "openai-gpt-63-astra-audio-video",
+      "event_signature": {
+        "organization": "openai",
+        "product": "gpt",
+        "action": "release",
+        "artifact": "6-3-astra"
+      },
+      "title": "GPT‑6.3 Astra đọc được cả chuyển động và âm thanh trong clip",
+      "published_at": "2026-12-11T19:00:00Z",
+      "freshness": "NEW_TODAY",
+      "sources": [
+        {
+          "type": "official",
+          "label": "OpenAI · Introducing GPT‑6.3 Astra",
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+          "published_at": "2026-12-11T19:00:00Z"
+        },
+        {
+          "type": "reporting",
+          "label": "Reuters · Tin ra mắt GPT‑6.3 Astra",
+          "url": "https://www.reuters.com/business/openai-unveils-gpt-63-astra-it-seeks-keep-pace-with-anthropic-2026-12-11/",
+          "published_at": "2026-12-11"
+        }
+      ],
+      "visual": {
+        "kind": "image",
+        "key": "explainer",
+        "src": "editorial/2026-12-12/openai-gpt-63-astra-audio-video-hd.png",
+        "alt": "Cùng một clip đóng cửa. Tách lời thoại và ảnh rời làm mất thời điểm tiếng chuông. Giữ nguyên clip cho phép đối chiếu tiếng chuông với chuyển động của cửa.",
+        "caption": "Ví dụ giả định. Bản chép lời chỉ giữ tiếng nói, còn hai ảnh chỉ cho biết cửa từng mở và đã đóng. Clip gốc giữ cả âm thanh lẫn diễn biến giữa hai ảnh.",
+        "credit": "Đồ họa của AI Morning."
+      },
+      "importance": "LEAD",
+      "strength": "ESTABLISHED",
+      "editorial_theme": "multimodal-models",
+      "editorial_angle": "sound-motion-order",
+      "paragraphs": [
+        "OpenAI bắt đầu triển khai GPT‑6.3 Astra ngày 11/12. Theo thông báo của hãng, mô hình có thể xử lý âm thanh và video trực tiếp trong ChatGPT và Codex. Nhà phát triển cũng có thể gửi các đầu vào này qua Responses API và Agents API. Với người kiểm thử game, điều đáng thử là một câu hỏi cần cả mắt lẫn tai.",
+        "Ví dụ giả định, QA có một clip ghi cảnh cửa thang máy khép lại, kèm tiếng chuông. Nhóm âm thanh cần biết chuông reo trước hay sau lúc hai cánh cửa chạm nhau. Cách thứ nhất là đưa cho mô hình lời thoại và hai ảnh lấy từ clip, một lúc cửa mở và một lúc cửa đã đóng. Cách thứ hai là gửi chính clip ấy cùng câu hỏi. Tiếng chuông không phải lời thoại, còn hai ảnh không ghi lại khoảnh khắc cửa vừa khép.",
+        "Theo mô tả kỹ thuật của OpenAI, Astra biểu diễn âm thanh thành các đơn vị đầu vào và có thể mã hóa nhiều khung hình cùng nhau. Mô hình còn có thể xem lại một đoạn ở tốc độ lấy mẫu khung hình cao hơn. Với clip thang máy, cách xử lý này giữ được hai dấu hiệu cần đối chiếu trong cùng bản ghi. Reuters cũng đưa tin về lần ra mắt, nhưng phần mô tả khả năng nghe và nhìn của mô hình trong bản tin là thông tin do OpenAI cung cấp.",
+        "Nếu người quay tắt tiếng trước khi xuất clip, khung hình vẫn đủ để nhận ra cửa đóng. Cả hai cách đều thiếu căn cứ để nói chuông reo lúc nào. Một tiếng chuông từ ngoài màn hình cũng có thể bị gán nhầm cho thang máy. Hãy yêu cầu mô hình nêu riêng điều nhìn thấy, điều nghe thấy và phần chưa xác định.",
+        "Để tự kiểm tra, xuất hai bản từ cùng một cảnh và chỉ dịch đoạn âm thanh trong bản thứ hai để đảo thứ tự chuông và cửa khép. Giữ nguyên câu hỏi, mô hình và thiết lập. Trong trình dựng, đánh dấu khung hình hai cánh cửa chạm nhau và điểm bắt đầu tiếng chuông trên dạng sóng. Dùng hai mốc đó làm đáp án khi đối chiếu kết quả của từng cách. Thử thêm một bản tắt tiếng để xem câu trả lời có thừa nhận thiếu dữ liệu hay không.",
+        "Cách đọc clip trực tiếp đáng thử khi người duyệt cần khoanh vùng lỗi đồng bộ trước khi chuyển cho nhóm âm thanh. Nếu chỉ cần tìm câu thoại sai, bản chép lời có thể đủ và dễ tra cứu hơn. Khi nghiệm thu đòi hỏi chính xác đến từng khung hình, hãy chốt kết quả trên dòng thời gian của bản dựng. Đây là quy trình kiểm tra đề xuất, chưa có phép đo độ chính xác của Astra trên clip giả định."
+      ],
+      "subheads": {
+        "2": "Mô hình nhận thêm thông tin gì?",
+        "3": "Khi nào clip vẫn thiếu bằng chứng?",
+        "4": "Kiểm tra bằng hai bản dựng",
+        "5": "Khi nào đáng gửi cả clip?"
+      },
+      "action": "Đảo thứ tự hai tín hiệu trên bản sao và đối chiếu câu trả lời với mốc âm thanh, hình ảnh trong trình dựng."
+    }
+  ],
+  "brief": [
+    {
+      "event_id": "cloudflare-stream-generated-caption-limit",
+      "event_signature": {
+        "organization": "cloudflare",
+        "product": "stream",
+        "action": "feature-update",
+        "artifact": "one-generated-caption-per-video"
+      },
+      "title": "Cloudflare Stream giới hạn mỗi video ở một phụ đề tạo tự động",
+      "published_at": "2026-12-11T00:00:00Z",
+      "freshness": "NEW_TODAY",
+      "sources": [
+        {
+          "type": "official",
+          "label": "Cloudflare Stream · One generated caption per Stream video",
+          "url": "https://developers.cloudflare.com/changelog/post/2026-12-11-one-generated-caption-per-video/",
+          "published_at": "2026-12-11T00:00:00Z"
+        }
+      ],
+      "visual": {
+        "kind": "image",
+        "key": "explainer",
+        "src": "editorial/2026-12-12/cloudflare-stream-generated-caption-limit-hd.png",
+        "alt": "Trên cùng video đã có phụ đề tự động, yêu cầu tạo thêm ngôn ngữ trả lỗi 409. Muốn thêm bản dịch, tải lên một tệp phụ đề riêng.",
+        "caption": "Ví dụ giả định. Cùng mục tiêu thêm phụ đề tiếng Việt, yêu cầu tạo lần nữa bị từ chối, còn tệp bản dịch đi theo luồng tải lên.",
+        "credit": "Đồ họa của AI Morning."
+      },
+      "text": "Theo thông báo ngày 11/12 của Cloudflare, Stream tạo phụ đề bằng cách chép lời nói trong video. Ví dụ giả định, một clip tiếng Anh đã có phụ đề tự động: yêu cầu tạo thêm phụ đề tiếng Việt sẽ nhận lỗi 409 Conflict. Muốn giữ cả hai ngôn ngữ, hãy dịch và tải tệp phụ đề tiếng Việt lên riêng. Nếu lượt tạo ban đầu bị lỗi, Cloudflare cho phép thử lại ngay. Chỉ khi muốn thay phụ đề tự động đã tạo thành công mới cần xóa bản đó rồi tạo lại."
+    }
+  ],
+  "releases": [],
+  "radar": [],
+  "developer_memo": {
+    "title": "Giữ lại đáp án trên dòng thời gian",
+    "direct_answer": "Lưu thời điểm bắt đầu âm thanh và khung hình cần đối chiếu.",
+    "actions": [
+      "Tạo một bản đối chứng bằng cách dịch riêng đoạn âm thanh."
+    ],
+    "avoid": [
+      "Suy ra độ lệch chính xác chỉ từ mô tả bằng lời."
+    ]
+  },
+  "takeaway": "Đối chiếu thứ tự mô hình mô tả với hai mốc quan sát được trong bản gốc.",
+  "meta": {
+    "cutoff_at": "2026-12-12T07:00:00+07:00",
+    "window_started_at": "2026-12-11T07:00:00+07:00",
+    "scan_hours": 24,
+    "context_hours": 72,
+    "research_notes": [
+      "Đối chiếu RSS và thông báo OpenAI, Cloudflare, bài Reuters và sổ sự kiện. Rà thêm các nguồn công cụ, nghiên cứu, vận hành, game và đồ họa. Các tình huống là giả định."
+    ]
+  }
+}

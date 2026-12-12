@@ -2,8 +2,8 @@
   "schema_version": 3,
   "generated_from": {
     "first_edition": "2026-08-22",
-    "last_edition": "2026-12-11",
-    "edition_count": 49,
+    "last_edition": "2026-12-12",
+    "edition_count": 50,
     "source_registry_count": 45
   },
   "events": [
@@ -5764,6 +5764,89 @@
             "artifact": "4-8-stable"
           },
           "signature_key": "godot|godot-engine|feature-update|4-8-stable",
+          "material_update": null,
+          "update_kind": null,
+          "dedupe_override_reason": null
+        }
+      ]
+    },
+    {
+      "event_id": "cloudflare-stream-generated-caption-limit",
+      "event_signature": {
+        "organization": "cloudflare",
+        "product": "stream",
+        "action": "feature-update",
+        "artifact": "one-generated-caption-per-video"
+      },
+      "signature_key": "cloudflare|stream|feature-update|one-generated-caption-per-video",
+      "current_event_signature": {
+        "organization": "cloudflare",
+        "product": "stream",
+        "action": "feature-update",
+        "artifact": "one-generated-caption-per-video"
+      },
+      "current_signature_key": "cloudflare|stream|feature-update|one-generated-caption-per-video",
+      "first_published_at": "2026-12-11T00:00:00Z",
+      "first_edition": "2026-12-12",
+      "title": "Cloudflare Stream giới hạn mỗi video ở một phụ đề tạo tự động",
+      "fingerprint": "cloudflare stream gioi han moi video o mot phu de tao tu dong",
+      "canonical_sources": [
+        "https://developers.cloudflare.com/changelog/post/2026-12-11-one-generated-caption-per-video"
+      ],
+      "occurrences": [
+        {
+          "edition_date": "2026-12-12",
+          "section": "brief",
+          "published_at": "2026-12-11T00:00:00Z",
+          "event_signature": {
+            "organization": "cloudflare",
+            "product": "stream",
+            "action": "feature-update",
+            "artifact": "one-generated-caption-per-video"
+          },
+          "signature_key": "cloudflare|stream|feature-update|one-generated-caption-per-video",
+          "material_update": null,
+          "update_kind": null,
+          "dedupe_override_reason": null
+        }
+      ]
+    },
+    {
+      "event_id": "openai-gpt-63-astra-audio-video",
+      "event_signature": {
+        "organization": "openai",
+        "product": "gpt",
+        "action": "release",
+        "artifact": "6-3-astra"
+      },
+      "signature_key": "openai|gpt|release|6-3-astra",
+      "current_event_signature": {
+        "organization": "openai",
+        "product": "gpt",
+        "action": "release",
+        "artifact": "6-3-astra"
+      },
+      "current_signature_key": "openai|gpt|release|6-3-astra",
+      "first_published_at": "2026-12-11T19:00:00Z",
+      "first_edition": "2026-12-12",
+      "title": "GPT‑6.3 Astra đọc được cả chuyển động và âm thanh trong clip",
+      "fingerprint": "gpt 6 3 astra doc duoc ca chuyen dong va am thanh trong clip",
+      "canonical_sources": [
+        "https://openai.com/index/introducing-gpt-6-3-astra",
+        "https://reuters.com/business/openai-unveils-gpt-63-astra-it-seeks-keep-pace-with-anthropic-2026-12-11"
+      ],
+      "occurrences": [
+        {
+          "edition_date": "2026-12-12",
+          "section": "trends",
+          "published_at": "2026-12-11T19:00:00Z",
+          "event_signature": {
+            "organization": "openai",
+            "product": "gpt",
+            "action": "release",
+            "artifact": "6-3-astra"
+          },
+          "signature_key": "openai|gpt|release|6-3-astra",
           "material_update": null,
           "update_kind": null,
           "dedupe_override_reason": null
