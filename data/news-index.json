@@ -2,8 +2,8 @@
   "schema_version": 3,
   "generated_from": {
     "first_edition": "2026-08-22",
-    "last_edition": "2026-12-12",
-    "edition_count": 50,
+    "last_edition": "2026-12-13",
+    "edition_count": 51,
     "source_registry_count": 45
   },
   "events": [
@@ -5847,6 +5847,88 @@
             "artifact": "6-3-astra"
           },
           "signature_key": "openai|gpt|release|6-3-astra",
+          "material_update": null,
+          "update_kind": null,
+          "dedupe_override_reason": null
+        }
+      ]
+    },
+    {
+      "event_id": "github-copilot-code-review-session-accounting",
+      "event_signature": {
+        "organization": "github",
+        "product": "copilot-usage-metrics",
+        "action": "correction",
+        "artifact": "code-review-session-attribution"
+      },
+      "signature_key": "github|copilot-usage-metrics|correction|code-review-session-attribution",
+      "current_event_signature": {
+        "organization": "github",
+        "product": "copilot-usage-metrics",
+        "action": "correction",
+        "artifact": "code-review-session-attribution"
+      },
+      "current_signature_key": "github|copilot-usage-metrics|correction|code-review-session-attribution",
+      "first_published_at": "2026-12-12T00:11:13Z",
+      "first_edition": "2026-12-13",
+      "title": "GitHub sửa cách đếm phiên Copilot code review",
+      "fingerprint": "github sua cach dem phien copilot code review",
+      "canonical_sources": [
+        "https://github.blog/changelog/2026-12-11-two-fixes-to-copilot-usage-reporting-ga"
+      ],
+      "occurrences": [
+        {
+          "edition_date": "2026-12-13",
+          "section": "brief",
+          "published_at": "2026-12-12T00:11:13Z",
+          "event_signature": {
+            "organization": "github",
+            "product": "copilot-usage-metrics",
+            "action": "correction",
+            "artifact": "code-review-session-attribution"
+          },
+          "signature_key": "github|copilot-usage-metrics|correction|code-review-session-attribution",
+          "material_update": null,
+          "update_kind": null,
+          "dedupe_override_reason": null
+        }
+      ]
+    },
+    {
+      "event_id": "github-copilot-decision-models-preview",
+      "event_signature": {
+        "organization": "github",
+        "product": "copilot",
+        "action": "preview",
+        "artifact": "structured-decision-models"
+      },
+      "signature_key": "github|copilot|preview|structured-decision-models",
+      "current_event_signature": {
+        "organization": "github",
+        "product": "copilot",
+        "action": "preview",
+        "artifact": "structured-decision-models"
+      },
+      "current_signature_key": "github|copilot|preview|structured-decision-models",
+      "first_published_at": "2026-12-12T20:14:56Z",
+      "first_edition": "2026-12-13",
+      "title": "Copilot cho gọi mô hình chuyên chọn nhãn qua SDK và CLI",
+      "fingerprint": "copilot cho goi mo hinh chuyen chon nhan qua sdk va cli",
+      "canonical_sources": [
+        "https://github.blog/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk"
+      ],
+      "occurrences": [
+        {
+          "edition_date": "2026-12-13",
+          "section": "trends",
+          "published_at": "2026-12-12T20:14:56Z",
+          "event_signature": {
+            "organization": "github",
+            "product": "copilot",
+            "action": "preview",
+            "artifact": "structured-decision-models"
+          },
+          "signature_key": "github|copilot|preview|structured-decision-models",
           "material_update": null,
           "update_kind": null,
           "dedupe_override_reason": null

@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "edition_date": "2026-12-13",
+  "locale": "vi-VN",
+  "edition_type": "daily_ai_catchup",
+  "edition_mode": "NORMAL",
+  "headline": "Phiếu lỗi này nên chuyển cho ai? Copilot thêm cách chọn nhãn",
+  "dek": "Một phiếu báo mất tiếng có thể liên quan tới khâu phát lại hoặc xuất video. Cách đặt câu hỏi quyết định liệu hệ thống có biết dừng để hỏi thêm.",
+  "trends": [
+    {
+      "event_id": "github-copilot-decision-models-preview",
+      "event_signature": {
+        "organization": "github",
+        "product": "copilot",
+        "action": "preview",
+        "artifact": "structured-decision-models"
+      },
+      "title": "Copilot cho gọi mô hình chuyên chọn nhãn qua SDK và CLI",
+      "published_at": "2026-12-12T20:14:56Z",
+      "freshness": "NEW_TODAY",
+      "sources": [
+        {
+          "type": "official",
+          "url": "https://github.blog/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/",
+          "label": "GitHub Changelog · Decision models in GitHub Copilot",
+          "published_at": "2026-12-12T20:14:56Z"
+        }
+      ],
+      "visual": {
+        "kind": "image",
+        "key": "explainer",
+        "src": "editorial/2026-12-13/github-copilot-decision-models-preview-hd.png",
+        "alt": "Cùng một phiếu và bộ nhãn. Khi hỏi dạng hội thoại, chương trình tách nhãn từ câu trả lời. Với mô hình quyết định, chương trình đưa các lựa chọn và đọc lựa chọn trả về.",
+        "caption": "Ví dụ giả định. Hai cách đều phải hiểu nội dung phiếu. Bộ nhãn định trước giúp mã xử lý đọc lựa chọn trực tiếp, nhưng người thiết kế vẫn phải dành chỗ cho trường hợp thiếu dữ kiện.",
+        "credit": "Đồ họa của AI Morning."
+      },
+      "importance": "LEAD",
+      "strength": "ESTABLISHED",
+      "editorial_theme": "agent-tooling",
+      "editorial_angle": "structured-triage-labels",
+      "paragraphs": [
+        "GitHub mở bản xem trước công khai cho các mô hình quyết định trong Copilot. Theo thông báo ngày 12/12, ứng dụng có thể gửi câu hỏi có/không, câu nhiều lựa chọn hoặc yêu cầu chấm điểm và nhận xác suất cho từng đáp án. Tính năng có trên mọi gói Copilot qua mã hoặc dòng lệnh. Người dùng sẽ không thấy các mô hình này trong danh sách chọn của phiên trò chuyện.",
+        "Ví dụ giả định, QA nhận phiếu “Bản xem trước có tiếng, nhưng tệp MP4 xuất ra lại im lặng”. Nhóm cần chọn một trong ba nhãn để chia việc: phát lại, xuất tệp, hoặc cần làm rõ. Cách thứ nhất gửi nội dung phiếu và bộ nhãn vào một lượt hội thoại rồi tách nhãn từ lời trả lời. Cách thứ hai dùng chính phiếu và ba lựa chọn ấy trong một câu hỏi có cấu trúc. Nhãn mong đợi là “xuất tệp”, đủ để chuyển phiếu cho người kiểm tra bản xuất. Nguyên nhân mất tiếng vẫn cần điều tra.",
+        "Theo GitHub, lệnh gọi decisions.ask trong SDK nhận tối đa 32 câu hỏi dùng chung ngữ cảnh trong một yêu cầu. Với phiếu trên, ứng dụng có thể hỏi thêm “Người báo lỗi đã kiểm tra tệp xuất chưa?” mà vẫn dùng cùng phần mô tả. Công cụ models.list cho biết các mô hình sẵn có. Nếu chỉ cần gắn nhãn trong một script, CLI nhận văn bản qua đầu vào chuẩn với copilot -p và tùy chọn --decision cho câu có/không hoặc nhiều lựa chọn.",
+        "Nếu phiếu chỉ ghi “video mất tiếng”, cả lỗi phát lại lẫn lỗi xuất tệp đều còn khả dĩ. Khi bộ lựa chọn thiếu nhãn “cần làm rõ”, chương trình có thể chuyển phiếu sang một nhóm dù chưa biết lỗi xuất hiện ở đâu. Xác suất do mô hình trả về cũng chưa cho biết tỷ lệ phân loại đúng trên phiếu của nhóm. Trong trường hợp này, câu hỏi tiếp theo dành cho người báo lỗi là họ nghe thử ở bản xem trước hay trên tệp đã xuất.",
+        "Để tự kiểm tra, nhờ QA gắn nhãn trước cho một bộ phiếu, gồm cả hai tình huống kể trên. Giữ nguyên văn bản và bộ nhãn giữa hai cách. Với từng phiếu, ghi riêng hai kết quả: chương trình có đọc được nhãn hay không và nhãn có khớp đáp án QA hay không. Một đầu ra dễ đọc vẫn có thể chuyển sai người. AI Morning chưa chạy phép thử này hoặc đo chi phí và thời gian phản hồi.",
+        "Nên thử cách gọi có cấu trúc khi hàng đợi có các nhóm phụ trách rõ ràng và mỗi nhãn dẫn tới một bước xử lý đã biết. Nếu người lập trình cần lý giải vì sao clip mất tiếng, một nhãn đơn lẻ chưa đủ. Hãy giữ cuộc trao đổi mở cho tới khi có bản ghi lỗi hoặc tệp giúp tái hiện hiện tượng."
+      ],
+      "subheads": {
+        "2": "Ứng dụng gửi gì và nhận gì?",
+        "3": "Điều gì xảy ra khi phiếu thiếu chi tiết?",
+        "4": "Kiểm tra bộ nhãn bằng phiếu đã chấm",
+        "5": "Khi nào nên tự động chuyển phiếu?"
+      },
+      "action": "Đưa phiếu thiếu dữ kiện vào bộ thử và kiểm tra xem nó có được chuyển sang bước hỏi lại hay không."
+    }
+  ],
+  "brief": [
+    {
+      "event_id": "github-copilot-code-review-session-accounting",
+      "event_signature": {
+        "organization": "github",
+        "product": "copilot-usage-metrics",
+        "action": "correction",
+        "artifact": "code-review-session-attribution"
+      },
+      "title": "GitHub sửa cách đếm phiên Copilot code review",
+      "published_at": "2026-12-12T00:11:13Z",
+      "freshness": "NEW_TODAY",
+      "sources": [
+        {
+          "type": "official",
+          "url": "https://github.blog/changelog/2026-12-11-two-fixes-to-copilot-usage-reporting-ga/",
+          "label": "GitHub Changelog · Improvements to GitHub Copilot usage reporting",
+          "published_at": "2026-12-12T00:11:13Z"
+        }
+      ],
+      "visual": {
+        "kind": "image",
+        "key": "explainer",
+        "src": "editorial/2026-12-13/github-copilot-code-review-session-accounting-hd.png",
+        "alt": "Ví dụ giả định: cùng một lượt review có ba phiên nội bộ, cách đếm cũ ghi ba phiên còn quy tắc mới ghi một.",
+        "caption": "Hai cột so sánh cùng một lượt review có mã phiên hợp lệ. Ba phiên nội bộ là số giả định để minh họa, không phải số liệu sử dụng của GitHub.",
+        "credit": "Đồ họa của AI Morning."
+      },
+      "text": "GitHub cho biết từ báo cáo ngày 10/12, một lượt code review chỉ được tính một lần vào session_count của ứng dụng code_review. Ví dụ giả định, một lượt review chạy ba phiên nội bộ có mã hợp lệ: trước đây báo cáo có thể ghi ba, nay ghi một. GitHub cũng loại hoạt động chỉ làm code review khỏi số người dùng cloud agent. Các ngày trước đó vẫn dùng quy tắc cũ, nên cửa sổ 28 ngày có thể trộn hai cách tính. Khi giải thích một đợt giảm, hãy kiểm tra kỳ báo cáo trước khi kết luận nhóm dùng Copilot ít đi. Theo GitHub, thay đổi này không ảnh hưởng hóa đơn."
+    }
+  ],
+  "releases": [],
+  "radar": [],
+  "developer_memo": {
+    "title": "Chừa một nhãn cho phiếu chưa rõ",
+    "direct_answer": "Chuyển phiếu thiếu dữ kiện tới người có thể hỏi lại.",
+    "actions": [
+      "So nhãn dự kiến với nhãn thực nhận trên một phiếu mơ hồ."
+    ],
+    "avoid": [
+      "Dùng xác suất đầu ra như tỷ lệ đúng đã đo."
+    ]
+  },
+  "takeaway": "Đánh giá riêng việc đọc được nhãn và việc chuyển đúng người.",
+  "meta": {
+    "cutoff_at": "2026-12-13T07:00:00+07:00",
+    "window_started_at": "2026-12-12T07:00:00+07:00",
+    "scan_hours": 24,
+    "context_hours": 72,
+    "research_notes": [
+      "Đối chiếu changelog trực tiếp với giờ RSS. Bài sửa báo cáo đề ngày 11/12, RSS ghi 00:11 UTC ngày 12/12, quy tắc áp dụng từ báo cáo 10/12. Tra sổ sự kiện và nguồn mô hình, công cụ, nghiên cứu, vận hành, game và sáng tạo. Hai ví dụ là giả định."
+    ]
+  }
+}
