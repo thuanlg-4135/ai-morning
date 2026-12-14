@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "edition_date": "2026-12-14",
+  "locale": "vi-VN",
+  "edition_type": "daily_ai_catchup",
+  "edition_mode": "QUIET",
+  "headline": "Codex báo lỗi: làm sao biết lượt chạy của mình dừng ở đâu?",
+  "dek": "OpenAI chuyển sang theo dõi sự cố lúc 04:56 giờ Việt Nam. Với một bản bàn giao đang chờ, nhật ký cục bộ cho biết bước nào cần làm lại.",
+  "trends": [
+    {
+      "event_id": "openai-chatgpt-codex-elevated-errors-dec13",
+      "event_signature": {
+        "organization": "openai",
+        "product": "chatgpt-codex",
+        "action": "incident",
+        "artifact": "elevated-errors-2026-12-13"
+      },
+      "title": "OpenAI ghi nhận lỗi tăng trên Codex và ChatGPT, đã áp dụng biện pháp giảm lỗi",
+      "published_at": "2026-12-13T21:43:07Z",
+      "freshness": "NEW_TODAY",
+      "sources": [
+        {
+          "type": "official",
+          "label": "OpenAI Status · Nhật ký sự cố và các thành phần bị ảnh hưởng",
+          "url": "https://status.openai.com/incidents/01M9RNR3B60NGC52DM88NQ673R",
+          "published_at": "2026-12-13T21:43:07Z"
+        }
+      ],
+      "visual": {
+        "kind": "image",
+        "key": "explainer",
+        "src": "editorial/2026-12-14/openai-chatgpt-codex-elevated-errors-dec13-hd.png",
+        "alt": "Theo giờ Việt Nam, OpenAI xác nhận lỗi tăng lúc 04:43, áp dụng biện pháp giảm lỗi và bắt đầu theo dõi lúc 04:56. Tại mốc chốt 07:00, trạng thái mới nhất vẫn là đang theo dõi.",
+        "caption": "Hai mốc đầu lấy từ nhật ký OpenAI. 07:00 là lúc AI Morning chốt tin. Khoảng 13 phút giữa hai thông báo cho biết thời điểm hãng chuyển trạng thái, chưa xác định được thời lượng lỗi của người dùng.",
+        "credit": "Đồ họa của AI Morning theo nhật ký OpenAI Status."
+      },
+      "importance": "LEAD",
+      "strength": "ESTABLISHED",
+      "editorial_theme": "developer-operations",
+      "editorial_angle": "incident-timeline-versus-job-outcome",
+      "paragraphs": [
+        "Theo nhật ký OpenAI Status, lúc 04:43 ngày 14/12 giờ Việt Nam, OpenAI xác nhận người dùng gặp lỗi nhiều hơn trên một số dịch vụ. Danh sách gồm Codex trên web, Codex API, CLI và tiện ích VS Code, cùng ChatGPT Work và Dots. Đến 04:56, hãng cho biết đã áp dụng biện pháp giảm lỗi và đang theo dõi để xác nhận phục hồi. Đây vẫn là cập nhật mới nhất tại mốc chốt 07:00.",
+        "Ví dụ giả định, lúc 04:50 một kỹ sư nhờ Codex CLI đọc báo cáo kiểm thử để soạn bản bàn giao cho QA, nhưng không nhận được câu trả lời. Nếu chỉ nhìn bảng trạng thái, kỹ sư xác nhận được CLI có tên trong sự cố và thời điểm trùng khớp. Nếu đối chiếu thêm nhật ký của chính lượt chạy ấy, kỹ sư còn có thể biết chương trình đã mở được báo cáo và bắt đầu gửi yêu cầu hay chưa. Hai cách cùng xem xét một lần thất bại, nhưng trả lời hai câu hỏi khác nhau.",
+        "Trong nhật ký của hãng, Identified đánh dấu lúc OpenAI xác nhận vấn đề. Monitoring đánh dấu lúc hãng đã can thiệp và đang quan sát tác dụng. Thông báo 04:56 không nêu nguyên nhân kỹ thuật, tỷ lệ yêu cầu lỗi hay thời điểm từng thành phần trở lại bình thường. Vì thế, khoảng cách giữa hai cập nhật cũng chưa cho biết một nhóm cụ thể bị gián đoạn bao lâu.",
+        "Giả sử nhật ký cục bộ cho thấy bước chuẩn bị đã dừng vì thiếu tệp báo cáo, trước khi CLI gửi yêu cầu. Khi đó, dù CLI xuất hiện trên trang trạng thái, sửa đường dẫn mới là việc cần làm để tiếp tục lượt bàn giao này. Nếu nhật ký cho thấy đã gửi yêu cầu rồi mới nhận lỗi, thời điểm và thành phần trở thành bằng chứng có ích cho phiếu hỗ trợ. Hai chi tiết ấy vẫn chưa đủ để quy nguyên nhân cho dịch vụ.",
+        "Để tự kiểm tra, ghi lại múi giờ, tên công cụ, bước cuối hoàn tất và thông báo lỗi của lượt chạy. Đổi thời điểm về cùng múi giờ với nhật ký sự cố, rồi thử lại một yêu cầu chỉ đọc trên chính tệp đó. Nếu lần thử sau trả được bản tóm tắt, hãy ghi nhận kết quả cho lượt đó. Khi cần báo tình trạng toàn nhóm, giữ riêng trạng thái do OpenAI công bố và kết quả quan sát tại từng máy.",
+        "Đối chiếu hai nguồn đáng làm khi nhiều người đang chờ cùng một bản bàn giao hoặc phải quyết định có chuyển sang đọc báo cáo thủ công hay không. Với lỗi thiếu tệp đã tái hiện được ngay trên máy, xử lý đầu vào trước sẽ giúp nhóm tiếp tục công việc. Tình huống QA ở đây là ví dụ giả định; AI Morning không đo tỷ lệ lỗi của Codex."
+      ],
+      "subheads": {
+        "2": "Hai trạng thái cho biết điều gì?",
+        "3": "Nếu nguyên nhân nằm ở tệp đầu vào?",
+        "4": "Đối chiếu một lượt chạy như thế nào?",
+        "5": "Khi nào cần kiểm tra cả hai nguồn?"
+      },
+      "action": "Đính kèm thời điểm, thành phần và bước cuối hoàn tất khi bàn giao một lượt chạy bị lỗi."
+    }
+  ],
+  "brief": [
+    {
+      "event_id": "astral-uv-01315-weak-etag",
+      "event_signature": {
+        "organization": "astral",
+        "product": "uv",
+        "action": "release",
+        "artifact": "0-13-15-weak-etag"
+      },
+      "title": "uv 0.13.15 dùng ETag yếu để kiểm tra lại bộ nhớ đệm",
+      "published_at": "2026-12-12T10:36:16Z",
+      "freshness": "CONTEXT_72H",
+      "sources": [
+        {
+          "type": "official",
+          "label": "Astral · Ghi chú phát hành uv 0.13.15",
+          "url": "https://github.com/astral-sh/uv/releases/tag/0.13.15",
+          "published_at": "2026-12-12T10:36:16Z"
+        },
+        {
+          "type": "official",
+          "label": "Astral · Giải thích thay đổi trong PR 23695",
+          "url": "https://github.com/astral-sh/uv/pull/23695",
+          "published_at": "2026-12-11"
+        }
+      ],
+      "visual": {
+        "kind": "image",
+        "key": "explainer",
+        "src": "editorial/2026-12-14/astral-uv-01315-weak-etag-hd.png",
+        "alt": "Cùng một phản hồi đã lưu, chỉ có ETag yếu. Trước bản sửa uv tải lại nội dung. Bản 0.13.15 gửi ETag cho máy chủ và có thể dùng lại bản đã lưu nếu máy chủ xác nhận.",
+        "caption": "Ví dụ giả định trên cùng chỉ mục gói. Hai cách đều liên hệ máy chủ. Điểm khác là bản mới có thể tránh tải lại phần nội dung khi máy chủ trả 304.",
+        "credit": "Đồ họa của AI Morning theo PR 23695 của Astral."
+      },
+      "text": "Trong bản 0.13.15 phát hành ngày 12/12, Astral sửa cách uv kiểm tra lại phản hồi HTTP đã lưu. Ví dụ giả định, máy chủ chỉ mục gói trả một ETag yếu (nhãn nhận diện phiên bản nội dung) và thiếu Last-Modified. Trước đây uv bỏ qua nhãn yếu và tải lại nội dung. Bản mới gửi nhãn qua If-None-Match, nên máy chủ có thể trả 304 để uv dùng lại bản đã lưu. Trong PR 23695, tác giả phân biệt trường hợp tải dở tệp wheel: ETag yếu có thể giữ nguyên dù các byte thay đổi, nên uv tải lại từ đầu khi thiếu ETag mạnh để nối tệp an toàn."
+    }
+  ],
+  "releases": [],
+  "radar": [],
+  "developer_memo": {
+    "title": "Ghi đúng phạm vi phục hồi",
+    "direct_answer": "Một yêu cầu thành công chỉ xác nhận kết quả của lần thử đó.",
+    "actions": [
+      "Ghi múi giờ và bước cuối hoàn tất trước khi chạy lại."
+    ],
+    "avoid": [
+      "Dùng thời điểm cập nhật bảng trạng thái làm thời điểm kết thúc mọi lỗi."
+    ]
+  },
+  "takeaway": "Đối chiếu nhật ký của lượt chạy với đúng thành phần trên trang trạng thái.",
+  "meta": {
+    "cutoff_at": "2026-12-14T07:00:00+07:00",
+    "window_started_at": "2026-12-13T07:00:00+07:00",
+    "scan_hours": 24,
+    "context_hours": 72,
+    "research_notes": [
+      "Đối chiếu thời điểm UTC trong sự cố và RSS OpenAI Status, kiểm tra thêm lịch sử StatusGator. Số này chốt ở trạng thái Monitoring. Đã rà nguồn mô hình, công cụ, nghiên cứu, game, đồ họa và sổ tin đã đăng."
+    ]
+  }
+}

@@ -2,8 +2,8 @@
   "schema_version": 3,
   "generated_from": {
     "first_edition": "2026-08-22",
-    "last_edition": "2026-12-13",
-    "edition_count": 51,
+    "last_edition": "2026-12-14",
+    "edition_count": 52,
     "source_registry_count": 45
   },
   "events": [
@@ -5929,6 +5929,89 @@
             "artifact": "structured-decision-models"
           },
           "signature_key": "github|copilot|preview|structured-decision-models",
+          "material_update": null,
+          "update_kind": null,
+          "dedupe_override_reason": null
+        }
+      ]
+    },
+    {
+      "event_id": "astral-uv-01315-weak-etag",
+      "event_signature": {
+        "organization": "astral",
+        "product": "uv",
+        "action": "release",
+        "artifact": "0-13-15-weak-etag"
+      },
+      "signature_key": "astral|uv|release|0-13-15-weak-etag",
+      "current_event_signature": {
+        "organization": "astral",
+        "product": "uv",
+        "action": "release",
+        "artifact": "0-13-15-weak-etag"
+      },
+      "current_signature_key": "astral|uv|release|0-13-15-weak-etag",
+      "first_published_at": "2026-12-12T10:36:16Z",
+      "first_edition": "2026-12-14",
+      "title": "uv 0.13.15 dùng ETag yếu để kiểm tra lại bộ nhớ đệm",
+      "fingerprint": "uv 0 13 15 dung etag yeu de kiem tra lai bo nho dem",
+      "canonical_sources": [
+        "https://github.com/astral-sh/uv/pull/23695",
+        "https://github.com/astral-sh/uv/releases/tag/0.13.15"
+      ],
+      "occurrences": [
+        {
+          "edition_date": "2026-12-14",
+          "section": "brief",
+          "published_at": "2026-12-12T10:36:16Z",
+          "event_signature": {
+            "organization": "astral",
+            "product": "uv",
+            "action": "release",
+            "artifact": "0-13-15-weak-etag"
+          },
+          "signature_key": "astral|uv|release|0-13-15-weak-etag",
+          "material_update": null,
+          "update_kind": null,
+          "dedupe_override_reason": null
+        }
+      ]
+    },
+    {
+      "event_id": "openai-chatgpt-codex-elevated-errors-dec13",
+      "event_signature": {
+        "organization": "openai",
+        "product": "chatgpt-codex",
+        "action": "incident",
+        "artifact": "elevated-errors-2026-12-13"
+      },
+      "signature_key": "openai|chatgpt-codex|incident|elevated-errors-2026-12-13",
+      "current_event_signature": {
+        "organization": "openai",
+        "product": "chatgpt-codex",
+        "action": "incident",
+        "artifact": "elevated-errors-2026-12-13"
+      },
+      "current_signature_key": "openai|chatgpt-codex|incident|elevated-errors-2026-12-13",
+      "first_published_at": "2026-12-13T21:43:07Z",
+      "first_edition": "2026-12-14",
+      "title": "OpenAI ghi nhận lỗi tăng trên Codex và ChatGPT, đã áp dụng biện pháp giảm lỗi",
+      "fingerprint": "openai ghi nhan loi tang tren codex va chatgpt da ap dung bien phap giam loi",
+      "canonical_sources": [
+        "https://status.openai.com/incidents/01M9RNR3B60NGC52DM88NQ673R"
+      ],
+      "occurrences": [
+        {
+          "edition_date": "2026-12-14",
+          "section": "trends",
+          "published_at": "2026-12-13T21:43:07Z",
+          "event_signature": {
+            "organization": "openai",
+            "product": "chatgpt-codex",
+            "action": "incident",
+            "artifact": "elevated-errors-2026-12-13"
+          },
+          "signature_key": "openai|chatgpt-codex|incident|elevated-errors-2026-12-13",
           "material_update": null,
           "update_kind": null,
           "dedupe_override_reason": null
