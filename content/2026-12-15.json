@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "edition_date": "2026-12-15",
+  "locale": "vi-VN",
+  "edition_type": "daily_ai_catchup",
+  "edition_mode": "NORMAL",
+  "headline": "Skydive thấy gì khi máy Mac còn đang dựng ảnh?",
+  "dek": "Trợ lý mới của OpenAI có thể nhìn màn hình ngay khi thao tác đang chạy. Với một ảnh bìa cần bàn giao, bằng chứng cuối cùng vẫn nằm trong tệp xuất.",
+  "trends": [
+    {
+      "event_id": "openai-skydive-mac-desktop",
+      "event_signature": {
+        "organization": "openai",
+        "product": "chatgpt-desktop",
+        "action": "launch",
+        "artifact": "skydive-macos"
+      },
+      "title": "Skydive trên Mac theo dõi màn hình ngay trong lúc thao tác",
+      "published_at": "2026-12-14T18:00:00Z",
+      "freshness": "NEW_TODAY",
+      "sources": [
+        {
+          "type": "official",
+          "url": "https://openai.com/index/meet-skydive/",
+          "label": "OpenAI · Meet Skydive",
+          "published_at": "2026-12-14T18:00:00Z"
+        },
+        {
+          "type": "reporting",
+          "label": "9to5Mac · Phạm vi phát hành Skydive trên Mac",
+          "url": "https://9to5mac.com/2026/12/14/openai-launches-skydive-a-new-way-to-control-your-mac-by-voice-with-chatgpt/",
+          "published_at": "2026-12-14"
+        }
+      ],
+      "visual": {
+        "kind": "image",
+        "key": "explainer",
+        "src": "editorial/2026-12-15/openai-skydive-mac-desktop-hd.png",
+        "alt": "Cùng xuất một ảnh bìa. Cách cũ cần yêu cầu ảnh mới sau thao tác. Skydive theo dõi thay đổi qua video màn hình liên tục. Cả hai vẫn phải đợi ứng dụng dựng xong bản xem trước.",
+        "caption": "Ví dụ giả định. Điểm khác biệt là cách trợ lý nhận trạng thái mới của màn hình sau thao tác. Sơ đồ không biểu diễn thời gian dựng ảnh.",
+        "credit": "Đồ họa của AI Morning."
+      },
+      "importance": "LEAD",
+      "strength": "ESTABLISHED",
+      "editorial_theme": "agent-tooling",
+      "editorial_angle": "observe-desktop-during-action",
+      "paragraphs": [
+        "Ngày 14/12, OpenAI bắt đầu đưa Skydive vào ứng dụng ChatGPT trên macOS. Khi được cấp quyền, trợ lý có thể nhìn màn hình, bấm và nhập liệu theo yêu cầu bằng giọng nói hoặc văn bản. Điểm đáng chú ý với người làm công cụ đồ họa là trợ lý vẫn quan sát được giao diện trong lúc thao tác đang diễn ra.",
+        "Ví dụ giả định, người dựng cần xuất một ảnh bìa PNG từ bản sao của dự án. Họ yêu cầu bật lớp tiêu đề, đợi bản xem trước hiện chữ rồi xuất ảnh. Với cách điều khiển máy tính trước đây mà OpenAI mô tả, trợ lý bật lớp, yêu cầu một ảnh chụp màn hình mới rồi mới xem chữ đã xuất hiện chưa. Với Skydive, trợ lý theo dõi cùng thay đổi qua video màn hình. Tệp nguồn, trạng thái lớp ban đầu và ảnh cần giao đều như nhau.",
+        "Theo OpenAI, Skydive gửi liên tục hình ảnh của toàn bộ màn hình máy Mac cho mô hình. Khi người dùng nói, âm thanh cũng được truyền trực tiếp. Người dựng có thể sửa yêu cầu trong khi quan sát hoặc di chuột để giành lại quyền điều khiển. Điều thay đổi là lúc trợ lý nhận được phản hồi từ giao diện; ứng dụng đồ họa vẫn tự tính toán và vẽ từng lớp.",
+        "Nếu hiệu ứng làm bản xem trước dựng chậm, màn hình có thể tiếp tục hiện ảnh cũ sau khi lớp tiêu đề đã bật. Thấy con trỏ bấm đúng ô chưa chứng minh tệp xuất có chữ. Nếu lớp đã bật mà ảnh còn thiếu tiêu đề, hãy kiểm tra riêng trạng thái bản xem trước và nội dung tệp PNG sau khi mở lại. Hai điểm kiểm tra này giúp phân biệt thao tác chọn nhầm với việc xuất nhầm trạng thái.",
+        "Để tự đối chiếu, dùng hai bản sao của cùng dự án và cùng một yêu cầu xuất. Giữ nguyên kích thước ảnh, lớp tiêu đề và nơi lưu. Mỗi lần, ghi lại ba việc: lớp có bật đúng không, bản xem trước đã hiện chữ chưa, và PNG mở lại có đúng chữ cùng kích thước không. Nếu muốn so thời gian, đo riêng khoảng chờ ứng dụng dựng ảnh. AI Morning chưa chạy phép thử này trên Mac.",
+        "Skydive đáng thử khi người dựng phải quan sát nhiều thay đổi nhỏ và muốn chỉnh yêu cầu ngay giữa chừng. Nếu xuất hàng loạt với kích thước và lớp cố định, một lệnh xuất có sẵn trong ứng dụng có thể dễ lặp lại hơn. Theo OpenAI, đợt triển khai ban đầu dành cho Pro ngoài Khu vực Kinh tế châu Âu, Anh và Thụy Sĩ, cùng người dùng Business có ghế Premium ở các thị trường được hỗ trợ. 9to5Mac cũng ghi nhận phạm vi này. Người đủ điều kiện có thể phải chờ tính năng tới tài khoản."
+      ],
+      "subheads": {
+        "2": "Trợ lý nhận phản hồi từ màn hình như thế nào?",
+        "3": "Khi con trỏ đã bấm đúng mà ảnh vẫn sai",
+        "4": "Kiểm tra tệp giao cho người dựng",
+        "5": "Khi nào đáng thử trên Mac?"
+      },
+      "action": "Mở lại tệp vừa xuất và đối chiếu với yêu cầu ban đầu trước khi bàn giao."
+    }
+  ],
+  "brief": [
+    {
+      "event_id": "cloudflare-browser-run-lab-webgl",
+      "event_signature": {
+        "organization": "cloudflare",
+        "product": "browser-run",
+        "action": "feature-update",
+        "artifact": "lab-webgl-chrome-159"
+      },
+      "title": "Cloudflare Browser Run hỗ trợ WebGL trong phiên lab",
+      "published_at": "2026-12-14T00:00:00Z",
+      "freshness": "NEW_TODAY",
+      "sources": [
+        {
+          "type": "official",
+          "url": "https://developers.cloudflare.com/changelog/post/2026-12-14-lab-webgl/",
+          "label": "Cloudflare · Browser Run: WebGL in lab sessions",
+          "published_at": "2026-12-14T00:00:00Z"
+        }
+      ],
+      "visual": {
+        "kind": "image",
+        "key": "explainer",
+        "src": "editorial/2026-12-15/cloudflare-browser-run-lab-webgl-hd.png",
+        "alt": "Cùng một trang thử WebGL2. Phiên tiêu chuẩn trả null khi yêu cầu ngữ cảnh đồ họa. Phiên lab có thể tạo ngữ cảnh và dựng cảnh bằng phần mềm.",
+        "caption": "Ví dụ giả định. Cảnh và trình duyệt giữ nguyên. Loại phiên quyết định WebGL2 có sẵn hay không; việc tạo được ngữ cảnh chưa chứng minh mọi mô hình 3D đều dựng đúng.",
+        "credit": "Đồ họa của AI Morning."
+      },
+      "text": "Theo Cloudflare, Browser Run đã chuyển sang Chrome 159. Trong phiên tiêu chuẩn và Quick Actions, canvas.getContext(\"webgl2\") trả về null. Ví dụ giả định, khi trang thử tải được thanh điều khiển nhưng thiếu khối lập phương 3D, hãy mở lại cùng trang trong phiên lab với tùy chọn lab: true và kiểm tra giá trị trả về trước khi sửa mô hình. Phiên lab dùng SwiftShader để dựng hình bằng phần mềm. Cloudflare xếp chế độ này vào diện thử nghiệm, cảnh phức tạp có thể dựng chậm và Quick Actions không chạy trong phiên lab."
+    }
+  ],
+  "releases": [],
+  "radar": [],
+  "developer_memo": {
+    "title": "Kiểm tra ảnh sẽ bàn giao",
+    "direct_answer": "Mở lại bản xuất và kiểm tra tiêu đề, kích thước.",
+    "actions": [
+      "So sánh bản xem trước với tệp PNG đã lưu."
+    ],
+    "avoid": [
+      "Xác nhận kết quả chỉ vì đã thấy thao tác bấm."
+    ]
+  },
+  "takeaway": "Chọn cách kiểm tra phù hợp với sản phẩm cần giao.",
+  "meta": {
+    "cutoff_at": "2026-12-15T07:00:00+07:00",
+    "window_started_at": "2026-12-14T07:00:00+07:00",
+    "scan_hours": 24,
+    "context_hours": 72,
+    "research_notes": [
+      "Đối chiếu giờ RSS, thông báo OpenAI, Help Center, 9to5Mac và Cloudflare Browser Run; tra sổ sự kiện. Rà thêm nguồn công cụ, nghiên cứu, vận hành, game và đồ họa. Hai tình huống là giả định."
+    ]
+  }
+}
