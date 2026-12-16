@@ -2,8 +2,8 @@
   "schema_version": 3,
   "generated_from": {
     "first_edition": "2026-08-22",
-    "last_edition": "2026-12-15",
-    "edition_count": 53,
+    "last_edition": "2026-12-16",
+    "edition_count": 54,
     "source_registry_count": 45
   },
   "events": [
@@ -6095,6 +6095,88 @@
             "artifact": "skydive-macos"
           },
           "signature_key": "openai|chatgpt-desktop|launch|skydive-macos",
+          "material_update": null,
+          "update_kind": null,
+          "dedupe_override_reason": null
+        }
+      ]
+    },
+    {
+      "event_id": "google-flow-multishot-agent-preview",
+      "event_signature": {
+        "organization": "google",
+        "product": "flow",
+        "action": "preview",
+        "artifact": "multi-shot-agent"
+      },
+      "signature_key": "google|flow|preview|multi-shot-agent",
+      "current_event_signature": {
+        "organization": "google",
+        "product": "flow",
+        "action": "preview",
+        "artifact": "multi-shot-agent"
+      },
+      "current_signature_key": "google|flow|preview|multi-shot-agent",
+      "first_published_at": "2026-12-15T18:00:00Z",
+      "first_edition": "2026-12-16",
+      "title": "Google Flow mở thử nghiệm chỉnh video nhiều cảnh trong một cuộc trò chuyện",
+      "fingerprint": "google flow mo thu nghiem chinh video nhieu canh trong mot cuoc tro chuyen",
+      "canonical_sources": [
+        "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview"
+      ],
+      "occurrences": [
+        {
+          "edition_date": "2026-12-16",
+          "section": "brief",
+          "published_at": "2026-12-15T18:00:00Z",
+          "event_signature": {
+            "organization": "google",
+            "product": "flow",
+            "action": "preview",
+            "artifact": "multi-shot-agent"
+          },
+          "signature_key": "google|flow|preview|multi-shot-agent",
+          "material_update": null,
+          "update_kind": null,
+          "dedupe_override_reason": null
+        }
+      ]
+    },
+    {
+      "event_id": "huggingface-diffusersjs-browser-preview",
+      "event_signature": {
+        "organization": "hugging-face",
+        "product": "diffusers-js",
+        "action": "preview",
+        "artifact": "local-webgpu-pipelines"
+      },
+      "signature_key": "hugging-face|diffusers-js|preview|local-webgpu-pipelines",
+      "current_event_signature": {
+        "organization": "hugging-face",
+        "product": "diffusers-js",
+        "action": "preview",
+        "artifact": "local-webgpu-pipelines"
+      },
+      "current_signature_key": "hugging-face|diffusers-js|preview|local-webgpu-pipelines",
+      "first_published_at": "2026-12-15T00:00:00Z",
+      "first_edition": "2026-12-16",
+      "title": "Diffusers.js đưa bước tạo ảnh lên GPU của người mở trang",
+      "fingerprint": "diffusers js dua buoc tao anh len gpu cua nguoi mo trang",
+      "canonical_sources": [
+        "https://huggingface.co/blog/diffusersjs"
+      ],
+      "occurrences": [
+        {
+          "edition_date": "2026-12-16",
+          "section": "trends",
+          "published_at": "2026-12-15T00:00:00Z",
+          "event_signature": {
+            "organization": "hugging-face",
+            "product": "diffusers-js",
+            "action": "preview",
+            "artifact": "local-webgpu-pipelines"
+          },
+          "signature_key": "hugging-face|diffusers-js|preview|local-webgpu-pipelines",
           "material_update": null,
           "update_kind": null,
           "dedupe_override_reason": null
