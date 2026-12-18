@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "edition_date": "2026-12-18",
+  "locale": "vi-VN",
+  "edition_type": "daily_ai_catchup",
+  "edition_mode": "NORMAL",
+  "headline": "Cùng hỏi doanh thu, vì sao hai truy vấn SQL có thể trả hai số?",
+  "dek": "Một đơn hàng tạo cuối tháng và thu tiền đầu tháng sau giúp phân biệt hai cách tính. Hướng dẫn mới của NVIDIA chỉ cách đối chiếu câu trả lời với định nghĩa đã duyệt.",
+  "trends": [
+    {
+      "event_id": "nvidia-auto-ontology-sql-evaluation-guide",
+      "event_signature": {
+        "organization": "nvidia",
+        "product": "auto-ontology",
+        "action": "release",
+        "artifact": "schema-only-sql-evaluation-guide"
+      },
+      "title": "NVIDIA chỉ cách kiểm tra trợ lý SQL có hiểu đúng doanh thu hay không",
+      "published_at": "2026-12-17T17:00:00Z",
+      "freshness": "NEW_TODAY",
+      "sources": [
+        {
+          "type": "official",
+          "url": "https://developer.nvidia.com/blog/ground-agents-in-business-context-with-nvidia-auto-ontology/",
+          "label": "NVIDIA · Hướng dẫn Auto-Ontology và phép đối chiếu SQL",
+          "published_at": "2026-12-17T17:00:00Z"
+        }
+      ],
+      "visual": {
+        "kind": "image",
+        "key": "explainer",
+        "src": "editorial/2026-12-18/nvidia-auto-ontology-sql-evaluation-guide-hd.png",
+        "alt": "Cùng hỏi doanh thu tháng 11. Khi chỉ thấy cấu trúc bảng, trợ lý phải chọn cách tính từ tên cột. Với Auto-Ontology, trợ lý có thể tra quy tắc nghiệp vụ đã duyệt trước khi viết SQL.",
+        "caption": "Ví dụ giả định. Hai lượt đều phải sinh SQL cho cùng dữ liệu. Khác biệt là lượt thứ hai có thể tra cách xử lý hoàn tiền và chọn ngày ghi nhận.",
+        "credit": "Đồ họa của AI Morning."
+      },
+      "importance": "LEAD",
+      "strength": "ESTABLISHED",
+      "editorial_theme": "enterprise-data",
+      "editorial_angle": "verified-business-definitions",
+      "paragraphs": [
+        "Ngày 17/12, NVIDIA công bố hướng dẫn dùng Auto-Ontology để kiểm tra một lỗi khó thấy ở trợ lý phân tích dữ liệu. Một truy vấn SQL có thể chạy thành công, trả về một con số và vẫn tính sai chỉ tiêu mà người dùng hỏi. Hướng dẫn đặt cùng một câu hỏi cho cùng một mô hình theo hai cách: chỉ đưa cấu trúc bảng, hoặc cho trợ lý tra thêm định nghĩa nghiệp vụ.",
+        "Ví dụ giả định, kế toán hỏi “Doanh thu tháng 11 là bao nhiêu?”. Một đơn được tạo ngày 30/11, thu tiền ngày 1/12. Nếu trợ lý chỉ đọc bảng đơn hàng, nó có thể cộng tiền theo ngày tạo đơn. Giả sử quy tắc nội bộ ghi nhận tiền theo ngày thu và trừ các khoản hoàn theo ngày hoàn: đơn này thuộc tháng 12. Giữ nguyên câu hỏi và dữ liệu, chỉ thay phần ngữ cảnh trợ lý được đọc. AI Morning chưa chạy thử hai lượt này.",
+        "Theo NVIDIA, Auto-Ontology đọc cấu trúc bảng, khóa liên kết và siêu dữ liệu để đề xuất khái niệm, quan hệ và cách tính. Người am hiểu nghiệp vụ phải sửa và duyệt bản nháp. Chẳng hạn, người duyệt gắn “ngày thu” với trường ngày thanh toán, rồi xác nhận cách xử lý tiền hoàn. Trợ lý có thể lấy định nghĩa qua MCP hoặc REST trước khi chọn bảng và sinh SQL. Khi kế toán đổi quy tắc, nhóm vận hành phải cập nhật cả định nghĩa lẫn truy vấn dùng để đối chiếu.",
+        "Nếu mọi đơn đều được tạo và thanh toán trong cùng tháng, cả hai lượt có thể trả đúng cùng một tổng dù một truy vấn dùng sai trường ngày. Hãy thêm đơn nằm ở ranh giới tháng và một khoản hoàn vào tháng sau. Ngược lại, nếu cơ sở dữ liệu thiếu hẳn ngày thu, việc tra đúng định nghĩa chỉ giúp nhận ra còn thiếu dữ liệu. Trong tình huống đó, trợ lý nên chỉ rõ trường còn thiếu trước khi đưa ra con số.",
+        "Trong bộ đánh giá Auto-Ontology Eval, NVIDIA chạy SQL do hai lượt sinh ra và một truy vấn chuẩn trên cùng cơ sở dữ liệu, rồi so kết quả. Để thử với báo cáo nội bộ, hãy cố định mô hình và một bản dữ liệu, nhờ kế toán xác nhận truy vấn chuẩn trước, sau đó xem từng câu được sửa đúng hoặc bị làm sai. Nếu tổng lệch, kiểm tra định nghĩa trợ lý đã tra rồi mới kiểm tra điều kiện ngày và phép nối bảng trong SQL. Hai lượt dùng cách cung cấp ngữ cảnh khác nhau, nên chênh lệch phản ánh cả quy trình truy xuất.",
+        "Cách này đáng thử khi nhiều báo cáo dùng chung một tên chỉ tiêu nhưng các nhóm đang tính khác nhau và có người chịu trách nhiệm duyệt quy tắc. Với một báo cáo cố định đã có truy vấn chuẩn, gọi trực tiếp truy vấn đó đơn giản hơn."
+      ],
+      "subheads": {
+        "2": "Ai quyết định “doanh thu” nghĩa là gì?",
+        "3": "Khi nào kết quả đúng che mất lỗi?",
+        "4": "Đối chiếu với truy vấn nào?",
+        "5": "Khi nào đáng duy trì bộ định nghĩa?"
+      },
+      "action": "Thử một đơn tạo cuối tháng và thu tiền đầu tháng sau."
+    }
+  ],
+  "brief": [
+    {
+      "event_id": "vercel-workflow-quickjs-event-cap",
+      "event_signature": {
+        "organization": "vercel",
+        "product": "workflow-sdk",
+        "action": "feature-update",
+        "artifact": "quickjs-snapshot-event-limit"
+      },
+      "title": "Vercel bỏ trần sự kiện cho lượt chạy Workflow SDK dùng bản chụp",
+      "published_at": "2026-12-17T20:12:00Z",
+      "freshness": "NEW_TODAY",
+      "sources": [
+        {
+          "type": "official",
+          "url": "https://vercel.com/changelog/workflow-sdk-now-supports-unlimited-events-per-run",
+          "label": "Vercel · Điều kiện bỏ giới hạn sự kiện trên mỗi lượt chạy",
+          "published_at": "2026-12-17T20:12:00Z"
+        }
+      ],
+      "visual": {
+        "kind": "image",
+        "key": "explainer",
+        "src": "editorial/2026-12-18/vercel-workflow-quickjs-event-cap-hd.png",
+        "alt": "Khi cùng một hội thoại nhận thêm tin nhắn, node:vm đọc lại nhật ký từ đầu. QuickJS có bản chụp thì khôi phục trạng thái đã lưu và đọc các sự kiện phát sinh sau đó.",
+        "caption": "Ví dụ giả định. Sơ đồ so sánh phần lịch sử cần đọc khi chạy tiếp sau khi đã có bản chụp. Nó không biểu diễn thời gian phản hồi.",
+        "credit": "Đồ họa của AI Morning."
+      },
+      "text": "Theo Vercel, một lượt chạy mới dùng QuickJS với tính năng lưu bản chụp trạng thái có thể vượt trần mặc định 25.000 sự kiện trên Vercel từ gói workflow 5.2.3. Ví dụ giả định, khi hội thoại nhận thêm một tin nhắn, node:vm đọc lại toàn bộ nhật ký, còn QuickJS có thể nạp bản chụp gần nhất và đọc phần phát sinh sau đó. Nếu muốn chọn runtime riêng qua start() cho một hội thoại thử nghiệm, cần phiên bản 5.9.0 trở lên. Lượt đang chạy giữ runtime ban đầu."
+    }
+  ],
+  "releases": [],
+  "radar": [],
+  "developer_memo": {
+    "title": "Giữ mẫu thử ở ranh giới tháng",
+    "direct_answer": "Chọn dữ liệu khiến hai cách hiểu chỉ tiêu cho kết quả khác nhau.",
+    "actions": [
+      "Lưu truy vấn chuẩn và quy tắc ngày ghi nhận cùng bộ mẫu."
+    ],
+    "avoid": [
+      "Dùng một tháng không có đơn chuyển kỳ làm phép thử duy nhất."
+    ]
+  },
+  "takeaway": "Kiểm tra cả những câu mà việc thêm định nghĩa khiến trợ lý trả lời sai.",
+  "meta": {
+    "cutoff_at": "2026-12-18T07:00:00+07:00",
+    "window_started_at": "2026-12-17T07:00:00+07:00",
+    "scan_hours": 24,
+    "context_hours": 72,
+    "research_notes": [
+      "Đối chiếu thời điểm bài hướng dẫn NVIDIA và changelog Vercel với RSS, README bộ đánh giá, tài liệu QuickJS và sổ tin. Tin NVIDIA là bài hướng dẫn công bố ngày 17/12. Rà thêm nguồn mô hình, nghiên cứu, công cụ, vận hành, Blender và Godot. Không dùng bảng xếp hạng hay số liệu minh họa làm kết quả tự đo."
+    ]
+  }
+}

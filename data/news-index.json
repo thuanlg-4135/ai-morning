@@ -2,8 +2,8 @@
   "schema_version": 3,
   "generated_from": {
     "first_edition": "2026-08-22",
-    "last_edition": "2026-12-17",
-    "edition_count": 55,
+    "last_edition": "2026-12-18",
+    "edition_count": 56,
     "source_registry_count": 45
   },
   "events": [
@@ -6259,6 +6259,88 @@
             "artifact": "v1-0-0"
           },
           "signature_key": "hugging-face|tokenizers|release|v1-0-0",
+          "material_update": null,
+          "update_kind": null,
+          "dedupe_override_reason": null
+        }
+      ]
+    },
+    {
+      "event_id": "nvidia-auto-ontology-sql-evaluation-guide",
+      "event_signature": {
+        "organization": "nvidia",
+        "product": "auto-ontology",
+        "action": "release",
+        "artifact": "schema-only-sql-evaluation-guide"
+      },
+      "signature_key": "nvidia|auto-ontology|release|schema-only-sql-evaluation-guide",
+      "current_event_signature": {
+        "organization": "nvidia",
+        "product": "auto-ontology",
+        "action": "release",
+        "artifact": "schema-only-sql-evaluation-guide"
+      },
+      "current_signature_key": "nvidia|auto-ontology|release|schema-only-sql-evaluation-guide",
+      "first_published_at": "2026-12-17T17:00:00Z",
+      "first_edition": "2026-12-18",
+      "title": "NVIDIA chỉ cách kiểm tra trợ lý SQL có hiểu đúng doanh thu hay không",
+      "fingerprint": "nvidia chi cach kiem tra tro ly sql co hieu dung doanh thu hay khong",
+      "canonical_sources": [
+        "https://developer.nvidia.com/blog/ground-agents-in-business-context-with-nvidia-auto-ontology"
+      ],
+      "occurrences": [
+        {
+          "edition_date": "2026-12-18",
+          "section": "trends",
+          "published_at": "2026-12-17T17:00:00Z",
+          "event_signature": {
+            "organization": "nvidia",
+            "product": "auto-ontology",
+            "action": "release",
+            "artifact": "schema-only-sql-evaluation-guide"
+          },
+          "signature_key": "nvidia|auto-ontology|release|schema-only-sql-evaluation-guide",
+          "material_update": null,
+          "update_kind": null,
+          "dedupe_override_reason": null
+        }
+      ]
+    },
+    {
+      "event_id": "vercel-workflow-quickjs-event-cap",
+      "event_signature": {
+        "organization": "vercel",
+        "product": "workflow-sdk",
+        "action": "feature-update",
+        "artifact": "quickjs-snapshot-event-limit"
+      },
+      "signature_key": "vercel|workflow-sdk|feature-update|quickjs-snapshot-event-limit",
+      "current_event_signature": {
+        "organization": "vercel",
+        "product": "workflow-sdk",
+        "action": "feature-update",
+        "artifact": "quickjs-snapshot-event-limit"
+      },
+      "current_signature_key": "vercel|workflow-sdk|feature-update|quickjs-snapshot-event-limit",
+      "first_published_at": "2026-12-17T20:12:00Z",
+      "first_edition": "2026-12-18",
+      "title": "Vercel bỏ trần sự kiện cho lượt chạy Workflow SDK dùng bản chụp",
+      "fingerprint": "vercel bo tran su kien cho luot chay workflow sdk dung ban chup",
+      "canonical_sources": [
+        "https://vercel.com/changelog/workflow-sdk-now-supports-unlimited-events-per-run"
+      ],
+      "occurrences": [
+        {
+          "edition_date": "2026-12-18",
+          "section": "brief",
+          "published_at": "2026-12-17T20:12:00Z",
+          "event_signature": {
+            "organization": "vercel",
+            "product": "workflow-sdk",
+            "action": "feature-update",
+            "artifact": "quickjs-snapshot-event-limit"
+          },
+          "signature_key": "vercel|workflow-sdk|feature-update|quickjs-snapshot-event-limit",
           "material_update": null,
           "update_kind": null,
           "dedupe_override_reason": null
