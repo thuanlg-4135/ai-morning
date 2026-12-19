@@ -2,8 +2,8 @@
   "schema_version": 3,
   "generated_from": {
     "first_edition": "2026-08-22",
-    "last_edition": "2026-12-18",
-    "edition_count": 56,
+    "last_edition": "2026-12-19",
+    "edition_count": 57,
     "source_registry_count": 45
   },
   "events": [
@@ -6341,6 +6341,88 @@
             "artifact": "quickjs-snapshot-event-limit"
           },
           "signature_key": "vercel|workflow-sdk|feature-update|quickjs-snapshot-event-limit",
+          "material_update": null,
+          "update_kind": null,
+          "dedupe_override_reason": null
+        }
+      ]
+    },
+    {
+      "event_id": "openai-gpt-live-1-2-full-duplex-video",
+      "event_signature": {
+        "organization": "openai",
+        "product": "gpt-live",
+        "action": "model-update",
+        "artifact": "v1-2-full-duplex-video"
+      },
+      "signature_key": "openai|gpt-live|model-update|v1-2-full-duplex-video",
+      "current_event_signature": {
+        "organization": "openai",
+        "product": "gpt-live",
+        "action": "model-update",
+        "artifact": "v1-2-full-duplex-video"
+      },
+      "current_signature_key": "openai|gpt-live|model-update|v1-2-full-duplex-video",
+      "first_published_at": "2026-12-18T08:00:00Z",
+      "first_edition": "2026-12-19",
+      "title": "GPT‑Live‑1.2 theo dõi màn hình khi người dùng đang nói",
+      "fingerprint": "gpt live 1 2 theo doi man hinh khi nguoi dung dang noi",
+      "canonical_sources": [
+        "https://openai.com/index/introducing-gpt-live-1-2"
+      ],
+      "occurrences": [
+        {
+          "edition_date": "2026-12-19",
+          "section": "trends",
+          "published_at": "2026-12-18T08:00:00Z",
+          "event_signature": {
+            "organization": "openai",
+            "product": "gpt-live",
+            "action": "model-update",
+            "artifact": "v1-2-full-duplex-video"
+          },
+          "signature_key": "openai|gpt-live|model-update|v1-2-full-duplex-video",
+          "material_update": null,
+          "update_kind": null,
+          "dedupe_override_reason": null
+        }
+      ]
+    },
+    {
+      "event_id": "vercel-ai-gateway-seedance-2-6",
+      "event_signature": {
+        "organization": "vercel",
+        "product": "ai-gateway",
+        "action": "integration",
+        "artifact": "bytedance-seedance-2-6"
+      },
+      "signature_key": "vercel|ai-gateway|integration|bytedance-seedance-2-6",
+      "current_event_signature": {
+        "organization": "vercel",
+        "product": "ai-gateway",
+        "action": "integration",
+        "artifact": "bytedance-seedance-2-6"
+      },
+      "current_signature_key": "vercel|ai-gateway|integration|bytedance-seedance-2-6",
+      "first_published_at": "2026-12-18T00:00:00Z",
+      "first_edition": "2026-12-19",
+      "title": "Seedance 2.6 nhận ảnh và video tham chiếu qua Vercel AI Gateway",
+      "fingerprint": "seedance 2 6 nhan anh va video tham chieu qua vercel ai gateway",
+      "canonical_sources": [
+        "https://vercel.com/changelog/seedance-2-6-now-available-on-ai-gateway"
+      ],
+      "occurrences": [
+        {
+          "edition_date": "2026-12-19",
+          "section": "brief",
+          "published_at": "2026-12-18T00:00:00Z",
+          "event_signature": {
+            "organization": "vercel",
+            "product": "ai-gateway",
+            "action": "integration",
+            "artifact": "bytedance-seedance-2-6"
+          },
+          "signature_key": "vercel|ai-gateway|integration|bytedance-seedance-2-6",
           "material_update": null,
           "update_kind": null,
           "dedupe_override_reason": null

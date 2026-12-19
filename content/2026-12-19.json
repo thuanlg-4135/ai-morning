@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "edition_date": "2026-12-19",
+  "locale": "vi-VN",
+  "edition_type": "daily_ai_catchup",
+  "edition_mode": "NORMAL",
+  "headline": "GPT‑Live‑1.2 nhìn thấy cú chạm. Bộ lọc đã được lưu chưa?",
+  "dek": "Chia sẻ màn hình giúp trợ lý theo dõi một thao tác qua nhiều bước. Một lượt thử cố tình bỏ qua nút Lưu cho thấy cần kiểm tra thêm điều gì trước khi xác nhận kết quả.",
+  "trends": [
+    {
+      "event_id": "openai-gpt-live-1-2-full-duplex-video",
+      "event_signature": {
+        "organization": "openai",
+        "product": "gpt-live",
+        "action": "model-update",
+        "artifact": "v1-2-full-duplex-video"
+      },
+      "title": "GPT‑Live‑1.2 theo dõi màn hình khi người dùng đang nói",
+      "published_at": "2026-12-18T08:00:00Z",
+      "freshness": "NEW_TODAY",
+      "sources": [
+        {
+          "type": "official",
+          "url": "https://openai.com/index/introducing-gpt-live-1-2/",
+          "label": "OpenAI · Introducing GPT-Live-1.2 with full-duplex video",
+          "published_at": "2026-12-18T08:00:00Z"
+        }
+      ],
+      "visual": {
+        "kind": "image",
+        "key": "explainer",
+        "src": "editorial/2026-12-19/openai-gpt-live-1-2-full-duplex-video-hd.png",
+        "alt": "Cùng hướng dẫn lưu bộ lọc. Ảnh chụp chỉ cho biết trạng thái tại lúc chụp. Khi chia sẻ màn hình, trợ lý nhận thêm khung hình cùng với lời nói và có thể theo dõi bước tiếp theo.",
+        "caption": "Ví dụ giả định. Hai luồng khác nhau ở thời điểm trợ lý nhận được thông tin. Thấy người dùng chạm nút Lưu vẫn chưa đủ để kết luận bộ lọc đã được lưu.",
+        "credit": "Đồ họa của AI Morning."
+      },
+      "importance": "LEAD",
+      "strength": "ESTABLISHED",
+      "editorial_theme": "multimodal-interaction",
+      "editorial_angle": "screen-state-verification",
+      "paragraphs": [
+        "Ngày 18/12, OpenAI giới thiệu GPT‑Live‑1.2, mô hình có thể nhận khung hình và nghe người dùng ngay cả khi đang trả lời bằng giọng nói. Theo OpenAI, lập trình viên có thể dùng tính năng video qua API. Trong ChatGPT, chia sẻ màn hình và video trực tiếp có trên iOS và Android cho người dùng Plus, Pro, Business và Enterprise. Free và Go dùng mô hình giọng nói mặc định GPT‑Live‑1.2 Quip.",
+        "Ví dụ giả định, một nhân viên muốn lưu bộ lọc “Chờ duyệt” cho báo cáo trên điện thoại. Nếu gửi ảnh chụp lúc vừa chọn bộ lọc, trợ lý có thể chỉ nút Lưu. Muốn biết chuyện gì xảy ra sau cú chạm, người dùng phải mô tả hoặc gửi ảnh tiếp. Nếu chia sẻ màn hình và hỏi cùng câu đó, họ có thể tiếp tục thao tác trong lúc trợ lý nói. Trợ lý lúc này có thêm khung hình để theo dõi hộp thoại xác nhận hoặc thông báo lỗi.",
+        "Theo mô tả kỹ thuật của OpenAI, mô hình xử lý liên tục lời nói cùng các khung hình từ camera hoặc màn hình được chia sẻ, đồng thời quyết định lúc nào lên tiếng. Người dùng chủ động bật nguồn hình. Trong ví dụ này, câu “tôi chọn rồi” có thể đi kèm hình bộ lọc vừa đổi. Hai tín hiệu giúp trợ lý biết người dùng đang ở bước nào, nhưng chỉ ứng dụng báo cáo mới biết nó đã ghi thay đổi thành công hay chưa.",
+        "OpenAI lưu ý mô hình có thể bỏ sót chuyển động nhanh, đọc nhầm chữ nhỏ hoặc cho rằng người dùng đã làm một bước bị bỏ qua. Nếu người dùng chỉ chọn bộ lọc rồi đóng báo cáo, danh sách có thể trông đúng trong phiên hiện tại. Một lời xác nhận dựa trên hình ảnh lúc ấy sẽ gây hiểu nhầm. Hãy mở lại báo cáo và xem bộ lọc nào được khôi phục.",
+        "Để tự kiểm tra, tạo hai bản báo cáo có cùng trạng thái ban đầu. Trên mỗi bản, thử cả kịch bản bấm Lưu và kịch bản thoát trước khi lưu. Ghi lại những gì đã hiển thị, câu trả lời của trợ lý và trạng thái sau khi mở lại. Nếu nhãn nút đã khó đọc trong hình gửi đi, hãy kiểm tra chất lượng hình. Nếu nhãn rõ nhưng trợ lý vẫn báo đã lưu ở lượt bỏ bước, hãy xem lại tiêu chí nó dùng để xác nhận. Đây là thiết kế phép thử, AI Morning chưa chạy mô hình trong hai điều kiện này.",
+        "Chia sẻ màn hình đáng thử khi người dùng phải đi qua nhiều hộp thoại và trạng thái thay đổi sau mỗi thao tác. Với câu hỏi tĩnh như “nút Lưu ở đâu?”, một ảnh chụp đã cắt còn đúng vùng cần hỏi thường đủ. Với thao tác cần xác nhận kết quả, nhóm phát triển nên lấy trạng thái từ ứng dụng hoặc yêu cầu người dùng mở lại bản ghi."
+      ],
+      "subheads": {
+        "2": "Trợ lý nhận thêm thông tin gì?",
+        "3": "Nếu người dùng bỏ qua nút Lưu?",
+        "4": "Phân biệt lỗi nhìn với lỗi kết luận",
+        "5": "Khi nào cần chia sẻ màn hình?"
+      },
+      "action": "Thêm lượt thoát trước khi lưu vào kịch bản nghiệm thu trợ lý."
+    }
+  ],
+  "brief": [
+    {
+      "event_id": "vercel-ai-gateway-seedance-2-6",
+      "event_signature": {
+        "organization": "vercel",
+        "product": "ai-gateway",
+        "action": "integration",
+        "artifact": "bytedance-seedance-2-6"
+      },
+      "title": "Seedance 2.6 nhận ảnh và video tham chiếu qua Vercel AI Gateway",
+      "published_at": "2026-12-18T00:00:00Z",
+      "freshness": "NEW_TODAY",
+      "sources": [
+        {
+          "type": "official",
+          "url": "https://vercel.com/changelog/seedance-2-6-now-available-on-ai-gateway",
+          "label": "Vercel · Seedance 2.6 trên AI Gateway",
+          "published_at": "2026-12-18T00:00:00Z"
+        }
+      ],
+      "visual": {
+        "kind": "image",
+        "key": "explainer",
+        "src": "editorial/2026-12-19/vercel-ai-gateway-seedance-2-6-hd.png",
+        "alt": "Cùng dựng cảnh mèo đi qua sân. Luồng đầu mô tả cả hai bằng chữ. Luồng sau gửi ảnh mèo và video sân rồi chỉ định vai trò của từng tư liệu trong lời nhắc.",
+        "caption": "Ví dụ giả định. Tham chiếu chỉ rõ mèo nào và sân nào cần dùng. Sơ đồ minh họa đầu vào, không đánh giá chất lượng video.",
+        "credit": "Đồ họa của AI Morning."
+      },
+      "text": "Ngày 18/12, Vercel bổ sung mô hình bytedance/seedance-2.6 vào AI Gateway. Ví dụ giả định, để dựng cảnh mèo đi qua sân, người làm video có thể mô tả cả cảnh bằng chữ hoặc gửi ảnh mèo và clip sân qua inputReferences, rồi gọi [Image 1] và [Video 1] trong lời nhắc. Khi so hai cách, giữ cùng mô tả chuyển động, thời lượng và tỷ lệ khung, rồi xem riêng nhân vật và bối cảnh có khớp tư liệu hay không."
+    }
+  ],
+  "releases": [],
+  "radar": [],
+  "developer_memo": {
+    "title": "Một bước bỏ qua có chủ ý",
+    "direct_answer": "Kiểm tra cách trợ lý xử lý một thao tác chưa hoàn tất.",
+    "actions": [
+      "Đối chiếu câu xác nhận với trạng thái của báo cáo khi mở lại."
+    ],
+    "avoid": [
+      "Dùng riêng ảnh giao diện sau khi chọn bộ lọc làm bằng chứng đã lưu."
+    ]
+  },
+  "takeaway": "Tách việc nhận ra thao tác khỏi việc xác nhận kết quả.",
+  "meta": {
+    "cutoff_at": "2026-12-19T07:00:00+07:00",
+    "window_started_at": "2026-12-18T07:00:00+07:00",
+    "scan_hours": 24,
+    "context_hours": 72,
+    "research_notes": [
+      "Rà nguồn nền tảng, công cụ kỹ sư, nghiên cứu, vận hành, Blender và Godot. Đối chiếu RSS, bài công bố OpenAI, changelog Vercel và sổ tin. Phân biệt ngày tích hợp trên AI Gateway với ngày phát hành mô hình. Không sử dụng điểm benchmark hay so sánh chất lượng của nhà cung cấp."
+    ]
+  }
+}
