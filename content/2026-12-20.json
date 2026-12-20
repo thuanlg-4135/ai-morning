@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "edition_date": "2026-12-20",
+  "locale": "vi-VN",
+  "edition_type": "daily_ai_catchup",
+  "edition_mode": "NORMAL",
+  "headline": "Cùng một đoạn log, chạy Muse Glimmer 1.5 trên máy hay qua API?",
+  "dek": "Ollama và Vercel bổ sung hai cách dùng mô hình của Meta. Một lỗi ở ranh giới ngày giúp nhóm thử xem mỗi cách có phù hợp với quy trình đọc log của mình.",
+  "trends": [
+    {
+      "event_id": "ollama-muse-glimmer-1-5-local",
+      "event_signature": {
+        "organization": "ollama",
+        "product": "ollama",
+        "action": "integration",
+        "artifact": "muse-glimmer-1-5"
+      },
+      "title": "Muse Glimmer 1.5 đọc log ở đâu khi chạy qua Ollama và AI Gateway?",
+      "published_at": "2026-12-19T09:09:59Z",
+      "freshness": "NEW_TODAY",
+      "sources": [
+        {
+          "type": "official",
+          "url": "https://github.com/ollama/ollama/releases/tag/v0.40.25",
+          "label": "Ollama · Ghi chú bản v0.40.25",
+          "published_at": "2026-12-19T09:09:59Z"
+        },
+        {
+          "type": "official",
+          "url": "https://vercel.com/changelog/muse-glimmer-1-5-now-available-on-ai-gateway",
+          "label": "Vercel · Muse Glimmer 1.5 trên AI Gateway",
+          "published_at": "2026-12-19T00:00:00Z"
+        }
+      ],
+      "visual": {
+        "kind": "image",
+        "key": "explainer",
+        "src": "editorial/2026-12-20/ollama-muse-glimmer-1-5-local-hd.png",
+        "alt": "Cùng một đoạn log và đoạn mã. Với Ollama cục bộ, máy đã tải trọng số tự chạy mô hình. Với AI Gateway, ứng dụng gửi đầu vào qua mạng để dịch vụ xử lý.",
+        "caption": "Ví dụ giả định. Nội dung cần giải thích giữ nguyên. Điều thay đổi là nơi nhận log và bên chịu trách nhiệm nạp mô hình.",
+        "credit": "Đồ họa của AI Morning."
+      },
+      "importance": "LEAD",
+      "strength": "ESTABLISHED",
+      "editorial_theme": "local-inference",
+      "editorial_angle": "test-log-execution-location",
+      "background_links": [
+        {
+          "label": "Meta · Công bố mô hình và các bản trọng số",
+          "url": "https://research.meta.ai/blog/muse-glimmer-1-5",
+          "published_at": "2026-12-18"
+        }
+      ],
+      "paragraphs": [
+        "Ngày 19/12, Ollama phát hành v0.40.25 với hỗ trợ Muse Glimmer 1.5. Cùng ngày, Vercel đưa mô hình này lên AI Gateway dưới tên meta/muse-glimmer-1.5. Meta đã công bố mô hình 30 tỷ tham số từ ngày 18/12. Với kỹ sư muốn nhờ mô hình đọc lỗi kiểm thử, điểm mới là có thể chọn nơi xử lý đoạn mã và log.",
+        "Ví dụ giả định, một bài kiểm thử báo “expected 2, received 1” khi lọc hai đơn hàng nằm đúng hai đầu của một khoảng ngày. Gói dữ liệu thử chỉ gồm hàm lọc, hai bản ghi mẫu và dòng báo lỗi. Yêu cầu ở cả hai lượt là chỉ ra điều kiện biên cần kiểm tra và đề xuất một phép thử để phân biệt lỗi ở đầu kỳ với lỗi ở cuối kỳ. Nhóm có thể đánh giá câu trả lời bằng chính hai bản ghi mẫu ấy.",
+        "Với Ollama trên máy, dùng lệnh ollama run muse-glimmer-1.5 và đưa gói thử vào phiên cục bộ. Máy cần tải trọng số trước khi tự suy luận. Trong luồng Vercel mô tả, ứng dụng đưa cùng nội dung vào yêu cầu API với tên mô hình meta/muse-glimmer-1.5. Dịch vụ nhận dữ liệu qua mạng và trả lời cho ứng dụng. Luồng thứ hai phù hợp khi được phép gửi gói thử ra ngoài và muốn bắt đầu mà chưa phải chuẩn bị máy chạy mô hình.",
+        "Nếu chỉ thử khi mạng đang hoạt động, hai cửa sổ trò chuyện có thể trông giống nhau. Sau khi đã tải đủ trọng số, hãy ngắt mạng trên máy thử: phiên Ollama được cấu hình hoàn toàn cục bộ vẫn có đường xử lý, còn ứng dụng gọi AI Gateway cần kết nối để gửi yêu cầu mới. Ngược lại, nếu máy không nạp nổi mô hình, lỗi xảy ra trước khi nó đọc log. Hãy xem thông báo nạp trọng số trước khi chỉnh câu hỏi.",
+        "Để tự kiểm chứng, giữ nguyên dữ liệu mẫu, lời nhắc và giới hạn đầu ra. Ghi tên bản trọng số, cách lượng tử hóa và thiết lập suy luận nếu từng dịch vụ công bố chúng. Chạy lại phép thử biên mà mỗi câu trả lời đề xuất, rồi kiểm tra xem nó có phân biệt được hai nguyên nhân hay không. Tên mô hình giống nhau chưa đủ để quy mọi khác biệt cho nơi chạy. AI Morning chưa chạy phép so sánh này và không đưa ra kết luận về tốc độ hay chất lượng.",
+        "Nếu log phải nằm trong mạng nội bộ, chỉ chọn luồng cục bộ sau khi kiểm tra cả ứng dụng gọi mô hình: công cụ lấy log hoặc tiện ích gửi chẩn đoán cũng có thể truyền dữ liệu. Nếu chỉ dùng dữ liệu tổng hợp để thử ý tưởng, API giúp nhóm tránh phần cài đặt và bảo trì trọng số. Khi quyết định triển khai, chi phí cần tính cho hai cách cũng khác nhau: một bên là phần cứng và vận hành, bên kia là mức sử dụng dịch vụ."
+      ],
+      "subheads": {
+        "2": "Đoạn log đi theo đường nào?",
+        "3": "Mất mạng hoặc thiếu bộ nhớ thì sao?",
+        "4": "Làm sao so hai câu trả lời?",
+        "5": "Khi nào nên giữ việc suy luận trên máy?"
+      },
+      "action": "Dùng cùng hai bản ghi ở ranh giới ngày để kiểm tra đề xuất sửa lỗi."
+    }
+  ],
+  "brief": [
+    {
+      "event_id": "llama-cpp-b13525-exact-gelu",
+      "event_signature": {
+        "organization": "ggml-org",
+        "product": "llama-cpp",
+        "action": "correction",
+        "artifact": "b13525-exact-gelu"
+      },
+      "title": "llama.cpp sửa phép tính GELU làm mất phần đuôi âm",
+      "published_at": "2026-12-19T19:33:49Z",
+      "freshness": "NEW_TODAY",
+      "sources": [
+        {
+          "type": "official",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13525",
+          "label": "llama.cpp · Bản b13525 và thay đổi #35117",
+          "published_at": "2026-12-19T19:33:49Z"
+        }
+      ],
+      "visual": {
+        "kind": "image",
+        "key": "explainer",
+        "src": "editorial/2026-12-20/llama-cpp-b13525-exact-gelu-hd.png",
+        "alt": "Cùng đầu vào âm x bằng trừ sáu. Công thức cũ có thể cộng một với giá trị đã làm tròn thành trừ một. Nhánh mới dùng hàm bù erfc trực tiếp để giữ giá trị nhỏ.",
+        "caption": "Minh họa số học với x = −6 ở độ chính xác float32. Sơ đồ cho thấy bước làm tròn có thể làm mất thông tin, không đo chất lượng đầu ra của mô hình.",
+        "credit": "Đồ họa của AI Morning."
+      },
+      "text": "Trong bản b13525, llama.cpp sửa nhánh CPU và CUDA của GELU dạng chính xác, một hàm kích hoạt trong mạng nơ-ron. Ví dụ minh họa, với x = −6, giá trị erf(x/√2) có thể làm tròn thành −1 trong float32, khiến phép cộng 1 + erf(x/√2) mất phần dư. Khi x < −5,5, mã mới tính phần đó trực tiếp bằng erfc(−x/√2). Nhóm duy trì vẫn dùng cách cũ ở nhánh còn lại. Khi đối chiếu hai bản, hãy chọn cùng kiểu dữ liệu và đúng biến thể GELU."
+    }
+  ],
+  "releases": [],
+  "radar": [],
+  "developer_memo": {
+    "title": "Chuẩn bị một ca lỗi có đáp án",
+    "direct_answer": "Chọn ca lỗi có thể kiểm lại bằng hai bản ghi nhỏ.",
+    "actions": [
+      "Đánh dấu dòng mã và dữ liệu mẫu được phép gửi cho dịch vụ ngoài."
+    ],
+    "avoid": [
+      "Đưa nguyên log vận hành vào một phép thử chưa cần dữ liệu thật."
+    ]
+  },
+  "takeaway": "Xác định nơi dữ liệu được xử lý trước khi so câu trả lời.",
+  "meta": {
+    "cutoff_at": "2026-12-20T07:00:00+07:00",
+    "window_started_at": "2026-12-19T07:00:00+07:00",
+    "scan_hours": 24,
+    "context_hours": 72,
+    "research_notes": [
+      "Đọc ghi chú phát hành, giờ published_at trên GitHub, trang mô hình Ollama, changelog Vercel và công bố Meta. Đối chiếu bản b13525 với mã thay đổi của PR 35117. Rà các nhóm nguồn mô hình, nghiên cứu, hạ tầng, công cụ sáng tạo và game. Không trích điểm chuẩn hay nhận định hiệu năng của nhà cung cấp làm kết quả tự đo."
+    ]
+  }
+}

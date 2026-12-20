@@ -2,8 +2,8 @@
   "schema_version": 3,
   "generated_from": {
     "first_edition": "2026-08-22",
-    "last_edition": "2026-12-19",
-    "edition_count": 57,
+    "last_edition": "2026-12-20",
+    "edition_count": 58,
     "source_registry_count": 45
   },
   "events": [
@@ -6423,6 +6423,89 @@
             "artifact": "bytedance-seedance-2-6"
           },
           "signature_key": "vercel|ai-gateway|integration|bytedance-seedance-2-6",
+          "material_update": null,
+          "update_kind": null,
+          "dedupe_override_reason": null
+        }
+      ]
+    },
+    {
+      "event_id": "llama-cpp-b13525-exact-gelu",
+      "event_signature": {
+        "organization": "ggml-org",
+        "product": "llama-cpp",
+        "action": "correction",
+        "artifact": "b13525-exact-gelu"
+      },
+      "signature_key": "ggml-org|llama-cpp|correction|b13525-exact-gelu",
+      "current_event_signature": {
+        "organization": "ggml-org",
+        "product": "llama-cpp",
+        "action": "correction",
+        "artifact": "b13525-exact-gelu"
+      },
+      "current_signature_key": "ggml-org|llama-cpp|correction|b13525-exact-gelu",
+      "first_published_at": "2026-12-19T19:33:49Z",
+      "first_edition": "2026-12-20",
+      "title": "llama.cpp sửa phép tính GELU làm mất phần đuôi âm",
+      "fingerprint": "llama cpp sua phep tinh gelu lam mat phan duoi am",
+      "canonical_sources": [
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13525"
+      ],
+      "occurrences": [
+        {
+          "edition_date": "2026-12-20",
+          "section": "brief",
+          "published_at": "2026-12-19T19:33:49Z",
+          "event_signature": {
+            "organization": "ggml-org",
+            "product": "llama-cpp",
+            "action": "correction",
+            "artifact": "b13525-exact-gelu"
+          },
+          "signature_key": "ggml-org|llama-cpp|correction|b13525-exact-gelu",
+          "material_update": null,
+          "update_kind": null,
+          "dedupe_override_reason": null
+        }
+      ]
+    },
+    {
+      "event_id": "ollama-muse-glimmer-1-5-local",
+      "event_signature": {
+        "organization": "ollama",
+        "product": "ollama",
+        "action": "integration",
+        "artifact": "muse-glimmer-1-5"
+      },
+      "signature_key": "ollama|ollama|integration|muse-glimmer-1-5",
+      "current_event_signature": {
+        "organization": "ollama",
+        "product": "ollama",
+        "action": "integration",
+        "artifact": "muse-glimmer-1-5"
+      },
+      "current_signature_key": "ollama|ollama|integration|muse-glimmer-1-5",
+      "first_published_at": "2026-12-19T09:09:59Z",
+      "first_edition": "2026-12-20",
+      "title": "Muse Glimmer 1.5 đọc log ở đâu khi chạy qua Ollama và AI Gateway?",
+      "fingerprint": "muse glimmer 1 5 doc log o dau khi chay qua ollama va ai gateway",
+      "canonical_sources": [
+        "https://github.com/ollama/ollama/releases/tag/v0.40.25",
+        "https://vercel.com/changelog/muse-glimmer-1-5-now-available-on-ai-gateway"
+      ],
+      "occurrences": [
+        {
+          "edition_date": "2026-12-20",
+          "section": "trends",
+          "published_at": "2026-12-19T09:09:59Z",
+          "event_signature": {
+            "organization": "ollama",
+            "product": "ollama",
+            "action": "integration",
+            "artifact": "muse-glimmer-1-5"
+          },
+          "signature_key": "ollama|ollama|integration|muse-glimmer-1-5",
           "material_update": null,
           "update_kind": null,
           "dedupe_override_reason": null
