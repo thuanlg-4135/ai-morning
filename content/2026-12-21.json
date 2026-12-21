@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "edition_date": "2026-12-21",
+  "locale": "vi-VN",
+  "edition_type": "daily_ai_catchup",
+  "edition_mode": "NORMAL",
+  "headline": "Một lượt gọi GPU thay cho hai bước trong llama.cpp",
+  "dek": "OpenCL có thể cộng và chuẩn hóa trong cùng một kernel. Nhật ký của bản b13554 cho biết mô hình trên máy có thực sự đi qua đường tính mới hay không.",
+  "trends": [
+    {
+      "event_id": "llama-cpp-opencl-residual-rms-fusion",
+      "event_signature": {
+        "organization": "ggml-org",
+        "product": "llama-cpp",
+        "action": "feature-update",
+        "artifact": "opencl-add-rms-norm-fusion"
+      },
+      "title": "llama.cpp gộp phép cộng với bước chuẩn hóa trên GPU OpenCL",
+      "published_at": "2026-12-20T20:33:01Z",
+      "freshness": "NEW_TODAY",
+      "sources": [
+        {
+          "type": "official",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13554",
+          "label": "llama.cpp · Ghi chú b13554",
+          "published_at": "2026-12-20T20:33:01Z"
+        }
+      ],
+      "visual": {
+        "kind": "image",
+        "key": "explainer",
+        "src": "editorial/2026-12-21/llama-cpp-opencl-residual-rms-fusion-hd.png",
+        "alt": "Ở luồng cũ, một lần gọi GPU tính tổng s, rồi bước chuẩn hóa đọc s. Ở luồng mới, một lần gọi tính và ghi cả s lẫn đầu ra y đã chuẩn hóa và nhân trọng số.",
+        "caption": "Sơ đồ cơ chế. Gộp việc tính không làm mất tổng trung gian: khối tiếp theo vẫn cần s. Lợi ích cần kiểm tra là bớt lượt giao việc cho GPU.",
+        "credit": "Đồ họa của AI Morning."
+      },
+      "importance": "LEAD",
+      "strength": "ESTABLISHED",
+      "editorial_theme": "inference-runtime",
+      "editorial_angle": "opencl-dispatch-verification",
+      "paragraphs": [
+        "Bản thử nghiệm b13554 của llama.cpp, công bố ngày 20/12 theo UTC, thay đổi cách OpenCL giao việc cho GPU khi chạy một số mô hình. Trước đây, phép cộng hai hàng dữ liệu chạy riêng trước bước chuẩn hóa. Với đồ thị tính toán phù hợp, bản mới dùng một chương trình trên GPU, gọi là kernel, để tính cả tổng lẫn kết quả đã chuẩn hóa và nhân trọng số.",
+        "Ví dụ giả định, một kỹ sư đang chạy Qwen trên điện thoại muốn biết bản mới có giúp ứng dụng sinh câu trả lời nhanh hơn hay không. Hãy giữ nguyên tệp mô hình, lời nhắc và số token cần sinh. Ở lượt tắt gộp, GPU tính tổng s = a + b rồi bước sau dùng s để chuẩn hóa. Ở lượt bật gộp, cùng các đầu vào a, b và trọng số w đi vào một kernel. Nó ghi ra s và một hàng dữ liệu khác, y = RMSNorm(s) × w.",
+        "Vì sao vẫn phải ghi s? Trong khối transformer, một nhánh mang thông tin từ bước trước sang bước sau để cộng tiếp. Nhánh này cần tổng trước chuẩn hóa. RMSNorm điều chỉnh độ lớn của các phần tử trong hàng, sau đó từng phần tử được nhân với trọng số tương ứng. Nếu chỉ giữ y, bước sau sẽ nhận nhầm dữ liệu. Theo thay đổi mã nguồn #30184, phần tiết kiệm nằm ở số lần khởi chạy kernel, dù cả hai đầu ra vẫn phải có mặt.",
+        "OpenCL chỉ chọn đường gộp nếu dữ liệu khớp các điều kiện trong mã: các hàng đem cộng phải liên tục trong bộ nhớ, có cùng hình dạng và dùng số thực 32 bit. Kết quả chuẩn hóa phải chỉ được phép nhân trọng số sử dụng. Nếu một nhánh khác cũng đọc kết quả chuẩn hóa, bộ nhận dạng sẽ bỏ qua mẫu này. Vì thế hai mô hình trên cùng điện thoại có thể đi qua hai đường tính khác nhau.",
+        "Để kiểm chứng, dùng cùng bản b13554 và cùng thiết bị OpenCL. Mở một tiến trình với GGML_OPENCL_FUSE_ADD_RMS=0, rồi mở tiến trình khác với thiết lập mặc định. Dùng GGML_OPENCL_FUSE_DEBUG=1 để tìm thông báo đúng về phép gộp này. Khi đã xác định được đường chạy, tắt ghi nhật ký chi tiết, làm nóng máy như nhau và đo riêng giai đoạn sinh token qua nhiều lượt xen kẽ. Nếu log cho thấy đã gộp mà thời gian ít đổi, việc khởi chạy kernel có thể chỉ chiếm phần nhỏ của tác vụ.",
+        "Phép thử đáng làm khi nhóm đang tối ưu ứng dụng suy luận bằng OpenCL trên thiết bị đích. Nếu ứng dụng chạy bằng CPU hoặc một backend khác, thay đổi này không tác động đến đường chạy đó. Tác giả đóng góp có báo cáo phép đo riêng trên Adreno trong #30184. AI Morning chưa chạy benchmark trên điện thoại và không dùng số liệu ấy để dự báo mức tăng trên máy khác."
+      ],
+      "subheads": {
+        "2": "Vì sao một kernel phải ghi hai kết quả?",
+        "3": "Khi nào phép gộp bị bỏ qua?",
+        "4": "Phân biệt “đã gộp” với “đã nhanh hơn”",
+        "5": "Ứng dụng nào đáng thử?"
+      },
+      "action": "Kiểm tra log chọn kernel trước khi so thời gian sinh token."
+    }
+  ],
+  "brief": [
+    {
+      "event_id": "llama-cpp-quark-gguf-support",
+      "event_signature": {
+        "organization": "ggml-org",
+        "product": "llama-cpp",
+        "action": "integration",
+        "artifact": "quark-for-causal-lm"
+      },
+      "title": "llama.cpp thêm hỗ trợ Quark và giữ cấu hình vị trí khi đổi sang GGUF",
+      "published_at": "2026-12-20T22:18:50Z",
+      "freshness": "NEW_TODAY",
+      "sources": [
+        {
+          "type": "official",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13559",
+          "label": "llama.cpp · Ghi chú b13559",
+          "published_at": "2026-12-20T22:18:50Z"
+        }
+      ],
+      "visual": {
+        "kind": "image",
+        "key": "explainer",
+        "src": "editorial/2026-12-21/llama-cpp-quark-gguf-support-hd.png",
+        "alt": "Cùng chuyển trọng số Quark sang GGUF. Bản 32K không cần rope_freqs. Với checkpoint 1M, bộ chuyển ghi tần số YaRN cho các lớp chú ý toàn cục.",
+        "caption": "Sơ đồ chuyển đổi theo cấu hình checkpoint. Nhãn 1M mô tả biến thể của mô hình; nó không xác nhận máy đang dùng đủ bộ nhớ để chạy hết chiều dài đó.",
+        "credit": "Đồ họa của AI Morning."
+      },
+      "text": "Bản thử nghiệm b13559 ngày 20/12 theo UTC bổ sung kiến trúc QuarkForCausalLM. Theo ghi chú phát hành, Quark có 12 lớp chú ý cục bộ và 4 lớp chú ý toàn cục. Khi đổi checkpoint 1M sang định dạng trọng số GGUF, bộ chuyển ghi các tần số dùng cho YaRN, kỹ thuật điều chỉnh cách mô hình biểu diễn vị trí ở ngữ cảnh dài. Với bản 32K, trường rope_freqs vắng mặt là đúng thiết kế. Khi rà tệp xuất, hãy đối chiếu với cấu hình của chính checkpoint đã chuyển."
+    }
+  ],
+  "releases": [],
+  "radar": [],
+  "developer_memo": {
+    "title": "Ghi lại đường chạy",
+    "direct_answer": "Cùng một bản dựng có thể chọn kernel khác nhau tùy mô hình.",
+    "actions": [
+      "Lưu tên backend, phiên bản, tệp mô hình và log xác nhận phép gộp."
+    ],
+    "avoid": [
+      "Suy ra hiệu năng của thiết bị khác từ một lần đo."
+    ]
+  },
+  "takeaway": "Xác nhận thay đổi đã được kích hoạt trước khi đánh giá hiệu năng.",
+  "meta": {
+    "cutoff_at": "2026-12-21T07:00:00+07:00",
+    "window_started_at": "2026-12-20T07:00:00+07:00",
+    "scan_hours": 24,
+    "context_hours": 72,
+    "research_notes": [
+      "Đọc hai trang phát hành và hai pull request, đối chiếu giờ phát hành UTC, mã nguồn OpenCL, điều kiện gộp và sổ tin. Hai bài là hai thay đổi độc lập. Đã rà nguồn mô hình, nghiên cứu, vận hành, công cụ, Blender và Godot. Không coi benchmark của tác giả là kết quả tự chạy."
+    ]
+  }
+}

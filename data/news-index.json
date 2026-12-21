@@ -2,8 +2,8 @@
   "schema_version": 3,
   "generated_from": {
     "first_edition": "2026-08-22",
-    "last_edition": "2026-12-20",
-    "edition_count": 58,
+    "last_edition": "2026-12-21",
+    "edition_count": 59,
     "source_registry_count": 45
   },
   "events": [
@@ -6506,6 +6506,88 @@
             "artifact": "muse-glimmer-1-5"
           },
           "signature_key": "ollama|ollama|integration|muse-glimmer-1-5",
+          "material_update": null,
+          "update_kind": null,
+          "dedupe_override_reason": null
+        }
+      ]
+    },
+    {
+      "event_id": "llama-cpp-opencl-residual-rms-fusion",
+      "event_signature": {
+        "organization": "ggml-org",
+        "product": "llama-cpp",
+        "action": "feature-update",
+        "artifact": "opencl-add-rms-norm-fusion"
+      },
+      "signature_key": "ggml-org|llama-cpp|feature-update|opencl-add-rms-norm-fusion",
+      "current_event_signature": {
+        "organization": "ggml-org",
+        "product": "llama-cpp",
+        "action": "feature-update",
+        "artifact": "opencl-add-rms-norm-fusion"
+      },
+      "current_signature_key": "ggml-org|llama-cpp|feature-update|opencl-add-rms-norm-fusion",
+      "first_published_at": "2026-12-20T20:33:01Z",
+      "first_edition": "2026-12-21",
+      "title": "llama.cpp gộp phép cộng với bước chuẩn hóa trên GPU OpenCL",
+      "fingerprint": "llama cpp gop phep cong voi buoc chuan hoa tren gpu opencl",
+      "canonical_sources": [
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13554"
+      ],
+      "occurrences": [
+        {
+          "edition_date": "2026-12-21",
+          "section": "trends",
+          "published_at": "2026-12-20T20:33:01Z",
+          "event_signature": {
+            "organization": "ggml-org",
+            "product": "llama-cpp",
+            "action": "feature-update",
+            "artifact": "opencl-add-rms-norm-fusion"
+          },
+          "signature_key": "ggml-org|llama-cpp|feature-update|opencl-add-rms-norm-fusion",
+          "material_update": null,
+          "update_kind": null,
+          "dedupe_override_reason": null
+        }
+      ]
+    },
+    {
+      "event_id": "llama-cpp-quark-gguf-support",
+      "event_signature": {
+        "organization": "ggml-org",
+        "product": "llama-cpp",
+        "action": "integration",
+        "artifact": "quark-for-causal-lm"
+      },
+      "signature_key": "ggml-org|llama-cpp|integration|quark-for-causal-lm",
+      "current_event_signature": {
+        "organization": "ggml-org",
+        "product": "llama-cpp",
+        "action": "integration",
+        "artifact": "quark-for-causal-lm"
+      },
+      "current_signature_key": "ggml-org|llama-cpp|integration|quark-for-causal-lm",
+      "first_published_at": "2026-12-20T22:18:50Z",
+      "first_edition": "2026-12-21",
+      "title": "llama.cpp thêm hỗ trợ Quark và giữ cấu hình vị trí khi đổi sang GGUF",
+      "fingerprint": "llama cpp them ho tro quark va giu cau hinh vi tri khi doi sang gguf",
+      "canonical_sources": [
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13559"
+      ],
+      "occurrences": [
+        {
+          "edition_date": "2026-12-21",
+          "section": "brief",
+          "published_at": "2026-12-20T22:18:50Z",
+          "event_signature": {
+            "organization": "ggml-org",
+            "product": "llama-cpp",
+            "action": "integration",
+            "artifact": "quark-for-causal-lm"
+          },
+          "signature_key": "ggml-org|llama-cpp|integration|quark-for-causal-lm",
           "material_update": null,
           "update_kind": null,
           "dedupe_override_reason": null
