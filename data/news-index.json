@@ -2,8 +2,8 @@
   "schema_version": 3,
   "generated_from": {
     "first_edition": "2026-08-22",
-    "last_edition": "2026-12-21",
-    "edition_count": 59,
+    "last_edition": "2026-12-22",
+    "edition_count": 60,
     "source_registry_count": 45
   },
   "events": [
@@ -6588,6 +6588,88 @@
             "artifact": "quark-for-causal-lm"
           },
           "signature_key": "ggml-org|llama-cpp|integration|quark-for-causal-lm",
+          "material_update": null,
+          "update_kind": null,
+          "dedupe_override_reason": null
+        }
+      ]
+    },
+    {
+      "event_id": "openai-gpt-ada-bite-size-town",
+      "event_signature": {
+        "organization": "openai",
+        "product": "gpt-ada",
+        "action": "preview",
+        "artifact": "bite-size-town-unreal"
+      },
+      "signature_key": "openai|gpt-ada|preview|bite-size-town-unreal",
+      "current_event_signature": {
+        "organization": "openai",
+        "product": "gpt-ada",
+        "action": "preview",
+        "artifact": "bite-size-town-unreal"
+      },
+      "current_signature_key": "openai|gpt-ada|preview|bite-size-town-unreal",
+      "first_published_at": "2026-12-21T05:44:00Z",
+      "first_edition": "2026-12-22",
+      "title": "GPT‑Ada dựng vật thể có thể vỡ trong bản thử nghiệm Bite Size Town",
+      "fingerprint": "gpt ada dung vat the co the vo trong ban thu nghiem bite size town",
+      "canonical_sources": [
+        "https://openai.com/index/next-generation-game-development"
+      ],
+      "occurrences": [
+        {
+          "edition_date": "2026-12-22",
+          "section": "trends",
+          "published_at": "2026-12-21T05:44:00Z",
+          "event_signature": {
+            "organization": "openai",
+            "product": "gpt-ada",
+            "action": "preview",
+            "artifact": "bite-size-town-unreal"
+          },
+          "signature_key": "openai|gpt-ada|preview|bite-size-town-unreal",
+          "material_update": null,
+          "update_kind": null,
+          "dedupe_override_reason": null
+        }
+      ]
+    },
+    {
+      "event_id": "vercel-cli-httpstat-curl-timing",
+      "event_signature": {
+        "organization": "vercel",
+        "product": "vercel-cli",
+        "action": "feature-update",
+        "artifact": "httpstat-curl-fallback"
+      },
+      "signature_key": "vercel|vercel-cli|feature-update|httpstat-curl-fallback",
+      "current_event_signature": {
+        "organization": "vercel",
+        "product": "vercel-cli",
+        "action": "feature-update",
+        "artifact": "httpstat-curl-fallback"
+      },
+      "current_signature_key": "vercel|vercel-cli|feature-update|httpstat-curl-fallback",
+      "first_published_at": "2026-12-21T07:00:00Z",
+      "first_edition": "2026-12-22",
+      "title": "Vercel CLI dùng curl để đo các mốc của một yêu cầu HTTP",
+      "fingerprint": "vercel cli dung curl de do cac moc cua mot yeu cau http",
+      "canonical_sources": [
+        "https://vercel.com/changelog/debug-request-latency-with-vercel-httpstat"
+      ],
+      "occurrences": [
+        {
+          "edition_date": "2026-12-22",
+          "section": "brief",
+          "published_at": "2026-12-21T07:00:00Z",
+          "event_signature": {
+            "organization": "vercel",
+            "product": "vercel-cli",
+            "action": "feature-update",
+            "artifact": "httpstat-curl-fallback"
+          },
+          "signature_key": "vercel|vercel-cli|feature-update|httpstat-curl-fallback",
           "material_update": null,
           "update_kind": null,
           "dedupe_override_reason": null

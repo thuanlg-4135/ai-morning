@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "edition_date": "2026-12-22",
+  "locale": "vi-VN",
+  "edition_type": "daily_ai_catchup",
+  "edition_mode": "NORMAL",
+  "headline": "Từ vật thể 3D đến những mảnh vỡ biết va chạm",
+  "dek": "Bản thử nghiệm Bite Size Town cho thấy phần việc nằm sau bề mặt một vật thể. Một chiếc kệ đặt vào đường rơi giúp phân biệt hoạt cảnh dựng sẵn với mô phỏng vật lý.",
+  "trends": [
+    {
+      "event_id": "openai-gpt-ada-bite-size-town",
+      "event_signature": {
+        "organization": "openai",
+        "product": "gpt-ada",
+        "action": "preview",
+        "artifact": "bite-size-town-unreal"
+      },
+      "title": "GPT‑Ada dựng vật thể có thể vỡ trong bản thử nghiệm Bite Size Town",
+      "published_at": "2026-12-21T05:44:00Z",
+      "freshness": "NEW_TODAY",
+      "sources": [
+        {
+          "type": "official",
+          "url": "https://openai.com/index/next-generation-game-development/",
+          "label": "OpenAI · The next generation of game development",
+          "published_at": "2026-12-21T05:44:00Z"
+        }
+      ],
+      "visual": {
+        "kind": "image",
+        "key": "explainer",
+        "src": "editorial/2026-12-22/openai-gpt-ada-bite-size-town-hd.png",
+        "alt": "Cùng một chiếc chậu rơi. Hoạt cảnh phát quỹ đạo đã dựng. Khi các mảnh có hình va chạm, mép kệ có thể chặn một mảnh đang rơi.",
+        "caption": "Ví dụ giả định của AI Morning. Dời chiếc kệ là cách thử xem chuyển động của mảnh có phụ thuộc vào môi trường. Hình minh họa nguyên lý, không phải ảnh chụp trò chơi.",
+        "credit": "Đồ họa của AI Morning."
+      },
+      "importance": "LEAD",
+      "strength": "ESTABLISHED",
+      "editorial_theme": "game-development",
+      "editorial_angle": "fracture-and-collision-verification",
+      "paragraphs": [
+        "Ngày 21/12, OpenAI công bố Bite Size Town, bản thử nghiệm game dựng bằng Unreal Engine 5.9 với sự hỗ trợ của GPT‑Ada. Trong trò chơi, người chơi lớn dần và có thể cắn rời từng phần của đồ vật. Theo nhóm phát triển, GPT‑Ada giúp dựng hình các mảnh, gom chúng thành cụm và tạo hình va chạm để Unreal tính chuyển động. Voyager mới cung cấp quyền dùng mô hình sớm cho một số tổ chức được chọn.",
+        "Ví dụ giả định, nhóm làm game muốn một chiếc chậu đất rơi cạnh mép kệ. Với hoạt cảnh dựng sẵn, họ đặt trước quỹ đạo từng mảnh, rồi phát lại khi chậu chạm đất. Với mô phỏng vật lý, họ cũng phải chuẩn bị các mảnh của chính chiếc chậu ấy, nhưng giao cho engine tính chuyển động khi chúng tách ra. Giữ nguyên độ cao thả và dời kệ vào đường rơi của một mảnh: đó là lúc hai cách có thể cho kết quả khác nhau.",
+        "Trong quy trình OpenAI mô tả, các mảnh nhỏ nằm trong những cụm lớn hơn của một Geometry Collection. Đây là tài sản Unreal lưu hình học và cách các mảnh liên kết với nhau. Hệ vật lý Chaos dùng cấu trúc đó để mô phỏng việc tách cụm. Mỗi mảnh còn cần một hình va chạm để engine biết khi nào nó chạm mặt sàn hoặc đồ vật khác. Tài liệu Geometry Collections của Epic mô tả cách tạo tài sản này từ lưới 3D và thiết lập cách nó vỡ.",
+        "Trong ví dụ chiếc chậu, nếu kệ nằm ngoài đường rơi, hai đoạn quay có thể trông gần như nhau. Hãy đặt kệ chắn đường một mảnh rồi chạy lại. Với hoạt cảnh thuần túy, mảnh vẫn theo quỹ đạo cũ. Với mô phỏng có thiết lập va chạm phù hợp, mảnh có thể dừng hoặc lệch hướng. Nếu mảnh đã tách nhưng xuyên kệ, hãy xem hình va chạm của mảnh và kệ. Nếu cả chậu vẫn nguyên khối, hãy kiểm tra cách gom cụm và điều kiện tách trước.",
+        "Để tự kiểm chứng, dùng cùng lưới chậu, cùng kích thước, điểm thả và góc máy. Quay lại hai vị trí kệ, đánh dấu khung hình mảnh đầu tiên chạm kệ và bật hiển thị hình va chạm khi cần. AI Morning chưa chạy phép thử này. OpenAI mô tả kết quả từ dự án của họ; bài công bố không cung cấp phép đo đối chứng để dự báo nhóm khác sẽ tiết kiệm bao nhiêu giờ.",
+        "Hoạt cảnh dựng sẵn phù hợp cho đoạn phim có góc quay và môi trường cố định, khi họa sĩ muốn kiểm soát chính xác từng mảnh. Mô phỏng đáng thử khi người chơi có thể thay đổi vị trí, hướng hoặc kích thước tương tác. Khi ấy nhóm phải dành công kiểm tra hình va chạm và thời gian dựng khung hình trên thiết bị đích."
+      ],
+      "subheads": {
+        "2": "Unreal cần dữ liệu gì ngoài bề mặt vật thể?",
+        "3": "Vì sao mảnh đã vỡ vẫn xuyên qua kệ?",
+        "4": "Kiểm tra ở cùng một góc máy",
+        "5": "Khi nào nên dùng mô phỏng?"
+      },
+      "action": "Dời một vật cản vào đường rơi và kiểm tra điểm tiếp xúc đầu tiên."
+    }
+  ],
+  "brief": [
+    {
+      "event_id": "vercel-cli-httpstat-curl-timing",
+      "event_signature": {
+        "organization": "vercel",
+        "product": "vercel-cli",
+        "action": "feature-update",
+        "artifact": "httpstat-curl-fallback"
+      },
+      "title": "Vercel CLI dùng curl để đo các mốc của một yêu cầu HTTP",
+      "published_at": "2026-12-21T07:00:00Z",
+      "freshness": "NEW_TODAY",
+      "sources": [
+        {
+          "type": "official",
+          "url": "https://vercel.com/changelog/debug-request-latency-with-vercel-httpstat",
+          "label": "Vercel · Debug request latency with vercel httpstat",
+          "published_at": "2026-12-21T07:00:00Z"
+        }
+      ],
+      "visual": {
+        "kind": "image",
+        "key": "explainer",
+        "src": "editorial/2026-12-22/vercel-cli-httpstat-curl-timing-hd.png",
+        "alt": "Ví dụ giả định: TLS sẵn sàng ở giây 0,10, byte đầu đến ở giây 0,35, đều tính từ lúc gửi. Khoảng giữa hai mốc là 0,25 giây.",
+        "caption": "Các số là ví dụ giả định cho cùng một yêu cầu. Lấy hiệu hai mốc để tính khoảng chờ sau TLS; khoảng này gồm cả thời gian truyền dữ liệu.",
+        "credit": "Đồ họa của AI Morning."
+      },
+      "text": "Theo Vercel, từ CLI 69.5.0, chạy vercel httpstat / trong thư mục dự án đã liên kết sẽ dùng curl nếu máy thiếu công cụ httpstat độc lập. Các mốc đều tính từ lúc bắt đầu yêu cầu. Ví dụ giả định, nếu TLS sẵn sàng ở giây 0,10 và byte đầu đến ở giây 0,35 thì khoảng chờ sau TLS là 0,25 giây. Để đối chiếu hai lượt đo, cố định cùng đường dẫn và bản triển khai bằng --deployment. Nếu cần chuyển thêm tùy chọn sau dấu --, máy vẫn cần công cụ httpstat độc lập."
+    }
+  ],
+  "releases": [],
+  "radar": [],
+  "developer_memo": {
+    "title": "Thử lại khi cảnh thay đổi",
+    "direct_answer": "Đặt một vật cản vào đúng đường đi của mảnh.",
+    "actions": [
+      "Lưu góc quay và trạng thái ban đầu để so hai lượt chạy."
+    ],
+    "avoid": [
+      "Chỉ duyệt đoạn quay ở góc thuận lợi nhất."
+    ]
+  },
+  "takeaway": "Kiểm tra tương tác ở tình huống mà hai cách dựng dự đoán kết quả khác nhau.",
+  "meta": {
+    "cutoff_at": "2026-12-22T07:00:00+07:00",
+    "window_started_at": "2026-12-21T07:00:00+07:00",
+    "scan_hours": 24,
+    "context_hours": 72,
+    "research_notes": [
+      "Đối chiếu RSS, công bố OpenAI, tài liệu Geometry Collections của Epic và changelog Vercel với sổ tin. Rà các nhóm nguồn mô hình, nghiên cứu, công cụ, vận hành và game. Không dùng thời gian dựng tài sản do OpenAI báo cáo làm kết quả đo độc lập."
+    ]
+  }
+}
