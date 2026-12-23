@@ -2,8 +2,8 @@
   "schema_version": 3,
   "generated_from": {
     "first_edition": "2026-08-22",
-    "last_edition": "2026-12-22",
-    "edition_count": 60,
+    "last_edition": "2026-12-23",
+    "edition_count": 61,
     "source_registry_count": 45
   },
   "events": [
@@ -6670,6 +6670,88 @@
             "artifact": "httpstat-curl-fallback"
           },
           "signature_key": "vercel|vercel-cli|feature-update|httpstat-curl-fallback",
+          "material_update": null,
+          "update_kind": null,
+          "dedupe_override_reason": null
+        }
+      ]
+    },
+    {
+      "event_id": "lerobot-episode-streaming-design",
+      "event_signature": {
+        "organization": "hugging-face",
+        "product": "lerobot",
+        "action": "research-publication",
+        "artifact": "episode-streaming-loader"
+      },
+      "signature_key": "hugging-face|lerobot|research-publication|episode-streaming-loader",
+      "current_event_signature": {
+        "organization": "hugging-face",
+        "product": "lerobot",
+        "action": "research-publication",
+        "artifact": "episode-streaming-loader"
+      },
+      "current_signature_key": "hugging-face|lerobot|research-publication|episode-streaming-loader",
+      "first_published_at": "2026-12-22T11:12:54Z",
+      "first_edition": "2026-12-23",
+      "title": "LeRobot đọc từng lượt thao tác để huấn luyện từ kho video lớn",
+      "fingerprint": "lerobot doc tung luot thao tac de huan luyen tu kho video lon",
+      "canonical_sources": [
+        "https://huggingface.co/blog/lerobot/streaming-dataloader"
+      ],
+      "occurrences": [
+        {
+          "edition_date": "2026-12-23",
+          "section": "trends",
+          "published_at": "2026-12-22T11:12:54Z",
+          "event_signature": {
+            "organization": "hugging-face",
+            "product": "lerobot",
+            "action": "research-publication",
+            "artifact": "episode-streaming-loader"
+          },
+          "signature_key": "hugging-face|lerobot|research-publication|episode-streaming-loader",
+          "material_update": null,
+          "update_kind": null,
+          "dedupe_override_reason": null
+        }
+      ]
+    },
+    {
+      "event_id": "vercel-ai-gateway-batch-beta",
+      "event_signature": {
+        "organization": "vercel",
+        "product": "ai-gateway",
+        "action": "beta",
+        "artifact": "batch-processing"
+      },
+      "signature_key": "vercel|ai-gateway|beta|batch-processing",
+      "current_event_signature": {
+        "organization": "vercel",
+        "product": "ai-gateway",
+        "action": "beta",
+        "artifact": "batch-processing"
+      },
+      "current_signature_key": "vercel|ai-gateway|beta|batch-processing",
+      "first_published_at": "2026-12-22T17:00:00Z",
+      "first_edition": "2026-12-23",
+      "title": "Vercel mở beta xử lý theo lô trên AI Gateway",
+      "fingerprint": "vercel mo beta xu ly theo lo tren ai gateway",
+      "canonical_sources": [
+        "https://vercel.com/changelog/batch-processing-now-available-on-ai-gateway"
+      ],
+      "occurrences": [
+        {
+          "edition_date": "2026-12-23",
+          "section": "brief",
+          "published_at": "2026-12-22T17:00:00Z",
+          "event_signature": {
+            "organization": "vercel",
+            "product": "ai-gateway",
+            "action": "beta",
+            "artifact": "batch-processing"
+          },
+          "signature_key": "vercel|ai-gateway|beta|batch-processing",
           "material_update": null,
           "update_kind": null,
           "dedupe_override_reason": null
