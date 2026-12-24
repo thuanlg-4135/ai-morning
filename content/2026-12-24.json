@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "edition_date": "2026-12-24",
+  "locale": "vi-VN",
+  "edition_type": "daily_ai_catchup",
+  "edition_mode": "NORMAL",
+  "headline": "Khi công cụ MCP trả mã tác vụ trước khi có kết quả",
+  "dek": "Một yêu cầu dựng ảnh cho thấy vì sao hỏi tiến độ và gửi lại lệnh có thể dẫn đến hai kết quả khác nhau.",
+  "trends": [
+    {
+      "event_id": "openai-codex-0180-mcp-task-progress",
+      "event_signature": {
+        "organization": "openai",
+        "product": "codex-cli",
+        "action": "release",
+        "artifact": "0-180-0"
+      },
+      "title": "Codex CLI 0.180.0 theo dõi việc đang chạy trên máy chủ MCP",
+      "published_at": "2026-12-23T01:47:07Z",
+      "freshness": "NEW_TODAY",
+      "sources": [
+        {
+          "type": "official",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0",
+          "label": "OpenAI · Ghi chú phát hành Codex CLI 0.180.0",
+          "published_at": "2026-12-23T01:47:07Z"
+        }
+      ],
+      "visual": {
+        "kind": "image",
+        "key": "explainer",
+        "src": "editorial/2026-12-24/openai-codex-0180-mcp-task-progress-hd.png",
+        "alt": "Hai cách dựng cùng một ảnh. Cách trực tiếp trả ảnh trong lần gọi đầu. Cách còn lại trả mã R7 để Codex hỏi tiến độ rồi lấy ảnh của chính tác vụ đó.",
+        "caption": "Ví dụ giả định về một dịch vụ dựng ảnh. Khác biệt nằm ở phản hồi đầu tiên và cách lấy kết quả. Cả hai nhánh đều chỉ khởi tạo một việc.",
+        "credit": "Sơ đồ của AI Morning."
+      },
+      "strength": "ESTABLISHED",
+      "importance": "LEAD",
+      "editorial_theme": "developer-tools",
+      "editorial_angle": "mcp-task-lifecycle",
+      "paragraphs": [
+        "Ngày 23/12, OpenAI phát hành Codex CLI 0.180.0. Khi công cụ MCP trả về mã tác vụ trước khi có kết quả, Codex có thể theo dõi việc đang chạy và hiển thị tiến độ trong giao diện dòng lệnh hoặc khi chạy codex exec. Thay đổi này đáng chú ý với nhóm nối Codex vào một dịch vụ có hàng đợi, chẳng hạn dịch vụ dựng ảnh.",
+        "Ví dụ giả định, cần dựng một ảnh xem trước từ cùng tệp cảnh và cùng góc máy. Nếu công cụ trả kết quả trực tiếp, Codex gửi yêu cầu rồi chờ ảnh. Nếu hai phía hỗ trợ tác vụ MCP, dịch vụ có thể nhận việc rồi trả mã R7. Lúc này dịch vụ vẫn đang dựng. Yêu cầu tiếp theo của Codex hỏi tình trạng của R7, còn hàng đợi chỉ có một lần dựng ảnh.",
+        "Theo thay đổi số 68372 trong kho mã OpenAI, sau khi máy chủ nhận tác vụ, Codex nhả vị trí dành cho lần gọi công cụ và dùng tasks/get để hỏi trạng thái. Nếu một lần hỏi gặp lỗi tạm thời, Codex có thể hỏi lại trong thời hạn của lần gọi. Điểm cần giữ là mã R7. Gửi lại lệnh dựng thay vì hỏi mã cũ có thể khiến dịch vụ tạo thêm một ảnh và tính thêm một lượt xử lý.",
+        "Đặc tả MCP phân biệt mã tác vụ và kết quả cuối, được lấy qua tasks/result. Thay đổi số 68972 của Codex bổ sung phần hiển thị tiến độ. Nếu máy chủ có thông báo mới, người dùng thấy nội dung cập nhật trên dòng của lần gọi ban đầu. Một máy chủ chỉ báo đang làm có thể không cho biết đã dựng đến khung nào. Không thể suy ra phần trăm hoàn thành từ thời gian đã chờ.",
+        "Để tự kiểm chứng, hãy dùng một cảnh nhỏ trên máy chủ thử nghiệm có nhật ký. Yêu cầu dựng đúng một ảnh, rồi đối chiếu mã tác vụ ở nhật ký tạo việc, các lần hỏi trạng thái và kết quả cuối. Với codex exec ở chế độ JSONL, xem trường progress của sự kiện item.updated. Nếu màn hình ít cập nhật nhưng nhật ký vẫn có các lần hỏi R7, hãy xem máy chủ có gửi trạng thái mới hay chỉ lặp lại thông báo cũ. Đây là phép thử đề xuất. AI Morning chưa chạy dịch vụ dựng ảnh này.",
+        "Nếu công cụ trả ảnh nhỏ ngay trong lần gọi đầu, phản hồi trực tiếp dễ vận hành hơn. Theo dõi bằng mã đáng áp dụng khi một việc chạy lâu, người dùng cần thấy tiến độ hoặc các lệnh khác cần tiếp tục trong lúc chờ. Nhóm vận hành phải lưu được trạng thái và kết quả theo mã, đồng thời kiểm tra cách xử lý khi tác vụ hết hạn hoặc bị hủy."
+      ],
+      "subheads": {
+        "2": "Hỏi tiến độ có tạo thêm việc không?",
+        "3": "Mã tác vụ cho biết được những gì?",
+        "4": "Cách kiểm tra một lần dựng ảnh",
+        "5": "Khi nào cần giữ trạng thái theo mã?"
+      },
+      "background_links": [
+        {
+          "label": "OpenAI · Cách Codex theo dõi tác vụ",
+          "url": "https://github.com/openai/codex/pull/68372",
+          "published_at": "2026-12-16"
+        },
+        {
+          "label": "OpenAI · Cập nhật tiến độ trong CLI",
+          "url": "https://github.com/openai/codex/pull/68972",
+          "published_at": "2026-12-17"
+        },
+        {
+          "label": "MCP · Đặc tả vòng đời tác vụ",
+          "url": "https://modelcontextprotocol.io/specification/2025-11-25/basic/utilities/tasks",
+          "published_at": "2025-11-25"
+        }
+      ],
+      "action": "Đối chiếu một mã tác vụ xuyên suốt từ lúc nhận việc đến lúc có ảnh."
+    }
+  ],
+  "brief": [
+    {
+      "event_id": "vercel-mcp-observability-response-size",
+      "event_signature": {
+        "organization": "vercel",
+        "product": "mcp-observability",
+        "action": "feature-update",
+        "artifact": "response-size"
+      },
+      "title": "Vercel bổ sung kích thước phản hồi cho từng công cụ MCP",
+      "published_at": "2026-12-23T15:39:00Z",
+      "freshness": "NEW_TODAY",
+      "sources": [
+        {
+          "type": "official",
+          "url": "https://vercel.com/changelog/mcp-observability-now-shows-response-sizes",
+          "label": "Vercel · MCP Observability now shows response sizes",
+          "published_at": "2026-12-23T15:39:00Z"
+        }
+      ],
+      "visual": {
+        "kind": "image",
+        "key": "explainer",
+        "src": "editorial/2026-12-24/vercel-mcp-observability-response-size-hd.png",
+        "alt": "Ví dụ giả định: hai công cụ đều được gọi một lần. Công cụ hỏi giá trả 1 KB, công cụ tìm đơn trả 80 KB.",
+        "caption": "Hai cách nhìn cùng một cặp yêu cầu giả định. Số lần gọi bằng nhau che mất chênh lệch về lượng dữ liệu trả về. KB là dung lượng, không phải số token.",
+        "credit": "Sơ đồ của AI Morning."
+      },
+      "text": "Theo changelog ngày 23/12, mục MCP trong Vercel Observability đã hiển thị dung lượng phản hồi theo từng công cụ. Ví dụ giả định trong hình cho thấy vì sao nên chọn công cụ trả nhiều dữ liệu để kiểm tra trước. Với dữ liệu vận hành, xem P95 để biết ngưỡng mà khoảng 95% phản hồi không vượt quá, rồi xem tổng dung lượng để nhận ra công cụ trả ít mỗi lần nhưng được gọi thường xuyên. Theo Vercel, mcp-handler từ 2.6.0 ghi kích thước theo byte vào thuộc tính vercel.rpc.response.size. Nếu chưa thấy số liệu, hãy kiểm tra phiên bản và thuộc tính này trên bản ghi của lần gọi mới."
+    }
+  ],
+  "releases": [],
+  "radar": [],
+  "developer_memo": {
+    "title": "Đếm số việc được tạo",
+    "direct_answer": "Theo một mã từ lúc dịch vụ nhận việc đến khi trả kết quả.",
+    "actions": [
+      "Đối chiếu số lần tạo việc với số lần hỏi trạng thái."
+    ],
+    "avoid": [
+      "Gửi lại lệnh dựng chỉ vì chưa thấy ảnh."
+    ]
+  },
+  "takeaway": "Dùng mã tác vụ để kiểm tra việc đã gửi trước khi quyết định chạy lại.",
+  "meta": {
+    "cutoff_at": "2026-12-24T07:00:00+07:00",
+    "window_started_at": "2026-12-23T07:00:00+07:00",
+    "scan_hours": 24,
+    "context_hours": 72,
+    "research_notes": [
+      "Đối chiếu bản phát hành ổn định, hai thay đổi mã nguồn, đặc tả MCP và changelog Vercel với sổ tin. Quét nguồn nền tảng, nghiên cứu, tình trạng dịch vụ, công cụ và game. Các bản alpha sau đó không tạo thêm một mục tin."
+    ]
+  }
+}

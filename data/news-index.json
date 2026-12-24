@@ -2,8 +2,8 @@
   "schema_version": 3,
   "generated_from": {
     "first_edition": "2026-08-22",
-    "last_edition": "2026-12-23",
-    "edition_count": 61,
+    "last_edition": "2026-12-24",
+    "edition_count": 62,
     "source_registry_count": 45
   },
   "events": [
@@ -6752,6 +6752,88 @@
             "artifact": "batch-processing"
           },
           "signature_key": "vercel|ai-gateway|beta|batch-processing",
+          "material_update": null,
+          "update_kind": null,
+          "dedupe_override_reason": null
+        }
+      ]
+    },
+    {
+      "event_id": "openai-codex-0180-mcp-task-progress",
+      "event_signature": {
+        "organization": "openai",
+        "product": "codex-cli",
+        "action": "release",
+        "artifact": "0-180-0"
+      },
+      "signature_key": "openai|codex-cli|release|0-180-0",
+      "current_event_signature": {
+        "organization": "openai",
+        "product": "codex-cli",
+        "action": "release",
+        "artifact": "0-180-0"
+      },
+      "current_signature_key": "openai|codex-cli|release|0-180-0",
+      "first_published_at": "2026-12-23T01:47:07Z",
+      "first_edition": "2026-12-24",
+      "title": "Codex CLI 0.180.0 theo dõi việc đang chạy trên máy chủ MCP",
+      "fingerprint": "codex cli 0 180 0 theo doi viec dang chay tren may chu mcp",
+      "canonical_sources": [
+        "https://github.com/openai/codex/releases/tag/rust-v0.180.0"
+      ],
+      "occurrences": [
+        {
+          "edition_date": "2026-12-24",
+          "section": "trends",
+          "published_at": "2026-12-23T01:47:07Z",
+          "event_signature": {
+            "organization": "openai",
+            "product": "codex-cli",
+            "action": "release",
+            "artifact": "0-180-0"
+          },
+          "signature_key": "openai|codex-cli|release|0-180-0",
+          "material_update": null,
+          "update_kind": null,
+          "dedupe_override_reason": null
+        }
+      ]
+    },
+    {
+      "event_id": "vercel-mcp-observability-response-size",
+      "event_signature": {
+        "organization": "vercel",
+        "product": "mcp-observability",
+        "action": "feature-update",
+        "artifact": "response-size"
+      },
+      "signature_key": "vercel|mcp-observability|feature-update|response-size",
+      "current_event_signature": {
+        "organization": "vercel",
+        "product": "mcp-observability",
+        "action": "feature-update",
+        "artifact": "response-size"
+      },
+      "current_signature_key": "vercel|mcp-observability|feature-update|response-size",
+      "first_published_at": "2026-12-23T15:39:00Z",
+      "first_edition": "2026-12-24",
+      "title": "Vercel bổ sung kích thước phản hồi cho từng công cụ MCP",
+      "fingerprint": "vercel bo sung kich thuoc phan hoi cho tung cong cu mcp",
+      "canonical_sources": [
+        "https://vercel.com/changelog/mcp-observability-now-shows-response-sizes"
+      ],
+      "occurrences": [
+        {
+          "edition_date": "2026-12-24",
+          "section": "brief",
+          "published_at": "2026-12-23T15:39:00Z",
+          "event_signature": {
+            "organization": "vercel",
+            "product": "mcp-observability",
+            "action": "feature-update",
+            "artifact": "response-size"
+          },
+          "signature_key": "vercel|mcp-observability|feature-update|response-size",
           "material_update": null,
           "update_kind": null,
           "dedupe_override_reason": null
