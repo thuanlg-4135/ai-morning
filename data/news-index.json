@@ -2,8 +2,8 @@
   "schema_version": 3,
   "generated_from": {
     "first_edition": "2026-08-22",
-    "last_edition": "2026-12-24",
-    "edition_count": 62,
+    "last_edition": "2026-12-25",
+    "edition_count": 63,
     "source_registry_count": 45
   },
   "events": [
@@ -6834,6 +6834,88 @@
             "artifact": "response-size"
           },
           "signature_key": "vercel|mcp-observability|feature-update|response-size",
+          "material_update": null,
+          "update_kind": null,
+          "dedupe_override_reason": null
+        }
+      ]
+    },
+    {
+      "event_id": "ollama-04026-chat-json",
+      "event_signature": {
+        "organization": "ollama",
+        "product": "ollama",
+        "action": "release",
+        "artifact": "v0-40-26"
+      },
+      "signature_key": "ollama|ollama|release|v0-40-26",
+      "current_event_signature": {
+        "organization": "ollama",
+        "product": "ollama",
+        "action": "release",
+        "artifact": "v0-40-26"
+      },
+      "current_signature_key": "ollama|ollama|release|v0-40-26",
+      "first_published_at": "2026-12-24T04:43:37Z",
+      "first_edition": "2026-12-25",
+      "title": "Ollama 0.40.26 lưu hội thoại thành JSON để thử lại với mô hình khác",
+      "fingerprint": "ollama 0 40 26 luu hoi thoai thanh json de thu lai voi mo hinh khac",
+      "canonical_sources": [
+        "https://github.com/ollama/ollama/releases/tag/v0.40.26"
+      ],
+      "occurrences": [
+        {
+          "edition_date": "2026-12-25",
+          "section": "brief",
+          "published_at": "2026-12-24T04:43:37Z",
+          "event_signature": {
+            "organization": "ollama",
+            "product": "ollama",
+            "action": "release",
+            "artifact": "v0-40-26"
+          },
+          "signature_key": "ollama|ollama|release|v0-40-26",
+          "material_update": null,
+          "update_kind": null,
+          "dedupe_override_reason": null
+        }
+      ]
+    },
+    {
+      "event_id": "tencent-hy41-flash-dfly21",
+      "event_signature": {
+        "organization": "tencent",
+        "product": "hy4-1-flash",
+        "action": "release",
+        "artifact": "hy4-1-flash-weights-dfly2-1"
+      },
+      "signature_key": "tencent|hy4-1-flash|release|hy4-1-flash-weights-dfly2-1",
+      "current_event_signature": {
+        "organization": "tencent",
+        "product": "hy4-1-flash",
+        "action": "release",
+        "artifact": "hy4-1-flash-weights-dfly2-1"
+      },
+      "current_signature_key": "tencent|hy4-1-flash|release|hy4-1-flash-weights-dfly2-1",
+      "first_published_at": "2026-12-24T04:05:16Z",
+      "first_edition": "2026-12-25",
+      "title": "Hy4.1 flash dùng DFly2.1 để soạn nháp trước khi sinh câu trả lời",
+      "fingerprint": "hy4 1 flash dung dfly2 1 de soan nhap truoc khi sinh cau tra loi",
+      "canonical_sources": [
+        "https://huggingface.co/tencent/Hy4.1-flash/blob/0db369642c550cab91645d0c4a6bc1739da2ac0c/README.md"
+      ],
+      "occurrences": [
+        {
+          "edition_date": "2026-12-25",
+          "section": "trends",
+          "published_at": "2026-12-24T04:05:16Z",
+          "event_signature": {
+            "organization": "tencent",
+            "product": "hy4-1-flash",
+            "action": "release",
+            "artifact": "hy4-1-flash-weights-dfly2-1"
+          },
+          "signature_key": "tencent|hy4-1-flash|release|hy4-1-flash-weights-dfly2-1",
           "material_update": null,
           "update_kind": null,
           "dedupe_override_reason": null

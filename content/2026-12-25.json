@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "edition_date": "2026-12-25",
+  "locale": "vi-VN",
+  "edition_type": "daily_ai_catchup",
+  "edition_mode": "NORMAL",
+  "headline": "Khi nào mô hình soạn nháp giúp Hy4.1 flash trả lời nhanh hơn?",
+  "dek": "Một mã màu trong JSON cho thấy điều gì xảy ra khi mô hình chính bác một phần bản nháp, và nên đo gì trước khi bật tính năng cho người dùng.",
+  "trends": [
+    {
+      "event_id": "tencent-hy41-flash-dfly21",
+      "event_signature": {
+        "organization": "tencent",
+        "product": "hy4-1-flash",
+        "action": "release",
+        "artifact": "hy4-1-flash-weights-dfly2-1"
+      },
+      "title": "Hy4.1 flash dùng DFly2.1 để soạn nháp trước khi sinh câu trả lời",
+      "published_at": "2026-12-24T04:05:16Z",
+      "freshness": "NEW_TODAY",
+      "sources": [
+        {
+          "type": "official",
+          "url": "https://huggingface.co/tencent/Hy4.1-flash/blob/0db369642c550cab91645d0c4a6bc1739da2ac0c/README.md",
+          "label": "Tencent · Thẻ mô hình Hy4.1 flash tại bản ghi ngày 24/12",
+          "published_at": "2026-12-24T04:05:16Z"
+        }
+      ],
+      "visual": {
+        "kind": "image",
+        "key": "explainer",
+        "src": "editorial/2026-12-25/tencent-hy41-flash-dfly21-hd.png",
+        "alt": "Cùng một mã màu. Khi sinh trực tiếp, mô hình chính chọn từng phần. Khi có bản nháp, nó giữ phần đầu phù hợp rồi dừng ở ký hiệu F bị bác.",
+        "caption": "Ví dụ giả định về mã màu trong JSON. Ký hiệu trong hình minh họa điểm dừng khi kiểm tra bản nháp. Cách bộ tách token chia chuỗi thực tế có thể khác.",
+        "credit": "Sơ đồ của AI Morning."
+      },
+      "strength": "ESTABLISHED",
+      "importance": "LEAD",
+      "editorial_theme": "model-serving",
+      "editorial_angle": "draft-acceptance",
+      "paragraphs": [
+        "Ngày 24/12, Tencent công bố trọng số Hy4.1 flash và bản lượng tử hóa INT4. Mô hình nhận văn bản hoặc ảnh và sinh văn bản. Với kỹ sư tự vận hành dịch vụ, lựa chọn đáng thử là DFly2.1, mô hình soạn nháp tích hợp. Thẻ mô hình của Tencent mô tả cách nó đề xuất một đoạn ngắn để Hy4.1 flash kiểm tra trong một lượt.",
+        "Ví dụ giả định, một dịch vụ nhận bảng màu và điền mã màu xanh vào JSON. Khi sinh trực tiếp, Hy4.1 chọn từng token dựa trên phần đã có. Khi bật DFly2.1, bộ soạn nháp có thể đề xuất cả phần đầu của mã màu. Trong hình, giả sử mô hình chính chấp nhận dấu thăng và số 0 nhưng bác chữ F. Phần đã chấp nhận vẫn được giữ. Các vị trí sau chỗ bị bác phải được sinh tiếp từ tiền tố đã sửa.",
+        "Theo Tencent, các lớp của DFly2.1 dùng lại bộ nhớ đệm KV của mô hình chính. Đây là nơi lưu thông tin từ các token đã đọc để dùng cho bước tiếp theo. Bộ soạn nháp còn dùng lại danh sách vị trí mà lớp chú ý tương ứng đã chọn. Nhờ vậy nó có thể tra phần ngữ cảnh liên quan mà không phải duy trì một bộ đệm KV riêng. Hy4.1 vẫn là mô hình kiểm tra phần đề xuất.",
+        "Phần lặp lại như tên trường JSON có thể dễ đoán hơn một mã màu mới. Nếu bản nháp khớp một đoạn dài, một lượt kiểm tra có thể chốt được nhiều token. Nếu ngay vị trí đầu đã bị bác, dịch vụ vẫn tốn công soạn nháp nhưng chốt được ít hơn. Vì thế thông số bảy token đề xuất trong cấu hình mẫu của vLLM không cho biết mỗi lượt thực sự xuất được bao nhiêu token.",
+        "Để tự kiểm chứng, dùng cùng phiên bản trọng số, cùng máy, cùng bộ câu hỏi và cùng mức tải. Chạy một lượt không bật soạn nháp, rồi một lượt dùng phương thức dfly. Giữ nguyên cách lấy mẫu, giới hạn đầu ra và trạng thái làm nóng. Ghi riêng thời gian đến token đầu, thời gian sinh các token sau và tỷ lệ token nháp được nhận. Kiểm tra cả JSON có đọc được và mã màu có đúng với bảng đầu vào hay không. AI Morning chưa chạy phép đo này.",
+        "Đáng thử nếu dịch vụ thường trả đầu ra dài và thời gian chờ chủ yếu nằm ở giai đoạn sinh. Với yêu cầu chỉ trả một nhãn ngắn sau khi đọc tài liệu dài, trước hết hãy đo thời gian đọc đầu vào. Theo Tencent, DFly2.1 không tham gia giai đoạn đó. Khi đây mới là phần chiếm nhiều thời gian, tăng số token soạn nháp khó giải quyết đúng chỗ chờ."
+      ],
+      "subheads": {
+        "2": "Bộ soạn nháp dùng lại những gì?",
+        "3": "Nếu dự đoán sai ngay đầu đoạn?",
+        "4": "So hai cấu hình trên cùng bộ câu hỏi",
+        "5": "Khi nào đáng bật DFly2.1?"
+      },
+      "background_links": [
+        {
+          "label": "vLLM · Cách mô hình chính kiểm tra chuỗi đề xuất",
+          "url": "https://vllm.ai/blog/2025-09-05-anatomy-of-vllm",
+          "published_at": "2025-09-05"
+        }
+      ],
+      "action": "Đo riêng giai đoạn đọc đầu vào và giai đoạn sinh trước khi chọn cấu hình."
+    }
+  ],
+  "brief": [
+    {
+      "event_id": "ollama-04026-chat-json",
+      "event_signature": {
+        "organization": "ollama",
+        "product": "ollama",
+        "action": "release",
+        "artifact": "v0-40-26"
+      },
+      "title": "Ollama 0.40.26 lưu hội thoại thành JSON để thử lại với mô hình khác",
+      "published_at": "2026-12-24T04:43:37Z",
+      "freshness": "NEW_TODAY",
+      "sources": [
+        {
+          "type": "official",
+          "url": "https://github.com/ollama/ollama/releases/tag/v0.40.26",
+          "label": "Ollama · Ghi chú phát hành v0.40.26",
+          "published_at": "2026-12-24T04:43:37Z"
+        }
+      ],
+      "visual": {
+        "kind": "image",
+        "key": "explainer",
+        "src": "editorial/2026-12-25/ollama-04026-chat-json-hd.png",
+        "alt": "Chép riêng câu hỏi về hàng thứ hai làm thiếu bảng dữ liệu. Nạp cả cuộc hội thoại cho mô hình B giữ được bảng ở lượt trước.",
+        "caption": "Ví dụ giả định. Cả hai cách đều thử trên mô hình B. Tệp JSON giúp giữ lại những lượt trò chuyện mà câu hỏi đang nhắc đến.",
+        "credit": "Sơ đồ của AI Morning."
+      },
+      "text": "Theo ghi chú bản 0.40.26 và thay đổi số 20819 của Ollama, trong chế độ ollama run -x, lệnh /save ghi hội thoại vào chat.json, còn /load đọc lại tệp và giữ mô hình đang dùng. Ví dụ giả định, lượt đầu chứa một bảng, lượt sau hỏi “Còn hàng thứ hai?”. Để so mô hình A và B, lưu cuộc trò chuyện ngay sau lượt có bảng. Nạp tệp trong từng phiên rồi gửi cùng câu hỏi tiếp theo. Nếu chỉ chép câu hỏi cuối, câu trả lời khác nhau có thể do thiếu bảng. Trước khi so kết quả, kiểm tra cả hai lịch sử đều có đúng bảng gốc."
+    }
+  ],
+  "releases": [],
+  "radar": [],
+  "developer_memo": {
+    "title": "Tách hai khoảng chờ",
+    "direct_answer": "Đo thời gian đến token đầu và thời gian sinh phần còn lại.",
+    "actions": [
+      "Giữ nguyên phiên bản trọng số và số yêu cầu đồng thời."
+    ],
+    "avoid": [
+      "Xem số token đề xuất là số token đã được chấp nhận."
+    ]
+  },
+  "takeaway": "Chỉ bật soạn nháp sau khi so cùng tải và kiểm tra cả nội dung trả về.",
+  "meta": {
+    "cutoff_at": "2026-12-25T07:00:00+07:00",
+    "window_started_at": "2026-12-24T07:00:00+07:00",
+    "scan_hours": 24,
+    "context_hours": 72,
+    "research_notes": [
+      "Đối chiếu bản ghi đầu trên Hugging Face, repo Tencent, hướng dẫn vLLM, release Ollama và PR 20819 với sổ tin. Rà nguồn nền tảng, vận hành, nghiên cứu và game. Không dùng điểm chuẩn của nhà cung cấp để dự báo tốc độ dịch vụ."
+    ]
+  }
+}
