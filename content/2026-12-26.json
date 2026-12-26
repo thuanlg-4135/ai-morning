@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "edition_date": "2026-12-26",
+  "locale": "vi-VN",
+  "edition_type": "daily_ai_catchup",
+  "edition_mode": "NORMAL",
+  "headline": "Một cửa sổ 128 số, hai cách tìm giá trị lớn nhất",
+  "dek": "Bản dựng mới của llama.cpp chia một phép toán cho nhiều luồng GPU. Kích thước cửa sổ và bước trượt quyết định khi nào mã mới được dùng.",
+  "trends": [
+    {
+      "event_id": "llama-cpp-opencl-subgroup-max-pooling-128",
+      "event_signature": {
+        "organization": "ggml-org",
+        "product": "llama-cpp",
+        "action": "feature-update",
+        "artifact": "opencl-max-pooling-subgroup-128"
+      },
+      "title": "llama.cpp chia việc tìm số lớn nhất trong 128 giá trị cho một nhóm luồng GPU",
+      "published_at": "2026-12-25T16:03:21Z",
+      "freshness": "NEW_TODAY",
+      "sources": [
+        {
+          "type": "official",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13712",
+          "label": "llama.cpp · Bản dựng b13712",
+          "published_at": "2026-12-25T16:03:21Z"
+        },
+        {
+          "type": "official",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/35794",
+          "label": "llama.cpp · PR #35794, mã nguồn và điều kiện đo",
+          "published_at": "2026-12-25"
+        }
+      ],
+      "visual": {
+        "kind": "image",
+        "key": "explainer",
+        "src": "editorial/2026-12-26/llama-cpp-opencl-subgroup-max-pooling-128-hd.png",
+        "alt": "Trên Intel Raptor Lake, tác giả đo thời gian mỗi lượt max pooling giảm từ 37,12 xuống 9,58 microgiây với cùng đầu vào F32 và cửa sổ 128 nhân 1.",
+        "caption": "Số đo của tác giả PR #35794 trên Windows, OpenCL 3.0, driver Intel 32.0.101.6733. Hai thanh dùng chung gốc 0, cùng tensor và cùng bước trượt 128. Đây là thời gian của một phép toán.",
+        "credit": "Đồ họa của AI Morning."
+      },
+      "strength": "ESTABLISHED",
+      "importance": "LEAD",
+      "editorial_theme": "inference-runtime",
+      "editorial_angle": "parallel-max-pooling",
+      "paragraphs": [
+        "Bản dựng b13712 của llama.cpp ngày 25/12 thay cách nhánh OpenCL xử lý một phép toán trong bộ lập chỉ mục MiniMax. Phép toán này, gọi là max pooling, rút mỗi cửa sổ gồm 128 số thực 32 bit xuống còn một số lớn nhất. Trước đây một luồng GPU duyệt từng phần tử để tính một đầu ra. Bản mới có thể giao cùng cửa sổ đó cho một nhóm luồng.",
+        "Ví dụ giả định, trong một hàng 128 điểm, vị trí 97 có giá trị 9 và mọi vị trí khác đều nhỏ hơn. Cách cũ giữ số lớn nhất đã gặp khi duyệt cả hàng. Với nhóm 32 luồng và vị trí đánh số từ 0, luồng số 1 đọc các vị trí 1, 33, 65 và 97. Nó giữ số 9. Các luồng còn lại cũng tìm số lớn nhất trong phần của mình, rồi cả nhóm gộp kết quả. Đầu ra vẫn là 9.",
+        "Trong mã của PR #35794, các luồng cùng đọc những vị trí kề nhau ở mỗi vòng. Lệnh sub_group_reduce_max gộp các giá trị cục bộ và luồng số 0 ghi một kết quả. Cửa sổ tiếp theo bắt đầu sau 128 phần tử. Nếu có NaN, hoặc giá trị lớn nhất bằng 0, mã cho luồng số 0 duyệt lại theo thứ tự cũ để giữ cách xử lý NaN và dấu của số 0.",
+        "Tác giả PR báo cáo 37,12 microgiây trước thay đổi và 9,58 microgiây sau thay đổi cho một lượt POOL_2D trên GPU Intel Raptor Lake, với tensor F32 kích thước [8192, 4, 1, 1]. Mốc trước đã bao gồm bản sửa nhóm luồng hẹp. Hai số trong biểu đồ đo cùng phép toán. AI Morning chưa chạy lại benchmark; phép đo này cũng chưa cho biết thời gian sinh một token của cả mô hình.",
+        "Nếu đổi bước trượt thành 64, hai cửa sổ sẽ chồng nhau. Mã chọn kernel trong b13712 lúc đó dùng đường xử lý chung. Lấy trung bình thay vì lấy số lớn nhất cũng đi theo đường chung. Ngoài điều kiện về kích thước và kiểu dữ liệu, thiết bị phải chạy được kernel chuyên biệt. Mã nguồn chủ động bỏ qua nhánh mới trên Adreno A6x.",
+        "Để tự kiểm chứng, dựng bản trước PR và b13712 với GGML_OPENCL=ON trên cùng máy, giữ nguyên driver. Chạy test-backend-ops test -b GPUOpenCL -o POOL_2D để so đầu ra, sau đó dùng chế độ perf và bộ lọc kích thước ghi trong PR. Thử thêm cửa sổ chồng nhau để phân biệt thay đổi riêng cho nhánh 128 với dao động của cả hệ thống. Chỉ đáng tối ưu tiếp nếu hồ sơ thời gian trên tác vụ đang chạy cho thấy max pooling chiếm phần đáng kể."
+      ],
+      "subheads": {
+        "2": "Các luồng đọc và gộp điểm ra sao?",
+        "3": "Hai thanh trong biểu đồ đo gì?",
+        "4": "Khi nào GPU vẫn dùng cách cũ?",
+        "5": "Kiểm tra trên thiết bị đang phục vụ mô hình"
+      },
+      "action": "Đối chiếu kiểu dữ liệu, kích thước cửa sổ và bước trượt trước khi so thời gian."
+    }
+  ],
+  "brief": [
+    {
+      "event_id": "agent-venus-cua-macos-click-demo",
+      "event_signature": {
+        "organization": "inclusionai",
+        "product": "agent-venus",
+        "action": "release",
+        "artifact": "cua-skill-macos-click-demo"
+      },
+      "title": "Agent-Venus thêm demo phân biệt cú nhấp mô phỏng với sự kiện cửa sổ macOS",
+      "published_at": "2026-12-25T08:36:00Z",
+      "freshness": "NEW_TODAY",
+      "sources": [
+        {
+          "type": "official",
+          "url": "https://github.com/inclusionAI/Agent-Venus/commit/d7ea1fa7e4b6bb62796eea1857d590e5d517fa60",
+          "label": "Agent-Venus · Thay đổi bổ sung CUA Skill và demo macOS",
+          "published_at": "2026-12-25T08:36:00Z"
+        }
+      ],
+      "visual": {
+        "kind": "image",
+        "key": "explainer",
+        "src": "editorial/2026-12-26/agent-venus-cua-macos-click-demo-hd.png",
+        "alt": "Bản preview mô phỏng nút đổi màu. Bản live gửi sự kiện chuột tới cửa sổ thử và chờ chính cửa sổ xác nhận.",
+        "caption": "Hai nhánh thực hiện cùng bài thử bấm nút. Chỉ nhánh live kiểm tra việc cửa sổ thử nhận sự kiện AppKit. Sơ đồ dựa trên tài liệu của nhóm phát triển.",
+        "credit": "Đồ họa của AI Morning."
+      },
+      "text": "Ngày 25/12, nhóm Agent-Venus bổ sung hướng dẫn tích hợp công cụ điều khiển máy tính và demo bấm một nút trên macOS. Theo tài liệu đi kèm, chế độ preview mô phỏng cả phản hồi của mô hình lẫn việc nút chuyển từ xanh dương sang xanh lá. Chế độ live gửi sự kiện nhấn và nhả chuột vào cửa sổ thử, rồi chờ nút xác nhận trước khi chuyển sang lượt tiếp theo. Để kiểm tra phần tích hợp, hãy phân biệt lệnh Click mà mô hình đề xuất với xác nhận từ cửa sổ. Phạm vi của demo live chỉ gồm cửa sổ thử trong cùng tiến trình. AI Morning chưa chạy demo trên macOS."
+    }
+  ],
+  "releases": [],
+  "radar": [],
+  "developer_memo": {
+    "title": "Xác định đúng phép toán trước khi đo",
+    "direct_answer": "Kiểm tra đầu vào F32, cửa sổ 128 × 1 và bước trượt 128 × 1, không đệm.",
+    "actions": [
+      "So đầu ra trước khi so thời gian trên cùng thiết bị."
+    ],
+    "avoid": [
+      "Suy tốc độ của cả mô hình từ một phép lấy cực đại."
+    ]
+  },
+  "takeaway": "Đo một phép toán để hiểu kernel, rồi đo cả tác vụ để quyết định có đáng nâng cấp.",
+  "meta": {
+    "cutoff_at": "2026-12-26T07:00:00+07:00",
+    "window_started_at": "2026-12-25T07:00:00+07:00",
+    "scan_hours": 24,
+    "context_hours": 72,
+    "research_notes": [
+      "Đối chiếu giờ phát hành b13712, mã chọn kernel, PR và commit demo với sổ tin. Kiểm tra tài liệu OpenCL và tài liệu macOS. Quét các nhóm nguồn mô hình, công cụ, nghiên cứu, game và vận hành."
+    ]
+  }
+}

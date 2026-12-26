@@ -2,8 +2,8 @@
   "schema_version": 3,
   "generated_from": {
     "first_edition": "2026-08-22",
-    "last_edition": "2026-12-25",
-    "edition_count": 63,
+    "last_edition": "2026-12-26",
+    "edition_count": 64,
     "source_registry_count": 45
   },
   "events": [
@@ -6916,6 +6916,89 @@
             "artifact": "hy4-1-flash-weights-dfly2-1"
           },
           "signature_key": "tencent|hy4-1-flash|release|hy4-1-flash-weights-dfly2-1",
+          "material_update": null,
+          "update_kind": null,
+          "dedupe_override_reason": null
+        }
+      ]
+    },
+    {
+      "event_id": "agent-venus-cua-macos-click-demo",
+      "event_signature": {
+        "organization": "inclusionai",
+        "product": "agent-venus",
+        "action": "release",
+        "artifact": "cua-skill-macos-click-demo"
+      },
+      "signature_key": "inclusionai|agent-venus|release|cua-skill-macos-click-demo",
+      "current_event_signature": {
+        "organization": "inclusionai",
+        "product": "agent-venus",
+        "action": "release",
+        "artifact": "cua-skill-macos-click-demo"
+      },
+      "current_signature_key": "inclusionai|agent-venus|release|cua-skill-macos-click-demo",
+      "first_published_at": "2026-12-25T08:36:00Z",
+      "first_edition": "2026-12-26",
+      "title": "Agent-Venus thêm demo phân biệt cú nhấp mô phỏng với sự kiện cửa sổ macOS",
+      "fingerprint": "agent venus them demo phan biet cu nhap mo phong voi su kien cua so macos",
+      "canonical_sources": [
+        "https://github.com/inclusionAI/Agent-Venus/commit/d7ea1fa7e4b6bb62796eea1857d590e5d517fa60"
+      ],
+      "occurrences": [
+        {
+          "edition_date": "2026-12-26",
+          "section": "brief",
+          "published_at": "2026-12-25T08:36:00Z",
+          "event_signature": {
+            "organization": "inclusionai",
+            "product": "agent-venus",
+            "action": "release",
+            "artifact": "cua-skill-macos-click-demo"
+          },
+          "signature_key": "inclusionai|agent-venus|release|cua-skill-macos-click-demo",
+          "material_update": null,
+          "update_kind": null,
+          "dedupe_override_reason": null
+        }
+      ]
+    },
+    {
+      "event_id": "llama-cpp-opencl-subgroup-max-pooling-128",
+      "event_signature": {
+        "organization": "ggml-org",
+        "product": "llama-cpp",
+        "action": "feature-update",
+        "artifact": "opencl-max-pooling-subgroup-128"
+      },
+      "signature_key": "ggml-org|llama-cpp|feature-update|opencl-max-pooling-subgroup-128",
+      "current_event_signature": {
+        "organization": "ggml-org",
+        "product": "llama-cpp",
+        "action": "feature-update",
+        "artifact": "opencl-max-pooling-subgroup-128"
+      },
+      "current_signature_key": "ggml-org|llama-cpp|feature-update|opencl-max-pooling-subgroup-128",
+      "first_published_at": "2026-12-25T16:03:21Z",
+      "first_edition": "2026-12-26",
+      "title": "llama.cpp chia việc tìm số lớn nhất trong 128 giá trị cho một nhóm luồng GPU",
+      "fingerprint": "llama cpp chia viec tim so lon nhat trong 128 gia tri cho mot nhom luong gpu",
+      "canonical_sources": [
+        "https://github.com/ggml-org/llama.cpp/pull/35794",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13712"
+      ],
+      "occurrences": [
+        {
+          "edition_date": "2026-12-26",
+          "section": "trends",
+          "published_at": "2026-12-25T16:03:21Z",
+          "event_signature": {
+            "organization": "ggml-org",
+            "product": "llama-cpp",
+            "action": "feature-update",
+            "artifact": "opencl-max-pooling-subgroup-128"
+          },
+          "signature_key": "ggml-org|llama-cpp|feature-update|opencl-max-pooling-subgroup-128",
           "material_update": null,
           "update_kind": null,
           "dedupe_override_reason": null
