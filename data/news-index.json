@@ -2,8 +2,8 @@
   "schema_version": 3,
   "generated_from": {
     "first_edition": "2026-08-22",
-    "last_edition": "2026-12-26",
-    "edition_count": 64,
+    "last_edition": "2026-12-28",
+    "edition_count": 65,
     "source_registry_count": 45
   },
   "events": [
@@ -6999,6 +6999,90 @@
             "artifact": "opencl-max-pooling-subgroup-128"
           },
           "signature_key": "ggml-org|llama-cpp|feature-update|opencl-max-pooling-subgroup-128",
+          "material_update": null,
+          "update_kind": null,
+          "dedupe_override_reason": null
+        }
+      ]
+    },
+    {
+      "event_id": "llama-cpp-bf16-activations",
+      "event_signature": {
+        "organization": "ggml-org",
+        "product": "llama-cpp",
+        "action": "feature-update",
+        "artifact": "opt-in-bf16-activations"
+      },
+      "signature_key": "ggml-org|llama-cpp|feature-update|opt-in-bf16-activations",
+      "current_event_signature": {
+        "organization": "ggml-org",
+        "product": "llama-cpp",
+        "action": "feature-update",
+        "artifact": "opt-in-bf16-activations"
+      },
+      "current_signature_key": "ggml-org|llama-cpp|feature-update|opt-in-bf16-activations",
+      "first_published_at": "2026-12-27T14:53:51Z",
+      "first_edition": "2026-12-28",
+      "title": "llama.cpp cho phép chọn BF16 cho giá trị trung gian trên CUDA",
+      "fingerprint": "llama cpp cho phep chon bf16 cho gia tri trung gian tren cuda",
+      "canonical_sources": [
+        "https://github.com/ggml-org/llama.cpp/pull/33975",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13733"
+      ],
+      "occurrences": [
+        {
+          "edition_date": "2026-12-28",
+          "section": "brief",
+          "published_at": "2026-12-27T14:53:51Z",
+          "event_signature": {
+            "organization": "ggml-org",
+            "product": "llama-cpp",
+            "action": "feature-update",
+            "artifact": "opt-in-bf16-activations"
+          },
+          "signature_key": "ggml-org|llama-cpp|feature-update|opt-in-bf16-activations",
+          "material_update": null,
+          "update_kind": null,
+          "dedupe_override_reason": null
+        }
+      ]
+    },
+    {
+      "event_id": "llama-cpp-top-k-from-logits",
+      "event_signature": {
+        "organization": "ggml-org",
+        "product": "llama-cpp",
+        "action": "feature-update",
+        "artifact": "sampling-top-k-from-logits"
+      },
+      "signature_key": "ggml-org|llama-cpp|feature-update|sampling-top-k-from-logits",
+      "current_event_signature": {
+        "organization": "ggml-org",
+        "product": "llama-cpp",
+        "action": "feature-update",
+        "artifact": "sampling-top-k-from-logits"
+      },
+      "current_signature_key": "ggml-org|llama-cpp|feature-update|sampling-top-k-from-logits",
+      "first_published_at": "2026-12-27T17:59:20Z",
+      "first_edition": "2026-12-28",
+      "title": "llama.cpp lọc bớt ứng viên trước khi chọn token",
+      "fingerprint": "llama cpp loc bot ung vien truoc khi chon token",
+      "canonical_sources": [
+        "https://github.com/ggml-org/llama.cpp/pull/32458",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13735"
+      ],
+      "occurrences": [
+        {
+          "edition_date": "2026-12-28",
+          "section": "trends",
+          "published_at": "2026-12-27T17:59:20Z",
+          "event_signature": {
+            "organization": "ggml-org",
+            "product": "llama-cpp",
+            "action": "feature-update",
+            "artifact": "sampling-top-k-from-logits"
+          },
+          "signature_key": "ggml-org|llama-cpp|feature-update|sampling-top-k-from-logits",
           "material_update": null,
           "update_kind": null,
           "dedupe_override_reason": null

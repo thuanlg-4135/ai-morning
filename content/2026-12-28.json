@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "edition_date": "2026-12-28",
+  "locale": "vi-VN",
+  "edition_type": "daily_ai_catchup",
+  "edition_mode": "NORMAL",
+  "headline": "Chọn hai token có cần tạo bản ghi cho cả từ vựng?",
+  "dek": "Năm điểm số minh họa cách llama.cpp bỏ bớt công việc ở bước lấy mẫu và vì sao thứ tự các bộ lọc quyết định kết quả.",
+  "trends": [
+    {
+      "event_id": "llama-cpp-top-k-from-logits",
+      "event_signature": {
+        "organization": "ggml-org",
+        "product": "llama-cpp",
+        "action": "feature-update",
+        "artifact": "sampling-top-k-from-logits"
+      },
+      "title": "llama.cpp lọc bớt ứng viên trước khi chọn token",
+      "published_at": "2026-12-27T17:59:20Z",
+      "freshness": "NEW_TODAY",
+      "sources": [
+        {
+          "type": "official",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13735",
+          "label": "llama.cpp · Bản dựng b13735",
+          "published_at": "2026-12-27T17:59:20Z"
+        },
+        {
+          "type": "official",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/32458",
+          "label": "llama.cpp · Thay đổi mã và phép đo trong PR #32458",
+          "published_at": "2026-12-27T14:10:29Z"
+        }
+      ],
+      "visual": {
+        "kind": "image",
+        "key": "explainer",
+        "src": "editorial/2026-12-28/llama-cpp-top-k-from-logits-hd.png",
+        "alt": "Năm token có điểm 8, 5, 2, 7 và 4. Cách cũ tạo năm bản ghi. Cách mới chỉ tạo bản ghi cho A, B, D. Cả hai giữ lại A và D.",
+        "caption": "Ví dụ giả định với k bằng 2. Sau khi D vượt B, ngưỡng tăng từ 5 lên 7. Điểm của E là 4 nên có thể bỏ qua bản ghi của E.",
+        "credit": "Đồ họa của AI Morning."
+      },
+      "strength": "ESTABLISHED",
+      "importance": "LEAD",
+      "editorial_theme": "inference-runtime",
+      "editorial_angle": "sampling-candidate-pruning",
+      "paragraphs": [
+        "Ở mỗi bước sinh văn bản, mô hình trả về một điểm cho từng token trong từ vựng. Các điểm này gọi là logits. Nếu cấu hình chỉ cho phép chọn trong k token có điểm cao nhất, việc tạo bản ghi cho mọi token có thể tốn công hơn cần thiết. Bản dựng llama.cpp b13735 ngày 27/12 bổ sung cách lọc ngay khi đọc logits, trước khi chuyển danh sách cho bộ chọn token.",
+        "Ví dụ giả định, năm token A, B, C, D, E lần lượt có điểm 8, 5, 2, 7 và 4. Với k bằng 2, cách cũ tạo đủ năm bản ghi rồi lấy A và D. Cách mới bắt đầu với A và B. Muốn lọt vào nhóm đầu, ứng viên tiếp theo phải vượt mức 5. C chỉ có 2. D đạt 7 nên thay B trong nhóm đầu, đẩy ngưỡng lên 7. E chỉ có 4. Cuối cùng, bộ lọc top-k vẫn trả A và D để bước lấy mẫu chọn tiếp.",
+        "Mã nguồn b13735 phân biệt danh sách điểm đứng đầu với danh sách bản ghi chuyển đi. B từng đủ điều kiện nên bản ghi của B vẫn được chuyển cùng A và D. Bộ lọc sau đó mới loại B. Vì vậy, lợi ích đến từ việc tránh tạo bản ghi cho hàng loạt token như C và E. Chương trình vẫn phải đọc điểm của chúng. Mã kiểm tra từng khối tối đa 64 điểm để bỏ qua cả khối khi không điểm nào vượt ngưỡng.",
+        "Điều kiện quan trọng là top-k phải đứng trước các bước làm thay đổi ứng viên. Thử giữ nguyên năm điểm nhưng áp dụng một quy tắc cộng 7 điểm cho C trước khi lọc. Khi ấy C và A mới là hai token đứng đầu. Nếu đã bỏ C chỉ dựa trên điểm ban đầu thì sẽ mất kết quả đúng. Với cấu hình không đủ điều kiện, llama.cpp dựng danh sách đầy đủ. Hàm lọc nhanh trong phiên bản này cũng từ chối k lớn hơn 128.",
+        "Để kiểm chứng trên máy đang phục vụ mô hình, hãy giữ nguyên tệp trọng số, prompt, số luồng, seed và thứ tự bộ lọc giữa bản trước thay đổi và b13735. Ghi lại dãy mã token đầu ra, thời gian lấy mẫu mỗi token và thời gian toàn yêu cầu. Nếu thời gian lấy mẫu giảm mà người dùng chờ gần như cũ, hãy xem riêng thời gian chạy mô hình. AI Morning đã đối chiếu mã nguồn và điều kiện đo trong PR #32458, chưa chạy phép đo đối chứng.",
+        "Thay đổi đáng thử khi hồ sơ thời gian cho thấy CPU dành phần đáng kể để chọn token từ một từ vựng lớn. Với dịch vụ cần bước phạt lặp lại trước top-k, hãy giữ thứ tự đó. Đảo hai bước chỉ để bật nhánh nhanh có thể làm đổi nội dung trả về."
+      ],
+      "subheads": {
+        "2": "Vì sao danh sách trung gian vẫn còn B?",
+        "3": "Khi nào lọc sớm làm sai kết quả?",
+        "4": "Kiểm tra riêng chi phí lấy mẫu",
+        "5": "Khi nào đáng thử?"
+      },
+      "action": "Đối chiếu mã token đầu ra trước khi so thời gian lấy mẫu."
+    }
+  ],
+  "brief": [
+    {
+      "event_id": "llama-cpp-bf16-activations",
+      "event_signature": {
+        "organization": "ggml-org",
+        "product": "llama-cpp",
+        "action": "feature-update",
+        "artifact": "opt-in-bf16-activations"
+      },
+      "title": "llama.cpp cho phép chọn BF16 cho giá trị trung gian trên CUDA",
+      "published_at": "2026-12-27T14:53:51Z",
+      "freshness": "NEW_TODAY",
+      "sources": [
+        {
+          "type": "official",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13733",
+          "label": "llama.cpp · Bản dựng b13733",
+          "published_at": "2026-12-27T14:53:51Z"
+        },
+        {
+          "type": "official",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33975",
+          "label": "llama.cpp · Thay đổi mã và phép đo trong PR #33975",
+          "published_at": "2026-12-27T13:44:52Z"
+        }
+      ],
+      "visual": {
+        "kind": "image",
+        "key": "explainer",
+        "src": "editorial/2026-12-28/llama-cpp-bf16-activations-hd.png",
+        "alt": "Với cùng prompt dài 2.048 token trên DGX Spark, tác giả báo cáo 6.450 token mỗi giây ở F32 và 8.287 ở BF16.",
+        "caption": "Đồ thị dùng chung gốc 0. Tác giả PR #33975 dùng cùng mô hình, bật Flash Attention, đặt microbatch 2.048 và đo theo thứ tự ABBA. Số liệu chỉ tính giai đoạn đọc prompt.",
+        "credit": "Đồ họa của AI Morning."
+      },
+      "text": "Bản b13733 thêm tùy chọn --act-type bf16 cho một số giá trị trung gian khi chạy mô hình. F32 vẫn là mặc định. Theo PR #33975, trên DGX Spark với Llama-3.1-8B NVFP4, tốc độ đọc prompt tăng như biểu đồ, nhưng phép sinh 128 token đạt 47,37 token/giây với F32 và 47,32 với BF16. Đây là phép đo của tác giả trên cấu hình thử có thêm thay đổi #34787. Để thử cùng một tác vụ trên máy của mình, giữ nguyên trọng số và prompt, chỉ đổi kiểu activation. Kiểm tra nhật ký lúc khởi tạo: nếu một số lớp còn nằm trên CPU, chương trình giữ F32 và ghi lý do. Sau đó so riêng hai giai đoạn và kiểm tra đầu ra trên bộ câu hỏi đang dùng."
+    }
+  ],
+  "releases": [],
+  "radar": [],
+  "developer_memo": {
+    "title": "Giữ thứ tự bộ lọc khi đo",
+    "direct_answer": "So dãy token trên cùng prompt trước khi so tốc độ.",
+    "actions": [
+      "Ghi riêng thời gian chạy mô hình và thời gian lấy mẫu."
+    ],
+    "avoid": [
+      "Đảo bước phạt lặp và top-k để lấy số đo đẹp hơn."
+    ]
+  },
+  "takeaway": "Đo đúng giai đoạn cần cải thiện và kiểm tra đầu ra trên cùng cấu hình.",
+  "meta": {
+    "cutoff_at": "2026-12-28T07:00:00+07:00",
+    "window_started_at": "2026-12-27T07:00:00+07:00",
+    "scan_hours": 24,
+    "context_hours": 72,
+    "research_notes": [
+      "Đối chiếu hai release với ngày gộp PR và sổ tin. Kiểm tra hàm lọc tại tag b13735, điều kiện kích hoạt BF16 và phạm vi benchmark. Rà nguồn mô hình, nghiên cứu, công cụ, vận hành, game và 3D."
+    ]
+  }
+}
