@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "edition_date": "2026-12-29",
+  "locale": "vi-VN",
+  "edition_type": "daily_ai_catchup",
+  "edition_mode": "NORMAL",
+  "headline": "Đọc mã trên nhãn nhỏ: khi nào nên giữ thêm token ảnh?",
+  "dek": "MiniCPM-o 5.5 đã có đường chạy văn bản và ảnh trong llama.cpp. Cùng một nhãn linh kiện giúp so hai cách gộp ảnh trước khi chọn cấu hình.",
+  "trends": [
+    {
+      "event_id": "llama-cpp-minicpm-o-55-vision-projector",
+      "event_signature": {
+        "organization": "ggml-org",
+        "product": "llama-cpp",
+        "action": "feature-update",
+        "artifact": "minicpm-o-5-5-text-vision"
+      },
+      "title": "MiniCPM-o 5.5 trên llama.cpp: cùng một ảnh, hai cách gộp token",
+      "published_at": "2026-12-28T21:49:10Z",
+      "freshness": "NEW_TODAY",
+      "sources": [
+        {
+          "type": "official",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13762",
+          "label": "llama.cpp · Bản dựng b13762",
+          "published_at": "2026-12-28T21:49:10Z"
+        },
+        {
+          "type": "official",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/35686",
+          "label": "llama.cpp · Thay đổi mã và tài liệu trong PR #35686",
+          "published_at": "2026-12-28T20:38:15Z"
+        },
+        {
+          "type": "official",
+          "url": "https://github.com/ggml-org/llama.cpp/blob/b13762/docs/multimodal/minicpmo5.5.md",
+          "label": "Hướng dẫn chuyển đổi và chạy MiniCPM-o 5.5 tại b13762",
+          "published_at": "2026-12-28"
+        }
+      ],
+      "visual": {
+        "kind": "image",
+        "key": "explainer",
+        "src": "editorial/2026-12-29/llama-cpp-minicpm-o-55-vision-projector-hd.png",
+        "alt": "Với cùng vùng 16 mảnh ảnh, cấu hình mặc định gộp thành một token ảnh. Cấu hình gộp 4× biểu diễn vùng đó bằng bốn token.",
+        "caption": "Sơ đồ giả định một vùng ảnh chia đều thành 16 mảnh. Thay đổi số token ở đây chỉ mô tả biểu diễn của ảnh. Khả năng đọc đúng ký tự cần một phép thử riêng.",
+        "credit": "Đồ họa của AI Morning."
+      },
+      "strength": "ESTABLISHED",
+      "importance": "LEAD",
+      "editorial_theme": "multimodal-inference",
+      "editorial_angle": "vision-token-merging",
+      "paragraphs": [
+        "Ngày 28/12, bản b13762 của llama.cpp bổ sung hỗ trợ phần văn bản và thị giác của MiniCPM-o 5.5. Kỹ sư triển khai có thể đưa một ảnh cùng câu hỏi vào mô hình chạy cục bộ. Theo PR #35686, bộ chuyển đổi ở bản này chưa xử lý phần âm thanh hoặc tổng hợp giọng nói. Đây là thay đổi của llama.cpp, không phải ngày phát hành mô hình gốc.",
+        "Ví dụ giả định, cần phân biệt mã linh kiện B8 và 88 trên một nhãn nhỏ. Giữ nguyên ảnh và câu hỏi “Mã in trên nhãn là gì?”. Theo hướng dẫn tại b13762, cấu hình mặc định gộp 16 mảnh ảnh thành một token thị giác. Cấu hình 4× giữ số token thị giác gấp bốn lần cho cùng đầu vào. Hình dưới phóng to một vùng để thấy hai cách biểu diễn cùng lượng thông tin đầu vào.",
+        "Bộ chuyển đổi đọc cùng thư mục trọng số hai lần. Lần đầu tạo tệp GGUF cho phần ngôn ngữ. Lần sau chạy với --mmproj để tạo tệp cho bộ mã hóa và bộ chiếu thị giác. Bộ chiếu biến các đặc trưng ảnh thành dãy đầu vào mà phần ngôn ngữ có thể dùng cùng câu hỏi. Khi chạy llama-mtmd-cli, -m trỏ tới tệp ngôn ngữ và --mmproj trỏ tới tệp thị giác.",
+        "Muốn thử cách gộp thứ hai, hãy sao chép thư mục mô hình, đặt downsample_mode thành chuỗi “4x” trong preprocessor_config.json của bản sao, rồi chuyển đổi lại riêng tệp thị giác. Trình nạp đọc scale_factor trong tệp mới để chọn cách xử lý phù hợp. Nếu vẫn trỏ --mmproj vào tệp cũ, hai lượt chạy sẽ dùng cùng một cách gộp dù tệp cấu hình nguồn đã đổi.",
+        "Với nhãn chụp rõ, việc giữ nhiều vị trí thị giác hơn có thể đáng thử khi mô hình nhầm các nét nhỏ. Nếu ảnh bị lóa đến mức mất nét ngang của chữ B, việc chia vùng thành nhiều token không khôi phục được nét đã mất. Dãy token dài hơn còn chiếm thêm chỗ trong cửa sổ ngữ cảnh. Không thể suy tỷ lệ đọc đúng hay thời gian phản hồi từ hệ số gộp.",
+        "Để tự kiểm chứng, chuẩn bị ảnh có mã đã đối chiếu bằng mắt, gồm nhãn rõ, nhãn nhỏ và nhãn bị lóa. Chạy từng ảnh với cùng tệp ngôn ngữ, câu hỏi, cấu hình lấy mẫu và thiết bị, chỉ đổi tệp --mmproj. Ghi tên tệp, số token ảnh nếu runtime báo, mã mô hình trả về và thời gian xử lý đầu vào. AI Morning chưa chạy phép thử này. Chỉ nên chọn cấu hình nhiều token hơn nếu số mã đọc đúng tăng trên ảnh thực tế và thời gian xử lý vẫn đáp ứng yêu cầu."
+      ],
+      "subheads": {
+        "2": "Vì sao cần hai tệp GGUF?",
+        "3": "Đổi cách gộp ở bước nào?",
+        "4": "Khi nào thêm token vẫn không đọc được chữ?",
+        "5": "So hai cấu hình trên cùng bộ nhãn"
+      },
+      "action": "Giữ nguyên tệp ngôn ngữ và ảnh, chỉ đổi tệp chiếu thị giác để so kết quả."
+    }
+  ],
+  "brief": [
+    {
+      "event_id": "llama-cpp-serve-foreground-service",
+      "event_signature": {
+        "organization": "ggml-org",
+        "product": "llama-cpp",
+        "action": "feature-update",
+        "artifact": "serve-no-model-foreground-service"
+      },
+      "title": "llama serve không kèm mô hình nay chạy dịch vụ ngay trong terminal",
+      "published_at": "2026-12-28T16:03:08Z",
+      "freshness": "NEW_TODAY",
+      "sources": [
+        {
+          "type": "official",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13759",
+          "label": "llama.cpp · Bản dựng b13759",
+          "published_at": "2026-12-28T16:03:08Z"
+        },
+        {
+          "type": "official",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/35585",
+          "label": "llama.cpp · Thay đổi mã và tài liệu trong PR #35585",
+          "published_at": "2026-12-28T15:39:11Z"
+        }
+      ],
+      "visual": {
+        "kind": "image",
+        "key": "explainer",
+        "src": "editorial/2026-12-29/llama-cpp-serve-foreground-service-hd.png",
+        "alt": "Ở bản cũ, terminal A mở router riêng và terminal B có thể vướng cổng đang dùng. Ở b13759, A là dịch vụ mà B có thể yêu cầu nạp mô hình.",
+        "caption": "Hai luồng dùng cùng cổng và cùng tác vụ nạp mô hình. Khác biệt là tiến trình ở terminal A có được quản lý như dịch vụ hay không.",
+        "credit": "Đồ họa của AI Morning."
+      },
+      "text": "Theo PR #35585, từ b13759, chạy llama serve không kèm mô hình tương đương chạy llama service run ở chế độ tiền cảnh. Ví dụ giả định, terminal A khởi động lệnh đó, terminal B dùng llama serve -hf với một repo mô hình. Trước đây lệnh ở B có thể vướng cổng do router riêng ở A đã chiếm. Nay B có thể nạp mô hình vào dịch vụ ở A. Để kiểm tra, dùng llama service status và đối chiếu mã tiến trình với A. Dịch vụ cần quyền ghi vào LLAMA_HOME hoặc thư mục mặc định ~/.llama. Nhấn Ctrl+C ở A sẽ dừng cả dịch vụ lẫn các mô hình của nó. Nếu cần router độc lập, dùng llama-server."
+    }
+  ],
+  "releases": [],
+  "radar": [],
+  "developer_memo": {
+    "title": "Ghi lại đúng tệp chiếu thị giác",
+    "direct_answer": "Ghi đường dẫn của cả hai tệp GGUF cho mỗi lượt thử.",
+    "actions": [
+      "Đối chiếu kết quả với mã thật in trên nhãn."
+    ],
+    "avoid": [
+      "Xem số token ảnh là số ký tự đọc đúng."
+    ]
+  },
+  "takeaway": "Đổi riêng bộ chiếu thị giác rồi đo trên ảnh có đáp án đã kiểm tra.",
+  "meta": {
+    "cutoff_at": "2026-12-29T07:00:00+07:00",
+    "window_started_at": "2026-12-28T07:00:00+07:00",
+    "scan_hours": 24,
+    "context_hours": 72,
+    "research_notes": [
+      "Đối chiếu tag b13762, b13759, hai PR, tài liệu ghim theo tag và sổ tin. Rà các nhóm nguồn mô hình, nghiên cứu, công cụ, vận hành và game. Loại bản dựng ngoài mốc 07:00 và tin định tuyến Vercel cũ khỏi cửa sổ chính."
+    ]
+  }
+}

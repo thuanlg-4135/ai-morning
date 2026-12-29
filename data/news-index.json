@@ -2,8 +2,8 @@
   "schema_version": 3,
   "generated_from": {
     "first_edition": "2026-08-22",
-    "last_edition": "2026-12-28",
-    "edition_count": 65,
+    "last_edition": "2026-12-29",
+    "edition_count": 66,
     "source_registry_count": 45
   },
   "events": [
@@ -7083,6 +7083,91 @@
             "artifact": "sampling-top-k-from-logits"
           },
           "signature_key": "ggml-org|llama-cpp|feature-update|sampling-top-k-from-logits",
+          "material_update": null,
+          "update_kind": null,
+          "dedupe_override_reason": null
+        }
+      ]
+    },
+    {
+      "event_id": "llama-cpp-minicpm-o-55-vision-projector",
+      "event_signature": {
+        "organization": "ggml-org",
+        "product": "llama-cpp",
+        "action": "feature-update",
+        "artifact": "minicpm-o-5-5-text-vision"
+      },
+      "signature_key": "ggml-org|llama-cpp|feature-update|minicpm-o-5-5-text-vision",
+      "current_event_signature": {
+        "organization": "ggml-org",
+        "product": "llama-cpp",
+        "action": "feature-update",
+        "artifact": "minicpm-o-5-5-text-vision"
+      },
+      "current_signature_key": "ggml-org|llama-cpp|feature-update|minicpm-o-5-5-text-vision",
+      "first_published_at": "2026-12-28T21:49:10Z",
+      "first_edition": "2026-12-29",
+      "title": "MiniCPM-o 5.5 trên llama.cpp: cùng một ảnh, hai cách gộp token",
+      "fingerprint": "minicpm o 5 5 tren llama cpp cung mot anh hai cach gop token",
+      "canonical_sources": [
+        "https://github.com/ggml-org/llama.cpp/blob/b13762/docs/multimodal/minicpmo5.5.md",
+        "https://github.com/ggml-org/llama.cpp/pull/35686",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13762"
+      ],
+      "occurrences": [
+        {
+          "edition_date": "2026-12-29",
+          "section": "trends",
+          "published_at": "2026-12-28T21:49:10Z",
+          "event_signature": {
+            "organization": "ggml-org",
+            "product": "llama-cpp",
+            "action": "feature-update",
+            "artifact": "minicpm-o-5-5-text-vision"
+          },
+          "signature_key": "ggml-org|llama-cpp|feature-update|minicpm-o-5-5-text-vision",
+          "material_update": null,
+          "update_kind": null,
+          "dedupe_override_reason": null
+        }
+      ]
+    },
+    {
+      "event_id": "llama-cpp-serve-foreground-service",
+      "event_signature": {
+        "organization": "ggml-org",
+        "product": "llama-cpp",
+        "action": "feature-update",
+        "artifact": "serve-no-model-foreground-service"
+      },
+      "signature_key": "ggml-org|llama-cpp|feature-update|serve-no-model-foreground-service",
+      "current_event_signature": {
+        "organization": "ggml-org",
+        "product": "llama-cpp",
+        "action": "feature-update",
+        "artifact": "serve-no-model-foreground-service"
+      },
+      "current_signature_key": "ggml-org|llama-cpp|feature-update|serve-no-model-foreground-service",
+      "first_published_at": "2026-12-28T16:03:08Z",
+      "first_edition": "2026-12-29",
+      "title": "llama serve không kèm mô hình nay chạy dịch vụ ngay trong terminal",
+      "fingerprint": "llama serve khong kem mo hinh nay chay dich vu ngay trong terminal",
+      "canonical_sources": [
+        "https://github.com/ggml-org/llama.cpp/pull/35585",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13759"
+      ],
+      "occurrences": [
+        {
+          "edition_date": "2026-12-29",
+          "section": "brief",
+          "published_at": "2026-12-28T16:03:08Z",
+          "event_signature": {
+            "organization": "ggml-org",
+            "product": "llama-cpp",
+            "action": "feature-update",
+            "artifact": "serve-no-model-foreground-service"
+          },
+          "signature_key": "ggml-org|llama-cpp|feature-update|serve-no-model-foreground-service",
           "material_update": null,
           "update_kind": null,
           "dedupe_override_reason": null
